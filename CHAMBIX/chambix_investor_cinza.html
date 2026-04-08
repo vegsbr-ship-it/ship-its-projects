@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CHAMBIX — Material Confidencial · Inversionistas</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0e11;--bg2:#13161a;--bg3:#181b1f;--bg4:#1e2226;--bg5:#242830;--text:#ece8e1;--text2:#92877a;--text3:#48403a;--accent:#E8B84B;--accent2:#f5d47a;--red:#E24B4A;--blue:#4A8FD4;--green:#4caf6a;--purple:#8B5CF6;--orange:#F97316;--border:rgba(255,255,255,.08);--border2:rgba(255,255,255,.15);--nav-w:220px;--radius:14px;}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;overflow-x:hidden}body{font-family:'Barlow',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;max-width:100vw}
+/* LANG BAR */
+#lang-bar{position:fixed;bottom:1.25rem;right:1.25rem;z-index:9000;background:rgba(10,10,10,.96);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:7px 12px;display:flex;align-items:center;gap:8px;box-shadow:0 4px 24px rgba(0,0,0,.6)}
+.lbtn{background:transparent;border:1px solid rgba(255,255,255,.18);border-radius:6px;padding:4px 11px;color:#92877a;font-size:11px;cursor:pointer;font-family:'Barlow',sans-serif;transition:all .15s}
+.lbtn:hover{border-color:rgba(255,255,255,.35);color:#f0ebe3}
+.lbtn.act{border-color:#E8B84B;color:#E8B84B;background:rgba(232,184,75,.1)}
+/* NDA */
+#nda-gate{position:fixed;inset:0;z-index:9999;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:2rem}
+.nda-box{background:var(--bg2);border:1px solid var(--border2);border-radius:20px;padding:3rem;max-width:580px;width:100%;position:relative;overflow:hidden}
+.nda-box::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--red))}
+.nda-logo{font-family:'Bebas Neue',sans-serif;font-size:48px;letter-spacing:.04em;color:var(--text);margin-bottom:4px}
+.nda-logo span{color:var(--accent)}
+.nda-tag{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin-bottom:1.5rem;display:block}
+.nda-title{font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:700;color:var(--text);margin-bottom:.75rem}
+.nda-text{font-size:13px;color:var(--text2);line-height:1.7;margin-bottom:1.5rem}
+.nda-text strong{color:var(--text)}
+.nda-fields{display:flex;flex-direction:column;gap:10px;margin-bottom:1.25rem}
+.nda-fields input{background:var(--bg3);border:1px solid var(--border2);border-radius:8px;padding:12px 16px;font-size:14px;color:var(--text);font-family:'Barlow',sans-serif;outline:none;transition:border-color .2s;width:100%}
+.nda-fields input:focus{border-color:var(--accent)}
+.nda-fields input::placeholder{color:var(--text3)}
+.nda-check{display:flex;gap:10px;align-items:flex-start;margin-bottom:1.5rem;cursor:pointer}
+.nda-check input{margin-top:3px;accent-color:var(--accent);width:16px;height:16px;flex-shrink:0}
+.nda-check span{font-size:12px;color:var(--text2);line-height:1.6}
+.nda-btn{width:100%;padding:14px;background:var(--accent);color:#0a0a0a;font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;border:none;border-radius:8px;cursor:pointer;transition:all .2s}
+.nda-btn:hover{background:var(--accent2)}
+.nda-btn:disabled{opacity:.4;cursor:not-allowed}
+.nda-fn{text-align:center;margin-top:1rem;font-size:11px;color:var(--text3);font-family:monospace}
+/* LAYOUT */
+#main{display:none}
+.layout{display:flex;min-height:100vh;overflow-x:hidden}
+.sidebar{width:var(--nav-w);flex-shrink:0;position:fixed;top:0;left:0;bottom:0;background:var(--bg2);border-right:1px solid rgba(255,255,255,.1);display:flex;flex-direction:column;z-index:100;overflow-y:auto}
+.sb-logo{padding:1.5rem 1.25rem 1rem;border-bottom:1px solid var(--border)}
+.sb-logotype{font-family:'Bebas Neue',sans-serif;font-size:32px;letter-spacing:.04em;color:var(--text)}
+.sb-logotype span{color:var(--accent)}
+.sb-sub{font-family:'Barlow Condensed',sans-serif;font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--text3);margin-top:2px}
+.nav-sec{font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--text3);padding:.85rem 1.25rem .3rem}
+.nav-item{display:flex;align-items:center;gap:10px;padding:.55rem 1.25rem;cursor:pointer;font-size:13px;font-weight:500;color:var(--text2);transition:all .15s;border-left:2px solid transparent;text-decoration:none}
+.nav-item:hover{color:var(--text);background:rgba(255,255,255,.03)}
+.nav-item.active{color:var(--accent);border-left-color:var(--accent);background:rgba(232,184,75,.05)}
+.nav-item .ico{font-size:14px;width:18px;text-align:center;flex-shrink:0}
+.sb-foot{padding:1rem 1.25rem;border-top:1px solid var(--border);font-size:10px;color:var(--text3);font-family:monospace;line-height:1.6}
+.conf-badge{display:inline-block;background:rgba(226,75,74,.15);border:1px solid rgba(226,75,74,.3);color:var(--red);font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:2px 8px;border-radius:4px;margin-bottom:6px}
+/* CONTENT */
+.content{margin-left:var(--nav-w);flex:1;min-height:100vh;overflow-x:hidden;min-width:0}
+.section{min-height:100vh;padding:4rem 3.5rem;position:relative;border-bottom:1px solid var(--border);overflow-x:hidden;max-width:100%}
+.section:last-child{border-bottom:none}
+.sec-ey{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin-bottom:1rem;display:flex;align-items:center;gap:10px}
+.sec-ey::after{content:'';flex:1;height:1px;background:rgba(232,184,75,.2)}
+.sec-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(52px,8vw,96px);line-height:.9;letter-spacing:.02em;color:var(--text);margin-bottom:1rem}
+.sec-sub{font-size:16px;color:var(--text2);line-height:1.65;max-width:620px;margin-bottom:2.5rem}
+.sec-sub strong{color:var(--text)}
+/* HERO */
+#hero{min-height:100vh;display:flex;align-items:center;background:radial-gradient(ellipse 80% 60% at 80% 40%,rgba(232,184,75,.06) 0%,transparent 70%)}
+.hero-pre{font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;letter-spacing:.25em;text-transform:uppercase;color:var(--red);margin-bottom:1.5rem;display:flex;align-items:center;gap:10px}
+.hero-pre::before{content:'';width:28px;height:2px;background:var(--red)}
+.hero-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(80px,12vw,160px);line-height:.85;letter-spacing:.02em;margin-bottom:.5rem}
+.hero-title .l1{color:var(--text)}.hero-title .l2{color:var(--accent)}
+.slogan-note{font-size:12px;color:var(--text3);margin-bottom:1.5rem;font-style:italic;line-height:1.5}
+.hero-desc{font-size:18px;color:var(--text2);line-height:1.65;max-width:540px;margin-bottom:2.5rem}
+.hero-desc strong{color:var(--text)}
+.hero-stats{display:flex;gap:0;border:1px solid var(--border2);border-radius:var(--radius);overflow:hidden;max-width:520px}
+.hstat{flex:1;padding:1.25rem 1rem;text-align:center;border-right:1px solid var(--border)}
+.hstat:last-child{border-right:none}
+.hstat-val{font-family:'Bebas Neue',sans-serif;font-size:32px;letter-spacing:.04em;color:var(--accent2)}
+.hstat-lbl{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.1em;margin-top:2px}
+/* PROBLEM */
+.prob-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:2rem}
+.prob-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem}
+.prob-num{font-family:'Bebas Neue',sans-serif;font-size:52px;letter-spacing:.02em;color:var(--red);opacity:.6;line-height:1}
+.prob-t{font-size:15px;font-weight:600;color:var(--text);margin-bottom:6px}
+.prob-d{font-size:13px;color:var(--text2);line-height:1.6}
+.prob-quote{background:var(--bg2);border-left:3px solid var(--accent);border-radius:0 var(--radius) var(--radius) 0;padding:1.5rem 2rem;margin-top:2rem}
+.prob-quote p{font-size:20px;font-style:italic;color:var(--text);line-height:1.5;margin-bottom:.5rem}
+.prob-quote cite{font-size:12px;color:var(--text2)}
+/* HOW */
+.hw-list{display:flex;flex-direction:column;gap:0;margin-top:2rem}
+.hw-step{display:flex;gap:20px;align-items:flex-start;padding:1.5rem 0;border-bottom:1px solid var(--border)}
+.hw-step:last-child{border-bottom:none}
+.hw-n{font-family:'Bebas Neue',sans-serif;font-size:48px;letter-spacing:.02em;color:var(--accent);opacity:.3;min-width:52px;line-height:1}
+.hw-t{font-size:16px;font-weight:600;color:var(--text);margin-bottom:5px}
+.hw-d{font-size:13px;color:var(--text2);line-height:1.6}
+.tp{display:inline-block;font-size:10px;font-weight:600;padding:2px 9px;border-radius:20px;margin-top:6px;letter-spacing:.06em;text-transform:uppercase}
+.tp-g{background:#1e3a27;color:#4caf6a;border:1px solid rgba(76,175,106,.2)}
+.tp-r{background:#3a1e1e;color:#E24B4A;border:1px solid rgba(226,75,74,.2)}
+.tp-a{background:#3a2a10;color:#E8B84B;border:1px solid rgba(232,184,75,.2)}
+.tp-b{background:#1a2a3a;color:#4A8FD4;border:1px solid rgba(74,143,212,.2)}
+/* PARTNERS */
+.partner-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:2rem;max-width:100%}
+.pc{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:2rem;position:relative;overflow:hidden;transition:border-color .2s}
+.pc:hover{border-color:var(--border2)}
+.pc::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.pc-y::before{background:#0033A0}.pc-i::before{background:var(--red)}.pc-d::before{background:#FF7B00}.pc-t::before{background:var(--blue)}
+.pc-logo{font-family:'Bebas Neue',sans-serif;font-size:36px;letter-spacing:.06em;margin-bottom:.5rem}
+.pc-y .pc-logo{color:#0033A0}.pc-i .pc-logo{color:var(--red)}.pc-d .pc-logo{color:#FF7B00}.pc-t .pc-logo{color:var(--blue)}
+.pc-tag{font-size:12px;font-weight:600;color:var(--text2);letter-spacing:.04em;text-transform:uppercase;margin-bottom:1rem}
+.pc-desc{font-size:13px;color:var(--text2);line-height:1.65;margin-bottom:1rem}
+.pc-desc strong{color:var(--text)}
+.pc-ul{list-style:none;display:flex;flex-direction:column;gap:5px}
+.pc-ul li{font-size:12px;color:var(--text2);display:flex;gap:8px}
+.pc-ul li::before{content:'→';color:var(--accent);flex-shrink:0;font-weight:700}
+.pc-ex{display:inline-block;margin-top:1rem;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:3px 10px;border-radius:20px;background:rgba(232,184,75,.12);color:var(--accent);border:1px solid rgba(232,184,75,.25)}
+/* APP */
+.app-wrap{display:flex;gap:3rem;align-items:flex-start;margin-top:2rem;max-width:100%;overflow:hidden}
+.app-steps{flex:0 0 220px;display:flex;flex-direction:column;gap:8px}
+.app-sbtn{padding:.7rem 1rem;border-radius:10px;cursor:pointer;border:1px solid var(--border);background:transparent;color:var(--text2);text-align:left;font-family:'Barlow',sans-serif;font-size:13px;transition:all .2s;display:flex;align-items:center;gap:10px;width:100%}
+.app-sbtn:hover{border-color:var(--border2);color:var(--text)}
+.app-sbtn.active{border-color:var(--accent);background:rgba(232,184,75,.07);color:var(--accent)}
+.app-sbtn .sn{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:.04em;color:var(--text3);flex-shrink:0;transition:color .2s}
+.app-sbtn.active .sn{color:var(--accent)}
+.app-phone{flex:0 0 300px;background:var(--bg3);border:1px solid var(--border2);border-radius:32px;padding:10px}
+.phone-notch{width:90px;height:24px;background:var(--bg);border-radius:0 0 14px 14px;margin:0 auto 8px}
+.phone-scr{border-radius:22px;overflow:hidden;background:var(--bg);min-height:500px}
+.scr{display:none;padding:1.1rem;animation:fadS .3s ease}
+.scr.active{display:block}
+@keyframes fadS{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.s-h{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:.04em;color:var(--text);margin-bottom:3px}
+.s-h span{color:var(--accent)}
+.s-sub{font-size:11px;color:var(--text2);margin-bottom:1.1rem}
+.plan-c{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:.8rem .9rem;margin-bottom:7px;cursor:pointer;transition:border-color .2s}
+.plan-c:hover,.plan-c.sel{border-color:var(--accent)}
+.plan-c.sel{background:rgba(232,184,75,.06)}
+.plan-n{font-size:13px;font-weight:600;color:var(--text);margin-bottom:2px}
+.plan-p{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:.04em;color:var(--accent)}
+.plan-p span{font-size:11px;font-family:'Barlow',sans-serif;font-weight:400;color:var(--text2)}
+.plan-f{font-size:10px;color:var(--text2);margin-top:2px}
+.s-inp{background:var(--bg3);border:1px solid var(--border2);border-radius:8px;padding:9px 11px;font-size:12px;color:var(--text2);margin-bottom:7px;width:100%;display:block}
+.s-btn{width:100%;padding:11px;background:var(--accent);color:#0a0a0a;font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;border:none;border-radius:8px;cursor:pointer;margin-top:7px;transition:all .2s}
+.s-btn:hover{background:var(--accent2)}
+.s-btn.sec{background:transparent;color:var(--text2);border:1px solid var(--border2)}
+.ck-row{display:flex;align-items:center;gap:8px;margin-bottom:7px;font-size:11px;color:var(--text2)}
+.ck{width:15px;height:15px;border-radius:4px;background:var(--green);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:9px}
+.succ-box{text-align:center;padding:1.25rem .75rem}
+.succ-ico{font-size:48px;margin-bottom:.6rem}
+.succ-t{font-family:'Bebas Neue',sans-serif;font-size:26px;color:var(--green);letter-spacing:.04em;margin-bottom:.4rem}
+.succ-s{font-size:11px;color:var(--text2);line-height:1.6}
+.q-bar{background:var(--bg3);border-radius:8px;height:7px;margin:1rem 0;overflow:hidden}
+.q-fill{height:7px;background:linear-gradient(90deg,var(--green),var(--accent));border-radius:8px;width:23%;animation:qf 1.5s ease both}
+@keyframes qf{from{width:0}to{width:23%}}
+.app-feat{flex:1}
+.feat-list{display:flex;flex-direction:column;gap:10px;margin-top:1.5rem}
+.feat-item{display:flex;gap:12px;align-items:flex-start}
+.feat-ico{font-size:20px;flex-shrink:0;margin-top:2px}
+.feat-t{font-size:14px;font-weight:600;color:var(--text);margin-bottom:3px}
+.feat-d{font-size:12px;color:var(--text2);line-height:1.55}
+/* MARKET */
+.mkt-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:2rem}
+.mkt-c{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem}
+.mkt-c.gold{border-color:rgba(232,184,75,.4)}
+.mkt-rank{font-family:'Bebas Neue',sans-serif;font-size:52px;letter-spacing:.02em;color:var(--text3);line-height:1;margin-bottom:4px}
+.mkt-c.gold .mkt-rank{color:rgba(232,184,75,.6)}
+.mkt-flag{font-size:24px;margin-bottom:4px}
+.mkt-name{font-size:14px;font-weight:600;color:var(--text);margin-bottom:6px}
+.mkt-stat{font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:.04em;color:var(--accent)}
+.mkt-lbl{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.08em}
+.mkt-tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.mkt-tag{font-size:9px;padding:2px 7px;border-radius:10px;font-weight:600}
+.tg{background:#1e3a27;color:#4caf6a}.tr{background:#3a1e1e;color:#E24B4A}.ta{background:#3a2a10;color:#E8B84B}
+/* BUTTONS */
+.ext-btn{display:inline-flex;align-items:center;gap:8px;margin-top:2rem;padding:.85rem 1.75rem;background:rgba(232,184,75,.12);border:1.5px solid var(--accent);border-radius:10px;color:var(--accent);font-size:13px;font-weight:700;cursor:pointer;transition:all .2s;font-family:'Barlow Condensed',sans-serif;letter-spacing:.06em;text-transform:uppercase;max-width:fit-content;width:auto}
+.ext-btn:hover{background:rgba(232,184,75,.22);border-color:var(--accent2);color:var(--accent2);transform:translateY(-1px);box-shadow:0 4px 20px rgba(232,184,75,.2)}
+/* FIN */
+.fin-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:2rem 0}
+.fin-c{background:var(--bg3);border-radius:var(--radius);padding:1.25rem;text-align:center}
+.fin-v{font-family:'Bebas Neue',sans-serif;font-size:36px;letter-spacing:.04em;color:var(--accent2);line-height:1}
+.fin-l{font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:.08em;margin-top:4px}
+.fin-s{font-size:11px;color:var(--text2);margin-top:4px}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+/* ROADMAP */
+.timeline{position:relative;margin-top:2.5rem;padding-left:2rem}
+.timeline::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,var(--accent),rgba(232,184,75,.1))}
+.tl-item{position:relative;padding:0 0 2.5rem 2rem}
+.tl-item::before{content:'';position:absolute;left:-5px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--accent);border:2px solid var(--bg)}
+.tl-item.future::before{background:var(--bg4);border-color:var(--text3)}
+.tl-phase{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
+.tl-item.future .tl-phase{color:var(--text3)}
+.tl-title{font-family:'Bebas Neue',sans-serif;font-size:32px;letter-spacing:.04em;color:var(--text);line-height:1;margin-bottom:.5rem}
+.tl-desc{font-size:13px;color:var(--text2);line-height:1.65;max-width:520px}
+.tl-desc strong{color:var(--text)}
+.tl-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:.75rem}
+.tl-badge{font-size:10px;font-weight:600;padding:2px 9px;border-radius:20px;letter-spacing:.06em;text-transform:uppercase}
+/* TEAM */
+.founder-c{background:var(--bg3);border:1px solid var(--border2);border-radius:20px;padding:2.5rem;max-width:540px;display:flex;gap:2rem;align-items:flex-start;margin-top:2rem}
+.founder-av{width:80px;height:80px;border-radius:50%;flex-shrink:0;background:linear-gradient(135deg,var(--accent),var(--red));display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:32px;letter-spacing:.04em;color:#0a0a0a}
+.founder-n{font-size:22px;font-weight:700;color:var(--text);margin-bottom:2px}
+.founder-t{font-size:12px;color:var(--accent);font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px}
+.founder-bio{font-size:13px;color:var(--text2);line-height:1.65;margin-bottom:12px}
+.founder-ct{display:flex;gap:8px;flex-wrap:wrap}
+.fc-i{font-size:11px;color:var(--text2);padding:4px 10px;border:1px solid var(--border2);border-radius:6px;font-family:monospace}
+.looking-c{background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;margin-top:1.5rem;max-width:540px}
+.looking-t{font-size:14px;font-weight:600;color:var(--text);margin-bottom:1rem}
+.looking-ul{list-style:none;display:flex;flex-direction:column;gap:8px}
+.looking-ul li{font-size:13px;color:var(--text2);display:flex;gap:10px;line-height:1.5}
+.looking-ul li::before{content:'→';color:var(--accent);flex-shrink:0;font-weight:700}
+/* EMBED */
+#emb-ov{display:none;position:fixed;inset:0;z-index:500;background:#0a0a0a;overflow-y:auto}
+.emb-panel{display:none}
+.emb-panel.active{display:block}
+.emb-bar-top{position:sticky;top:0;z-index:99;background:rgba(10,10,10,.97);backdrop-filter:blur(8px);padding:10px 1.5rem;border-bottom:1px solid rgba(255,255,255,.08);display:flex;align-items:center;gap:12px}
+.emb-back-btn{background:transparent;border:1px solid rgba(255,255,255,.2);border-radius:7px;padding:7px 16px;color:#f0ebe3;font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:all .2s}
+.emb-back-btn:hover{border-color:#E8B84B;color:#E8B84B}
+.emb-back-btn-gold{border-color:rgba(232,184,75,.5);color:#E8B84B}
+.emb-bar-label{font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:#48403a}
+.emb-bar-bot{position:sticky;bottom:0;background:rgba(10,10,10,.97);padding:10px 1.5rem;border-top:1px solid rgba(255,255,255,.08);text-align:center}
+/* LEGAL */
+.legal-box{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;margin-top:1.5rem}
+.legal-t{font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--text3);margin-bottom:.75rem}
+.legal-p{font-size:11px;color:var(--text3);line-height:1.8;font-family:monospace}
+.three-col{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:2rem}
+.stat-c{background:var(--bg2);border-radius:12px;padding:1.1rem 1.25rem}
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+/* RESPONSIVE */
+@media(max-width:900px){:root{--nav-w:0px}.sidebar{display:none}.content{margin-left:0}.section{padding:3rem 1.5rem}.partner-grid,.prob-grid,.two-col,.three-col{grid-template-columns:1fr}.mkt-grid,.fin-grid{grid-template-columns:1fr 1fr}.app-wrap{flex-direction:column}.app-phone{width:100%;max-width:300px;margin:0 auto}}
+/* Extra overflow protection */
+img,iframe,table,canvas,.partner-grid,.prob-grid,.mkt-grid,.fin-grid,.two-col,.three-col,.app-wrap,.hero-stats,.hw-list,.timeline,.founder-c,.looking-c{max-width:100%}
+.sec-title{word-break:break-word}
+
+
+/* TEXTURA GRAIN */
+body::before{
+  content:'';
+  position:fixed;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  opacity:.035;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat:repeat;
+  background-size:200px 200px;
+}
+/* Garantir que o conteúdo fique acima do grain */
+#nda-gate,#main,.layout,.sidebar,.content,.section{position:relative;z-index:1;}
+#lang-bar{z-index:9001;}
+</style>
+</head>
+<body>
+
+<!-- LANG BAR -->
+<div id="lang-bar">
+  <span style="font-size:9px;color:#48403a;letter-spacing:.1em;text-transform:uppercase">Lang</span>
+  <button onclick="setLang('es')" id="lbtn-es" class="lbtn act">🇲🇽 ES</button>
+  <button onclick="setLang('pt')" id="lbtn-pt" class="lbtn">🇧🇷 PT</button>
+  <button onclick="setLang('en')" id="lbtn-en" class="lbtn">🇺🇸 EN</button>
+</div>
+
+<!-- NDA GATE -->
+<div id="nda-gate">
+  <div class="nda-box">
+    <div class="nda-logo">CHAMB<span>IX</span></div>
+    <span class="nda-tag" data-i18n="nda_tag">⚠ Material Estrictamente Confidencial</span>
+    <div class="nda-title" data-i18n="nda_title">Acuerdo de Confidencialidad</div>
+    <div class="nda-text" data-i18n="nda_text">Este documento contiene <strong>información confidencial y propietaria</strong> de Chambix / Víctor Serra.</div>
+    <div class="nda-fields">
+      <input type="text" id="ni-name" data-i18n-ph="nda_ph_name" placeholder="Nombre completo *">
+      <input type="text" id="ni-org" data-i18n-ph="nda_ph_org" placeholder="Empresa / Fondo / Institución *">
+      <input type="email" id="ni-email" data-i18n-ph="nda_ph_email" placeholder="Correo electrónico *">
+    </div>
+    <label class="nda-check">
+      <input type="checkbox" id="ni-cb">
+      <span data-i18n="nda_check">Acepto los términos de <strong>confidencialidad y no divulgación</strong>.</span>
+    </label>
+    <button class="nda-btn" id="nda-btn" disabled onclick="enterSite()" data-i18n="nda_btn">Acepto — Ver Material Confidencial</button>
+    <div class="nda-fn"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="5e28373d2a312c702d3b2c2c3f1e3d363f333c3726702c3b302a">[email&#160;protected]</a> · Monterrey, NL · México · © 2026 Chambix</div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div id="main">
+<div class="layout">
+
+<!-- SIDEBAR -->
+<nav class="sidebar">
+  <div class="sb-logo">
+    <div class="sb-logotype">CHAMB<span>IX</span></div>
+    <div class="sb-sub" data-i18n="sb_sub">Material para Inversionistas</div>
+  </div>
+  <div style="padding:.75rem 0;flex:1">
+    <div class="nav-sec" data-i18n="nav_overview">Overview</div>
+    <a class="nav-item active" onclick="goTo('hero')"><span class="ico">⚡</span><span data-i18n="nav_hero">La Oportunidad</span></a>
+    <a class="nav-item" onclick="goTo('slogans-anim')"><span class="ico">💬</span><span>Identidad de Marca</span></a>
+    <a class="nav-item" onclick="goTo('problema')"><span class="ico">🔴</span><span data-i18n="nav_prob">El Problema</span></a>
+    <a class="nav-item" onclick="goTo('solucion')"><span class="ico">✅</span><span data-i18n="nav_sol">La Solución</span></a>
+    <div class="nav-sec" data-i18n="nav_vent">Ventajas</div>
+    <a class="nav-item" onclick="goTo('parcerias')"><span class="ico">🤝</span><span data-i18n="nav_ali">Alianzas Clave</span></a>
+    <a class="nav-item" onclick="goTo('producto')"><span class="ico">📱</span><span data-i18n="nav_prod">El Producto</span></a>
+    <div class="nav-sec" data-i18n="nav_num">Números</div>
+    <a class="nav-item" onclick="goTo('mercado')"><span class="ico">🌎</span><span data-i18n="nav_merc">Mercados</span></a>
+    <a class="nav-item" onclick="goTo('financiero')"><span class="ico">📊</span><span data-i18n="nav_proy">Proyección</span></a>
+    <a class="nav-item" onclick="goTo('crescimento')"><span class="ico">📈</span><span data-i18n="nav_crec">Crecimiento</span></a>
+    <a class="nav-item" onclick="goTo('inversionista')"><span class="ico">💰</span><span>Para el Inversionista</span></a>
+    <a class="nav-item" onclick="goTo('riesgos')"><span class="ico">🛡</span><span>Riesgos & Respuestas</span></a>
+    <a class="nav-item" onclick="goTo('usofunds')"><span class="ico">🎯</span><span>Uso del Capital</span></a>
+    <div class="nav-sec" data-i18n="nav_emp">Empresa</div>
+    <a class="nav-item" onclick="goTo('roadmap')"><span class="ico">🗺</span><span data-i18n="nav_road">Roadmap</span></a>
+    <a class="nav-item" onclick="goTo('equipo')"><span class="ico">👤</span><span data-i18n="nav_equi">Equipo</span></a>
+    <a class="nav-item" onclick="goTo('legal')"><span class="ico">🔒</span><span data-i18n="nav_legal">Legal & NDA</span></a>
+  </div>
+  <div class="sb-foot">
+    <div class="conf-badge">CONFIDENCIAL</div><br>
+    © 2026 Víctor Serra<br>Chambix · Monterrey, NL<br><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="d1a7b8b2a5bea3ffa2b4a3a3b091b2b9b0bcb3b8a9ffa3b4bfa5">[email&#160;protected]</a>
+  </div>
+</nav>
+
+<!-- CONTENT -->
+<div class="content">
+
+<!-- ① HERO -->
+<section class="section" id="hero">
+  <div style="max-width:760px">
+    <div class="hero-pre" data-i18n="hero_pre">Ronda de Pre-Seed · Material Confidencial · 2026</div>
+    <div class="hero-title">
+      <div class="l1" data-i18n="hero_l1">CADA VUELTA</div>
+      <div class="l2" data-i18n="hero_l2">ES UN BILLETE.</div>
+    </div>
+    <div class="slogan-note" data-i18n="hero_l2_note"></div>
+    <div class="hero-desc" data-i18n="hero_desc"><strong>Chambix</strong> es la primera plataforma de renta de motocicletas para repartidores en México.</div>
+    <div class="hero-stats">
+      <div class="hstat"><div class="hstat-val">1.6M</div><div class="hstat-lbl" data-i18n="hstat1_lbl">Motos/año MX 2024</div></div>
+      <div class="hstat"><div class="hstat-val">$0</div><div class="hstat-lbl" data-i18n="hstat2_lbl">IoT extra al cliente</div></div>
+      <div class="hstat"><div class="hstat-val">3</div><div class="hstat-lbl" data-i18n="hstat3_lbl">Alianzas únicas</div></div>
+      <div class="hstat"><div class="hstat-val">5+</div><div class="hstat-lbl" data-i18n="hstat4_lbl">Países objetivo</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ① SLOGANS ANIMADOS -->
+<section id="slogans-anim" style="background:#0a0a0a;min-height:auto;padding:0;border-bottom:1px solid rgba(255,255,255,.06);overflow:hidden;position:relative">
+
+  <!-- Ticker de países -->
+  <div style="background:rgba(232,184,75,.08);border-bottom:1px solid rgba(232,184,75,.15);padding:8px 0;overflow:hidden;white-space:nowrap">
+    <div id="ticker" style="display:inline-block;animation:ticker 22s linear infinite;font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--accent)">
+      &nbsp;&nbsp;&nbsp;🇲🇽 MONTERREY &nbsp;·&nbsp; 🇲🇽 CDMX &nbsp;·&nbsp; 🇨🇴 BOGOTÁ &nbsp;·&nbsp; 🇨🇴 MEDELLÍN &nbsp;·&nbsp; 🇵🇪 LIMA &nbsp;·&nbsp; 🇪🇨 QUITO &nbsp;·&nbsp; 🇺🇸 EL PASO &nbsp;·&nbsp; 🇺🇸 HOUSTON &nbsp;·&nbsp; 🇺🇸 LOS ANGELES &nbsp;·&nbsp;
+      🇲🇽 MONTERREY &nbsp;·&nbsp; 🇲🇽 CDMX &nbsp;·&nbsp; 🇨🇴 BOGOTÁ &nbsp;·&nbsp; 🇨🇴 MEDELLÍN &nbsp;·&nbsp; 🇵🇪 LIMA &nbsp;·&nbsp; 🇪🇨 QUITO &nbsp;·&nbsp; 🇺🇸 EL PASO &nbsp;·&nbsp; 🇺🇸 HOUSTON &nbsp;·&nbsp; 🇺🇸 LOS ANGELES &nbsp;·&nbsp;
+    </div>
+  </div>
+
+  <!-- Slogan rotativo -->
+  <div style="padding:3.5rem 3.5rem 3rem;position:relative">
+
+    <!-- Label funil -->
+    <div id="sl-funnel" style="font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--text3);margin-bottom:.75rem;min-height:16px;transition:opacity .4s">
+      Slogan principal · Uso permanente
+    </div>
+
+    <!-- Slogan principal animado -->
+    <div style="position:relative;min-height:120px;margin-bottom:1.5rem">
+      <div id="sl-main" style="font-family:'Bebas Neue',sans-serif;font-size:clamp(40px,7vw,88px);line-height:.9;letter-spacing:.02em;color:var(--text);transition:opacity .5s,transform .5s">
+        <span id="sl-l1" style="display:block">CADA VUELTA</span>
+        <span id="sl-l2" style="color:var(--accent)">ES UN BILLETE.</span>
+      </div>
+    </div>
+
+    <!-- Subtítulo -->
+    <div id="sl-sub" style="font-size:15px;color:var(--text2);max-width:520px;line-height:1.6;min-height:48px;transition:opacity .4s">
+      El nombre + el resultado en una frase. <em style="color:var(--text3)">Vuelta</em> es la ruta de entrega, la vuelta del motor y el retorno de la inversión — todo al mismo tiempo.
+    </div>
+
+    <!-- Canales -->
+    <div id="sl-channels" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:1.25rem;min-height:28px">
+      <span style="font-size:10px;font-weight:600;padding:3px 10px;border-radius:20px;background:rgba(232,184,75,.12);color:var(--accent);border:1px solid rgba(232,184,75,.25);letter-spacing:.06em;text-transform:uppercase">Hero</span>
+      <span style="font-size:10px;font-weight:600;padding:3px 10px;border-radius:20px;background:rgba(232,184,75,.12);color:var(--accent);border:1px solid rgba(232,184,75,.25);letter-spacing:.06em;text-transform:uppercase">Instagram bio</span>
+      <span style="font-size:10px;font-weight:600;padding:3px 10px;border-radius:20px;background:rgba(232,184,75,.12);color:var(--accent);border:1px solid rgba(232,184,75,.25);letter-spacing:.06em;text-transform:uppercase">Siempre</span>
+    </div>
+
+    <!-- Indicadores de slogan -->
+    <div style="display:flex;gap:8px;margin-top:2rem;align-items:center">
+      <span style="font-family:'Barlow Condensed',sans-serif;font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--text3);margin-right:4px">Slogans</span>
+      <div id="sl-dots" style="display:flex;gap:6px"></div>
+      <div style="margin-left:auto;display:flex;gap:8px">
+        <button onclick="slPrev()" style="background:transparent;border:1px solid var(--border2);border-radius:6px;width:32px;height:32px;color:var(--text2);cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center">‹</button>
+        <button onclick="slNext()" style="background:transparent;border:1px solid var(--border2);border-radius:6px;width:32px;height:32px;color:var(--text2);cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center">›</button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Decorativo: linhas de velocidade -->
+  <div style="position:absolute;right:0;top:0;bottom:0;width:280px;pointer-events:none;overflow:hidden;opacity:.06">
+    <div style="position:absolute;top:20%;right:40px;width:2px;height:60%;background:linear-gradient(to bottom,transparent,var(--accent),transparent)"></div>
+    <div style="position:absolute;top:10%;right:80px;width:1px;height:80%;background:linear-gradient(to bottom,transparent,var(--accent),transparent)"></div>
+    <div style="position:absolute;top:30%;right:20px;width:1px;height:40%;background:linear-gradient(to bottom,transparent,var(--accent),transparent)"></div>
+  </div>
+
+</section>
+
+<style>
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes slIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+</style>
+
+<script>
+(function(){
+var SLOGANS=[
+  {
+    l1:"CADA VUELTA",l2:"ES UN BILLETE.",
+    funnel:"Slogan principal · Uso permanente",
+    sub:"El nombre + el resultado en una frase. <em style='color:var(--text3)'>Vuelta</em> es la ruta de entrega, la vuelta del motor y el retorno de la inversión — todo al mismo tiempo.",
+    channels:["Hero","Instagram bio","Siempre"],
+    color:"var(--accent)"
+  },
+  {
+    l1:"OTROS RENTAN MOTOS.",l2:"CHAMBIX TE DA CHAMBA.",
+    funnel:"Fase 1 — Conquista · Adquisición",
+    sub:"Para quien nunca te conoció. Posiciona contra la competencia sin nombrarla. Un golpe directo.",
+    channels:["Anuncio pagado","YouTube pre-roll","Lanzamiento"],
+    color:"var(--accent)"
+  },
+  {
+    l1:"YA TIENES MOTO.",l2:"YA TIENES CHAMBA.",
+    funnel:"Fase 2 — Cierra · Conversión",
+    sub:"Para quien ya está considerando. El <em style='color:var(--text3)'>\"ya\"</em> cierra la duda — convierte la intención en acción.",
+    channels:["Landing page","App onboarding","Planes"],
+    color:"var(--green)"
+  },
+  {
+    l1:"SÚBETE A TU CHAMBIX",l2:"Y A CHAMBEAR.",
+    funnel:"Fase 3 — Activa · Retención",
+    sub:"Para el cliente que ya tiene la moto pero necesita energía para arrancar. La notificación de las 6am.",
+    channels:["Push notification","6am","Activación"],
+    color:"var(--blue)"
+  },
+  {
+    l1:"MOTO INTELIGENTE.",l2:"CHAMBA GARANTIZADA.",
+    funnel:"Tech diferencial · Confianza B2B",
+    sub:"Para hablar de los acuerdos sin tener que explicarlos. <em style='color:var(--text3)'>Inteligente</em> = IoT Ituran. <em style='color:var(--text3)'>Garantizada</em> = pipeline Didi.",
+    channels:["B2B","Socios","Prensa"],
+    color:"var(--purple)"
+  },
+  {
+    l1:"LA MOTO ES TUYA.",l2:"LA CHAMBA TAMBIÉN.",
+    funnel:"Emocional · Identidad de marca",
+    sub:"El más poderoso emocionalmente. Habla de pertenencia y propiedad — el repartidor como dueño de su destino.",
+    channels:["Video manifiesto","Aniversario","Campaña emocional"],
+    color:"var(--red)"
+  }
+];
+
+var cur=0, timer=null;
+
+function buildDots(){
+  var d=document.getElementById('sl-dots');
+  if(!d)return;
+  d.innerHTML='';
+  SLOGANS.forEach(function(_,i){
+    var dot=document.createElement('button');
+    dot.style.cssText='width:6px;height:6px;border-radius:50%;border:none;cursor:pointer;transition:all .3s;padding:0;background:'+(i===cur?'var(--accent)':'rgba(255,255,255,.2)');
+    dot.onclick=(function(idx){return function(){goSlogan(idx);};})(i);
+    d.appendChild(dot);
+  });
+}
+
+function goSlogan(idx){
+  cur=idx;
+  var s=SLOGANS[cur];
+  var main=document.getElementById('sl-main');
+  var l1=document.getElementById('sl-l1');
+  var l2=document.getElementById('sl-l2');
+  var sub=document.getElementById('sl-sub');
+  var funnel=document.getElementById('sl-funnel');
+  var channels=document.getElementById('sl-channels');
+  if(!main)return;
+
+  main.style.opacity='0'; main.style.transform='translateY(8px)';
+  if(sub){sub.style.opacity='0';}
+  if(funnel){funnel.style.opacity='0';}
+
+  setTimeout(function(){
+    if(l1)l1.textContent=s.l1;
+    if(l2){l2.textContent=s.l2; l2.style.color=s.color;}
+    if(sub){sub.innerHTML=s.sub;}
+    if(funnel){funnel.textContent=s.funnel;}
+    if(channels){
+      channels.innerHTML=s.channels.map(function(ch){
+        return '<span style="font-size:10px;font-weight:600;padding:3px 10px;border-radius:20px;background:rgba(232,184,75,.1);color:var(--accent);border:1px solid rgba(232,184,75,.2);letter-spacing:.06em;text-transform:uppercase">'+ch+'</span>';
+      }).join('');
+    }
+    main.style.opacity='1'; main.style.transform='translateY(0)';
+    if(sub){sub.style.opacity='1';}
+    if(funnel){funnel.style.opacity='1';}
+    buildDots();
+  }, 300);
+
+  clearTimeout(timer);
+  timer=setTimeout(function(){goSlogan((cur+1)%SLOGANS.length);},4500);
+}
+
+window.slNext=function(){goSlogan((cur+1)%SLOGANS.length);};
+window.slPrev=function(){goSlogan((cur-1+SLOGANS.length)%SLOGANS.length);};
+
+// Init after DOM ready
+setTimeout(function(){buildDots();timer=setTimeout(function(){goSlogan(1);},4500);},100);
+})();
+</script>
+
+<!-- ② PROBLEMA -->
+<section class="section" id="problema" style="background:var(--bg)">
+  <div class="sec-ey" data-i18n="sec02_ey">02 · El Problema</div>
+  <div class="sec-title" data-i18n="sec02_title">EL REPARTIDOR<br>SIN MOTO.</div>
+  <div class="sec-sub" data-i18n="sec02_sub">Hay millones de personas que quieren trabajar como repartidores pero enfrentan una barrera imposible.</div>
+  <div class="prob-grid">
+    <div class="prob-card"><div class="prob-num">01</div><div class="prob-t" data-i18n="prob1_t">Crédito inaccesible</div><div class="prob-d" data-i18n="prob1_d">Una YBR125 cuesta $43.000 MXN.</div></div>
+    <div class="prob-card"><div class="prob-num">02</div><div class="prob-t" data-i18n="prob2_t">Sin IoT = sin control real</div><div class="prob-d" data-i18n="prob2_d">Las pocas rentas que existen no incluyen rastreo.</div></div>
+    <div class="prob-card"><div class="prob-num">03</div><div class="prob-t" data-i18n="prob3_t">Plataformas sin solución</div><div class="prob-d" data-i18n="prob3_d">Didi, Rappi y Uber Eats necesitan repartidores.</div></div>
+    <div class="prob-card"><div class="prob-num">04</div><div class="prob-t" data-i18n="prob4_t">Mercado formal inexistente</div><div class="prob-d" data-i18n="prob4_d">No hay un operador profesional.</div></div>
+  </div>
+  <div class="prob-quote"><p data-i18n="prob_quote">"Tengo la app, tengo la licencia, tengo las ganas. Solo me falta la moto."</p><cite data-i18n="prob_cite">— El cliente de Chambix.</cite></div>
+</section>
+
+<!-- ③ SOLUCIÓN -->
+<section class="section" id="solucion" style="background:var(--bg2)">
+  <div class="sec-ey" data-i18n="sec03_ey">03 · La Solución</div>
+  <div class="sec-title" data-i18n="sec03_title">CÓMO FUNCIONA<br>CHAMBIX.</div>
+  <div class="sec-sub" data-i18n="sec03_sub">Un modelo simple con tres capas.</div>
+  <div class="hw-list">
+    <div class="hw-step"><div class="hw-n">01</div><div><div class="hw-t" data-i18n="hw1_t">El repartidor se registra en el app</div><div class="hw-d" data-i18n="hw1_d">Sube su licencia, valida identidad, elige plan.</div><span class="tp tp-g">App first</span><span class="tp tp-b">Sin buró</span></div></div>
+    <div class="hw-step"><div class="hw-n">02</div><div><div class="hw-t" data-i18n="hw2_t">Paga una entrada y entra a la fila</div><div class="hw-d" data-i18n="hw2_d">Un depósito de garantía reserva la moto.</div><span class="tp tp-a">Depósito garantía</span><span class="tp tp-g">Entrega rápida</span></div></div>
+    <div class="hw-step"><div class="hw-n">03</div><div><div class="hw-t" data-i18n="hw3_t">La moto viene con IoT Ituran instalado de fábrica</div><div class="hw-d" data-i18n="hw3_d">GPS en tiempo real, bloqueo remoto.</div><span class="tp tp-r">Sin costo extra IoT</span><span class="tp tp-b">Bloqueo remoto</span></div></div>
+    <div class="hw-step"><div class="hw-n">04</div><div><div class="hw-t" data-i18n="hw4_t">Acceso a repartidores calificados vía Didi</div><div class="hw-d" data-i18n="hw4_d">El acuerdo con Didi permite acceder a repartidores verificados.</div><span class="tp tp-g">CAC reducido</span><span class="tp tp-b">Calidad verificada</span></div></div>
+    <div class="hw-step"><div class="hw-n">05</div><div><div class="hw-t" data-i18n="hw5_t">El operador gestiona toda la flota desde un dashboard</div><div class="hw-d" data-i18n="hw5_d">Contratos digitales, pagos automáticos, geofencing.</div><span class="tp tp-b">Dashboard IoT</span><span class="tp tp-g">Alta eficiencia</span></div></div>
+  </div>
+</section>
+
+<!-- ④ PARCERIAS -->
+<section class="section" id="parcerias" style="background:var(--bg)">
+  <div class="sec-ey" data-i18n="sec04_ey">04 · Alianzas Clave</div>
+  <div class="sec-title" data-i18n="sec04_title">LA AMARRACIÓN<br>QUE NOS<br>DIFERENCIA.</div>
+  <div class="sec-sub" data-i18n="sec04_sub">Tres acuerdos que ningún competidor puede replicar de un día para otro.</div>
+  <div class="partner-grid">
+    <div class="pc pc-y">
+      <div class="pc-logo">YAMAHA</div>
+      <div class="pc-tag" data-i18n="pc_y_tag">Proveedor de flota · Precio mayorista exclusivo</div>
+      <div class="pc-desc" data-i18n="pc_y_desc">Acuerdo de precio de flota para la YBR125.</div>
+      <ul class="pc-ul"><li data-i18n="pc_y_li1">Precio preferencial YBR125</li><li data-i18n="pc_y_li2">60 km/litro</li><li data-i18n="pc_y_li3">Garantía Yamaha</li><li data-i18n="pc_y_li4">Acuerdo escala</li></ul>
+      <span class="pc-ex" data-i18n="pc_y_ex">Acuerdo exclusivo de flota</span>
+    </div>
+    <div class="pc pc-i">
+      <div class="pc-logo">ITURAN</div>
+      <div class="pc-tag" data-i18n="pc_i_tag">IoT instalado de fábrica · Sin costo de instalación</div>
+      <div class="pc-desc" data-i18n="pc_i_desc">El acuerdo más diferenciador.</div>
+      <ul class="pc-ul"><li data-i18n="pc_i_li1">GPS en tiempo real</li><li data-i18n="pc_i_li2">Bloqueo remoto</li><li data-i18n="pc_i_li3">Telemetría</li><li data-i18n="pc_i_li4">Mensualidad negociada</li></ul>
+      <span class="pc-ex" data-i18n="pc_i_ex">IoT sin costo de instalación</span>
+    </div>
+    <div class="pc pc-d">
+      <div class="pc-logo">DIDI</div>
+      <div class="pc-tag" data-i18n="pc_d_tag">Canal de adquisición · Repartidores calificados</div>
+      <div class="pc-desc" data-i18n="pc_d_desc">Acceso directo a repartidores verificados.</div>
+      <ul class="pc-ul"><li data-i18n="pc_d_li1">Base verificada</li><li data-i18n="pc_d_li2">Historial entregas</li><li data-i18n="pc_d_li3">CAC reducido</li><li data-i18n="pc_d_li4">Co-marketing</li></ul>
+      <span class="pc-ex" data-i18n="pc_d_ex">Canal directo de repartidores</span>
+    </div>
+    <div class="pc pc-t">
+      <div class="pc-logo">ITURAN MOB</div>
+      <div class="pc-tag" data-i18n="pc_t_tag">Plataforma de gestión de flota · Dashboard operativo</div>
+      <div class="pc-desc" data-i18n="pc_t_desc">Dashboard de gestión de flota integrado.</div>
+      <ul class="pc-ul"><li data-i18n="pc_t_li1">Dashboard centralizado</li><li data-i18n="pc_t_li2">Alertas automáticas</li><li data-i18n="pc_t_li3">Gestión contratos</li><li data-i18n="pc_t_li4">Escalable 10-10k motos</li></ul>
+      <span class="pc-ex" data-i18n="pc_t_ex">Plataforma de gestión integrada</span>
+    </div>
+  </div>
+</section>
+
+<!-- ⑤ PRODUCTO -->
+<section class="section" id="producto" style="background:var(--bg2)">
+  <div class="sec-ey" data-i18n="sec05_ey">05 · El Producto</div>
+  <div class="sec-title" data-i18n="sec05_title">ASÍ SE RENTA<br>UNA CHAMBIX.</div>
+  <div class="sec-sub" data-i18n="sec05_sub">Un flujo de 5 pasos. Sin papeleos, sin fiador, sin buró.</div>
+  <div class="app-wrap">
+    <div class="app-steps">
+      <button class="app-sbtn active" onclick="showScr('s1',this)"><span class="sn">01</span><span data-i18n="app_s1">Ver planes</span></button>
+      <button class="app-sbtn" onclick="showScr('s2',this)"><span class="sn">02</span><span data-i18n="app_s2">Elegir plan</span></button>
+      <button class="app-sbtn" onclick="showScr('s3',this)"><span class="sn">03</span><span data-i18n="app_s3">Datos y licencia</span></button>
+      <button class="app-sbtn" onclick="showScr('s4',this)"><span class="sn">04</span><span data-i18n="app_s4">Entrada y pago</span></button>
+      <button class="app-sbtn" onclick="showScr('s5',this)"><span class="sn">05</span><span data-i18n="app_s5">¡En fila!</span></button>
+    </div>
+    <div class="app-phone">
+      <div class="phone-notch"></div>
+      <div class="phone-scr">
+        <div class="scr active" id="s1"><div class="s-h"><span>CHAMB</span>IX</div><div class="s-sub">Elige cómo quieres chambear</div><div class="plan-c sel"><div class="plan-n">🏃 Semanal</div><div class="plan-p">$650 <span>MXN/semana</span></div><div class="plan-f">Km ilimitados · Mantenimiento incluido</div></div><div class="plan-c"><div class="plan-n">⭐ Mensual</div><div class="plan-p">$2,200 <span>MXN/mes</span></div><div class="plan-f">Km ilimitados · Soporte 24h</div></div><div class="plan-c"><div class="plan-n">🔑 Tu Moto (24m)</div><div class="plan-p">$3,200 <span>MXN/mes</span></div><div class="plan-f">Al final la moto es tuya</div></div><button class="s-btn" onclick="showScr('s2',null)">Ver planes →</button></div>
+        <div class="scr" id="s2"><div class="s-h">Plan <span>Mensual</span></div><div class="s-sub">YBR125 · Yamaha · 0 km</div><div style="background:var(--bg2);border-radius:12px;padding:.9rem;margin-bottom:10px"><div style="font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px">Incluye</div><div class="ck-row"><div class="ck">✓</div>Mantenimiento preventivo</div><div class="ck-row"><div class="ck">✓</div>IoT Ituran instalado</div><div class="ck-row"><div class="ck">✓</div>Soporte 24/7</div><div class="ck-row"><div class="ck">✓</div>Km ilimitados</div><div class="ck-row"><div class="ck">✓</div>Sin consulta de buró</div></div><button class="s-btn" onclick="showScr('s3',null)">Quiero éste →</button><button class="s-btn sec" onclick="showScr('s1',null)" style="margin-top:6px">← Volver</button></div>
+        <div class="scr" id="s3"><div class="s-h">Tus <span>datos</span></div><div class="s-sub">Rápido y sin papeleos</div><input class="s-inp" placeholder="Nombre completo"><input class="s-inp" placeholder="Teléfono celular"><input class="s-inp" placeholder="Correo electrónico"><input class="s-inp" placeholder="Código postal"><div style="background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:.7rem;margin-bottom:7px;font-size:11px;color:var(--text2);text-align:center">📷 Subir foto de licencia categoría A</div><button class="s-btn" onclick="showScr('s4',null)">Continuar →</button></div>
+        <div class="scr" id="s4"><div class="s-h">Entrada <span>y pago</span></div><div class="s-sub">Depósito de garantía</div><div style="background:var(--bg2);border-radius:12px;padding:.9rem;margin-bottom:10px"><div style="display:flex;justify-content:space-between;margin-bottom:6px;font-size:12px"><span style="color:var(--text2)">Plan mensual</span><span style="color:var(--text);font-weight:600">$2,200 MXN</span></div><div style="display:flex;justify-content:space-between;margin-bottom:6px;font-size:12px"><span style="color:var(--text2)">Depósito garantía</span><span style="color:var(--text);font-weight:600">$1,500 MXN</span></div><div style="height:1px;background:var(--border);margin:8px 0"></div><div style="display:flex;justify-content:space-between"><span style="font-size:13px;font-weight:600;color:var(--text)">Hoy pagas</span><span style="font-family:'Bebas Neue';font-size:22px;letter-spacing:.04em;color:var(--accent)">$3,700 MXN</span></div></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:7px"><div style="background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:.6rem;text-align:center;font-size:11px;color:var(--text2);cursor:pointer">💳 Tarjeta</div><div style="background:rgba(232,184,75,.08);border:1px solid var(--accent);border-radius:8px;padding:.6rem;text-align:center;font-size:11px;color:var(--accent);cursor:pointer">📱 OXXO Pay</div></div><button class="s-btn" onclick="showScr('s5',null)">Pagar y reservar →</button></div>
+        <div class="scr" id="s5"><div class="succ-box"><div class="succ-ico">🏍️</div><div class="succ-t">¡Ya estás en fila!</div><div class="succ-s">Tu Chambix YBR125 está siendo preparada. Recibirás confirmación en menos de 48 horas.</div><div class="q-bar"><div class="q-fill"></div></div><div style="font-size:10px;color:var(--text3);margin-bottom:.75rem">Tu lugar: <strong style="color:var(--accent)">#23 de 100</strong></div><div style="font-size:11px;color:var(--text2);background:var(--bg2);border-radius:8px;padding:.7rem;text-align:left;line-height:1.6">📍 Entrega: <strong style="color:var(--text)">San Pedro Garza García, NL</strong><br>📅 Estimado: <strong style="color:var(--text)">2–3 días hábiles</strong><br>💰 Próximo cobro: <strong style="color:var(--text)">en 30 días</strong></div></div></div>
+      </div>
+    </div>
+    <div class="app-feat">
+      <div class="feat-list">
+        <div class="feat-item"><div class="feat-ico">🚫</div><div><div class="feat-t" data-i18n="feat1_t">Sin buró de crédito</div><div class="feat-d" data-i18n="feat1_d">Solo licencia vigente.</div></div></div>
+        <div class="feat-item"><div class="feat-ico">📱</div><div><div class="feat-t" data-i18n="feat2_t">100% digital</div><div class="feat-d" data-i18n="feat2_d">Contrato, pagos, soporte desde el celular.</div></div></div>
+        <div class="feat-item"><div class="feat-ico">🛰️</div><div><div class="feat-t" data-i18n="feat3_t">IoT Ituran de serie</div><div class="feat-d" data-i18n="feat3_d">GPS y bloqueo remoto instalados.</div></div></div>
+        <div class="feat-item"><div class="feat-ico">🔧</div><div><div class="feat-t" data-i18n="feat4_t">Mantenimiento incluido</div><div class="feat-d" data-i18n="feat4_d">Sin sorpresas. Preventivo incluido.</div></div></div>
+        <div class="feat-item"><div class="feat-ico">🏁</div><div><div class="feat-t" data-i18n="feat5_t">Opción a compra</div><div class="feat-d" data-i18n="feat5_d">En el plan de 24 meses la moto es tuya.</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ⑥ MERCADO -->
+<section class="section" id="mercado" style="background:var(--bg)">
+  <div class="sec-ey" data-i18n="sec06_ey">06 · Mercados</div>
+  <div class="sec-title" data-i18n="sec06_title">DÓNDE OPERAMOS<br>PRIMERO.</div>
+  <div class="sec-sub" data-i18n="sec06_sub">México primero — consolidar el modelo en Monterrey y CDMX antes de expandir. Luego Colombia, Perú, Ecuador y el corredor hispano de EUA. Brasil es un mundo aparte: enorme, con barreras propias y bajo análisis estratégico separado.</div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:2rem">
+
+    <!-- MX -->
+    <div style="background:var(--bg2);border:1px solid rgba(232,184,75,.35);border-radius:var(--radius);padding:1.5rem;position:relative;overflow:hidden">
+      <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent2))"></div>
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:52px;color:rgba(232,184,75,.4);line-height:1">1</div>
+      <div style="font-size:26px;margin-bottom:4px">🇲🇽</div>
+      <div style="font-size:14px;font-weight:700;color:var(--text);margin-bottom:6px">México · Base de operación</div>
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:30px;letter-spacing:.04em;color:var(--accent)">1.6M</div>
+      <div style="font-size:10px;color:var(--text2);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px">motos/año · +10.3% 2024</div>
+      <div style="font-size:12px;color:var(--text2);line-height:1.6;margin-bottom:10px">Você já está aqui com todos os acordos fechados. <strong style="color:var(--text)">Nenhum outro mercado oferece esta vantagem competitiva.</strong> 1,6M motos vendidas em 2024 (+10,3%), Didi Food + Rappi + Uber Eats = demanda enorme de repartidores. Sem regulação de aluguel de motos — mercado nascente e aberto.</div>
+      <div style="display:flex;flex-wrap:wrap;gap:5px"><span class="mkt-tag tg">Yamaha ✓</span><span class="mkt-tag tg">Ituran ✓</span><span class="mkt-tag tg">Didi ✓</span><span class="mkt-tag ta">Foco inmediato</span></div>
+    </div>
+
+    <!-- CO -->
+    <div style="background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;position:relative;overflow:hidden">
+      <div style="position:absolute;top:0;left:0;right:0;height:3px;background:#FFD700"></div>
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:52px;color:rgba(255,255,255,.1);line-height:1">2</div>
+      <div style="font-size:26px;margin-bottom:4px">🇨🇴</div>
+      <div style="font-size:14px;font-weight:700;color:var(--text);margin-bottom:6px">Colombia · Fase 1</div>
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:30px;letter-spacing:.04em;color:var(--accent)">815K</div>
+      <div style="font-size:10px;color:var(--text2);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px">motos/año · +20% 2024</div>
+      <div style="font-size:12px;color:var(--text2);line-height:1.6;margin-bottom:10px">3º maior mercado de motos da LATAM. A Rappi nació en Bogotá — ecossistema de delivery fortíssimo. <strong style="color:var(--text)">Segmento 125cc domina 48% das vendas</strong> — perfeito para YBR125. Dominio .co aberto, Yamaha presente. Mercado de alquiler ainda nascente — chegamos antes que sature.</div>
+      <div style="display:flex;flex-wrap:wrap;gap:5px"><span class="mkt-tag tg">Rappi nasceu aqui</span><span class="mkt-tag tg">.co libre</span><span class="mkt-tag ta">12–18 meses</span></div>
+    </div>
+
+    <!-- PE -->
+    <div style="background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;position:relative;overflow:hidden">
+      <div style="position:absolute;top:0;left:0;right:0;height:3px;background:#D91023"></div>
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:52px;color:rgba(255,255,255,.1);line-height:1">3</div>
+      <div style="font-size:26px;margin-bottom:4px">🇵🇪</div>
+      <div style="font-size:14px;font-weight:700;color:var(--text);margin-bottom:6px">Perú · Fase 2</div>
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:30px;letter-spacing:.04em;color:var(--accent)">269K</div>
+      <div style="font-size:10px;color:var(--text2);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px">motos ene–ago 2025 · +16%</div>
+      <div style="font-size:12px;color:var(--text2);line-height:1.6;margin-bottom:10px">Mercado emergente con poca concurrencia en alquiler. <strong style="color:var(--text)">Lima concentra 50%+ da frota del país.</strong> PedidosYa tem 6.000 repartidores activos, Rappi crece. Dominio .pe aberto sin restricciones. Llegarías antes que el mercado se sature.</div>
+      <div style="display:flex;flex-wrap:wrap;gap:5px"><span class="mkt-tag tg">.pe libre</span><span class="mkt-tag tg">Mercado vacío</span><span class="mkt-tag ta">24–36 meses</span></div>
+    </div>
+
+    <!-- EC -->
+    <div style="background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;position:relative;overflow:hidden">
+      <div style="position:absolute;top:0;left:0;right:0;height:3px;background:#0057A8"></div>
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:52px;color:rgba(255,255,255,.1);line-height:1">4</div>
+      <div style="font-size:26px;margin-bottom:4px">🇪🇨</div>
+      <div style="font-size:14px;font-weight:700;color:var(--text);margin-bottom:6px">Ecuador · Cierra el arco andino</div>
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:30px;letter-spacing:.04em;color:var(--accent)">+22%</div>
+      <div style="font-size:10px;color:var(--text2);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px">crecimiento motos 2025</div>
+      <div style="font-size:12px;color:var(--text2);line-height:1.6;margin-bottom:10px">O Equador <strong style="color:var(--text)">fecha o arco andino</strong>: ao operar em Colômbia e Peru, fica no meio geográfico dos dois. +22% de crecimiento en motos en 2025 — o maior da região. Mercado de alquiler praticamente vazio. Quito e Guayaquil são os focos naturais.</div>
+      <div style="display:flex;flex-wrap:wrap;gap:5px"><span class="mkt-tag tg">Frontera CO+PE</span><span class="mkt-tag tg">Zero concorrentes</span><span class="mkt-tag ta">30–42 meses</span></div>
+    </div>
+
+    <!-- EUA -->
+    <div style="background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;position:relative;overflow:hidden">
+      <div style="position:absolute;top:0;left:0;right:0;height:3px;background:#3C3B6E"></div>
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:52px;color:rgba(255,255,255,.1);line-height:1">5</div>
+      <div style="font-size:26px;margin-bottom:4px">🇺🇸</div>
+      <div style="font-size:14px;font-weight:700;color:var(--text);margin-bottom:6px">EUA · Extensión de marca</div>
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:30px;letter-spacing:.04em;color:var(--accent)">60M+</div>
+      <div style="font-size:10px;color:var(--text2);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px">latinos · DoorDash + Uber Eats</div>
+      <div style="font-size:12px;color:var(--text2);line-height:1.6;margin-bottom:10px">Não como operação própria, mas como <strong style="color:var(--text)">extensão de marca nas ciudades de frontera</strong> — El Paso, San Diego, Houston, Los Angeles — onde a comunidade mexicana já conhece a Chambix. Quem conhece no México confia nos EUA.</div>
+      <div style="display:flex;flex-wrap:wrap;gap:5px"><span class="mkt-tag tg">Extensión de marca</span><span class="mkt-tag ta">Ciudades frontera</span><span class="mkt-tag ta">36–48 meses</span></div>
+    </div>
+
+    <!-- BR -->
+    <div style="background:var(--bg3);border:1px solid rgba(226,75,74,.2);border-radius:var(--radius);padding:1.5rem;position:relative;overflow:hidden">
+      <div style="position:absolute;top:0;left:0;right:0;height:3px;background:rgba(226,75,74,.4)"></div>
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:44px;color:rgba(226,75,74,.3);line-height:1">BR</div>
+      <div style="font-size:26px;margin-bottom:4px">🇧🇷</div>
+      <div style="font-size:14px;font-weight:700;color:var(--text2);margin-bottom:6px">Brasil · Bajo análisis estratégico</div>
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:30px;letter-spacing:.04em;color:var(--text3)">3.5M</div>
+      <div style="font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px">motos/año · maior mercado LATAM</div>
+      <div style="font-size:12px;color:var(--text2);line-height:1.6;margin-bottom:10px">El mayor premio da LATAM — mas bicho completamente diferente: idioma, CNPJ obligatorio, e um competidor já maduro. <strong style="color:var(--text)">Mottu tem 93k motos em 160+ cidades</strong> e foi a 4ª marca mais emplacada no Brasil em 2024. Tres caminhos: franquia, JV ou entrada direta.</div>
+      <div style="display:flex;flex-wrap:wrap;gap:5px"><span class="mkt-tag tr">CNPJ + português</span><span class="mkt-tag tr">Mottu 93k motos</span><span class="mkt-tag ta">Franquia / JV</span></div>
+    </div>
+
+  </div>
+
+  <button class="ext-btn" onclick="openEmbed('rank','Análisis Completo · Mercados LATAM')" data-i18n="mkt_btn">📊 Ver análisis completo de mercados LATAM →</button>
+</section>
+<!-- ⑦ FINANCIERO -->
+<section class="section" id="financiero" style="background:var(--bg2)">
+  <div class="sec-ey" data-i18n="sec07_ey">07 · Proyección Financiera</div>
+  <div class="sec-title" data-i18n="sec07_title">LOS NÚMEROS<br>QUE IMPORTAN.</div>
+  <div class="sec-sub" data-i18n="sec07_sub">Unit economics por moto en un contrato de 36 meses.</div>
+  <div class="fin-grid">
+    <div class="fin-c"><div class="fin-v">$34k</div><div class="fin-l" data-i18n="fin_c1_l">Costo adquisición</div><div class="fin-s" data-i18n="fin_c1_s">YBR125 precio flota Yamaha</div></div>
+    <div class="fin-c"><div class="fin-v">$2,500</div><div class="fin-l" data-i18n="fin_c2_l">Renta mensual</div><div class="fin-s" data-i18n="fin_c2_s">Plan estándar por moto</div></div>
+    <div class="fin-c"><div class="fin-v">85%</div><div class="fin-l" data-i18n="fin_c3_l">Ocupación objetivo</div><div class="fin-s" data-i18n="fin_c3_s">Con pipeline Didi activo</div></div>
+    <div class="fin-c"><div class="fin-v">$150</div><div class="fin-l" data-i18n="fin_c4_l">IoT mensual/moto</div><div class="fin-s" data-i18n="fin_c4_s">Tarifa de flota Ituran</div></div>
+  </div>
+  <div class="two-col">
+    <div style="background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem">
+      <div style="font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--text3);margin-bottom:1rem" data-i18n="fin_a_title">Escenario A — Renta pura (36m)</div>
+      <div style="display:flex;justify-content:space-between;margin-bottom:8px;font-size:13px"><span style="color:var(--text2)" data-i18n="fin_a_rec">Ingresos totales/moto</span><span style="color:var(--text);font-weight:600">$90,000 MXN</span></div>
+      <div style="display:flex;justify-content:space-between;margin-bottom:8px;font-size:13px"><span style="color:var(--text2)" data-i18n="fin_a_cos">Costos operativos</span><span style="color:var(--text);font-weight:600">~$36,000 MXN</span></div>
+      <div style="display:flex;justify-content:space-between;margin-bottom:8px;font-size:13px"><span style="color:var(--text2)" data-i18n="fin_a_rev">Valor de reventa</span><span style="color:var(--text);font-weight:600">~$19,000 MXN</span></div>
+      <div style="height:1px;background:var(--border);margin:10px 0"></div>
+      <div style="display:flex;justify-content:space-between"><span style="color:var(--text);font-weight:600" data-i18n="fin_a_gan">Ganancia neta/moto</span><span style="font-family:'Bebas Neue';font-size:24px;letter-spacing:.04em;color:var(--green)">~$73k MXN</span></div>
+    </div>
+    <div style="background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem">
+      <div style="font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--text3);margin-bottom:1rem" data-i18n="fin_b_title">Escenario B — Lease (cliente compra)</div>
+      <div style="display:flex;justify-content:space-between;margin-bottom:8px;font-size:13px"><span style="color:var(--text2)" data-i18n="fin_b_ren">Renta mensual</span><span style="color:var(--text);font-weight:600">$3,200 MXN</span></div>
+      <div style="display:flex;justify-content:space-between;margin-bottom:8px;font-size:13px"><span style="color:var(--text2)" data-i18n="fin_b_rec">Ingresos 36m</span><span style="color:var(--text);font-weight:600">$115,200 MXN</span></div>
+      <div style="display:flex;justify-content:space-between;margin-bottom:8px;font-size:13px"><span style="color:var(--text2)" data-i18n="fin_b_res">Residual cliente</span><span style="color:var(--text);font-weight:600">$5,000 MXN</span></div>
+      <div style="height:1px;background:var(--border);margin:10px 0"></div>
+      <div style="display:flex;justify-content:space-between"><span style="color:var(--text);font-weight:600" data-i18n="fin_b_gan">Ganancia neta/moto</span><span style="font-family:'Bebas Neue';font-size:24px;letter-spacing:.04em;color:var(--accent)">~$84k MXN</span></div>
+    </div>
+  </div>
+  <button class="ext-btn" onclick="openEmbed('proj','Proyección Financiera 36 Meses · YBR125')" data-i18n="fin_btn">📈 Ver proyección financiera interactiva completa →</button>
+</section>
+
+<!-- ⑧ CRESCIMENTO -->
+<section class="section" id="crescimento" style="background:var(--bg)">
+  <div class="sec-ey" data-i18n="sec08_ey">08 · Proyección de Crecimiento</div>
+  <div class="sec-title" data-i18n="sec08_title">100 → 20.000<br>MOTOS EN<br>9 AÑOS.</div>
+  <div class="sec-sub" data-i18n="sec08_sub">Un crecimiento conservador comparado con Mottu.</div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-bottom:2rem">
+    <div style="background:rgba(232,184,75,.08);border:1px solid rgba(232,184,75,.2);border-radius:var(--radius);padding:1rem">
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:11px;letter-spacing:.15em;color:var(--accent);margin-bottom:6px" data-i18n="ph0_t">🚀 FASE 0 · Meses 1–18</div>
+      <div style="font-size:22px;font-weight:700;color:var(--text);margin-bottom:4px">100 → 1.000</div>
+      <div style="font-size:12px;color:var(--text2);line-height:1.5" data-i18n="ph0_d">Inversión: MXN 35,5M</div>
+    </div>
+    <div style="background:rgba(74,143,212,.08);border:1px solid rgba(74,143,212,.2);border-radius:var(--radius);padding:1rem">
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:11px;letter-spacing:.15em;color:var(--blue);margin-bottom:6px" data-i18n="ph1_t">📈 FASE 1 · Meses 19–78</div>
+      <div style="font-size:22px;font-weight:700;color:var(--text);margin-bottom:4px">1.000 → 10.000</div>
+      <div style="font-size:12px;color:var(--text2);line-height:1.5" data-i18n="ph1_d">Inversión: MXN 319,5M</div>
+    </div>
+    <div style="background:rgba(76,175,106,.08);border:1px solid rgba(76,175,106,.2);border-radius:var(--radius);padding:1rem">
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:11px;letter-spacing:.15em;color:var(--green);margin-bottom:6px" data-i18n="ph2_t">⚡ FASE 2 · Meses 79–114</div>
+      <div style="font-size:22px;font-weight:700;color:var(--text);margin-bottom:4px">10.000 → 20.000</div>
+      <div style="font-size:12px;color:var(--text2);line-height:1.5" data-i18n="ph2_d">Inversión: MXN 355M</div>
+    </div>
+    <div style="background:var(--bg2);border:1px solid var(--border2);border-radius:var(--radius);padding:1rem">
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:11px;letter-spacing:.15em;color:var(--text3);margin-bottom:6px" data-i18n="tot_t">📊 TOTAL 114 MESES</div>
+      <div style="font-size:22px;font-weight:700;color:var(--accent2);margin-bottom:4px">MXN 669M</div>
+      <div style="font-size:12px;color:var(--text2);line-height:1.5" data-i18n="tot_d">Ganancia acumulada total</div>
+    </div>
+  </div>
+  <div style="background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:.85rem 1.25rem;margin-bottom:1.5rem;font-size:12px;color:var(--text2);line-height:1.65" data-i18n="crec_viavel">Crecimiento conservador vs. la competencia.</div>
+  <button class="ext-btn" onclick="openEmbed('cresc','Proyección de Crecimiento 114 Meses')" data-i18n="crec_btn">📈 Ver gráficos interactivos de crecimiento →</button>
+</section>
+
+<!-- ⑨ PARA EL INVERSIONISTA -->
+<section class="section" id="inversionista" style="background:var(--bg2)">
+  <div class="sec-ey" data-i18n="inv_ey">09 · Para el Inversionista</div>
+  <div class="sec-title"><span data-i18n="inv_title1">CUÁNTO PONES.</span><br><span data-i18n="inv_title2">CUÁNDO RECIBES.</span><br><span data-i18n="inv_title3">QUÉ VALE.</span></div>
+  <div class="sec-sub" data-i18n="inv_sub">35% de la empresa disponible para inversionistas. <strong>Estructura flexible</strong> — desde un solo cheque hasta 5 inversionistas a 7% cada uno. Derecho de preferencia entre socios para cualquier salida futura.</div>
+
+  <!-- Calculadora por monto -->
+  <div style="background:var(--bg3);border:1px solid rgba(232,184,75,.25);border-radius:var(--radius);padding:1.5rem;margin-bottom:1.5rem">
+    <div style="font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:1rem" data-i18n="inv_slider_lbl">Tu inversión — ajusta el monto</div>
+    <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:1rem">
+      <label style="font-size:13px;color:var(--text2)">USD</label>
+      <input type="range" min="100000" max="3818106" step="50000" value="763621"
+        id="sl-inv" oninput="calcInv()"
+        style="flex:1;min-width:200px;accent-color:var(--accent)">
+      <span id="inv-val" style="font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:.04em;color:var(--accent2);min-width:140px">USD 763k</span>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px" id="inv-kpis"></div>
+  </div>
+
+  <!-- Tabela de ciclos -->
+  <div style="margin-bottom:1.5rem">
+    <div style="font-size:13px;font-weight:600;color:var(--text);margin-bottom:.75rem" data-i18n="inv_table_note">A cada 36 meses — a frota se renova com o próprio caixa. Você não coloca mais nada.</div>
+    <div style="overflow-x:auto">
+      <table style="width:100%;border-collapse:collapse;font-size:13px" id="inv-table">
+        <thead>
+          <tr style="border-bottom:1px solid var(--border2)">
+            <th style="text-align:left;padding:8px 12px;color:var(--text2);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase" data-i18n="inv_col1">Ciclo</th>
+            <th style="text-align:left;padding:8px 12px;color:var(--text2);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase" data-i18n="inv_col2">Período</th>
+            <th style="text-align:right;padding:8px 12px;color:var(--text2);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase" data-i18n="inv_col3">Dividendo recibido</th>
+            <th style="text-align:right;padding:8px 12px;color:var(--text2);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase" data-i18n="inv_col4">Acumulado</th>
+            <th style="text-align:right;padding:8px 12px;color:var(--text2);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase" data-i18n="inv_col5">% capital recuperado</th>
+          </tr>
+        </thead>
+        <tbody id="inv-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Exit -->
+  <div style="background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem;margin-bottom:1.5rem">
+    <div style="font-size:13px;font-weight:600;color:var(--text);margin-bottom:.75rem" data-i18n="inv_exit_title">🚪 Si quieres salir — el precio es de mercado</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px" id="exit-kpis"></div>
+    <div style="font-size:12px;color:var(--text2);margin-top:1rem;line-height:1.65">
+      <span data-i18n="inv_exit_note">La empresa con 2.500 motos genera MXN 29,4M de EBITDA anual. A múltiplos de mercado de empresas de renta de activos (6–10× EBITDA), el valor está claro. Si quieres salir, los demás socios tienen derecho de preferencia — compran tu parte al mismo precio que cualquier tercero. Con 5 inversionistas, cada uno puede absorver ¼ de la parte del que sale sin capital adicional, solo redirigiendo un ciclo de dividendos.
+    </div>
+  </div>
+
+  <!-- Nota sobre dividendo mensual -->
+  <div style="background:rgba(232,184,75,.06);border:1px solid rgba(232,184,75,.2);border-radius:var(--radius);padding:1rem;font-size:12px;color:var(--text2);line-height:1.7">
+    <strong style="color:var(--accent)" data-i18n="inv_div_q">¿Se puede recibir dividendo mensualmente?</strong> Sí. Con una política de distribución mensual aprobada en asamblea, el dividendo entra en tu cuenta todos los meses a partir del mes 29. No es un bono anual — es flujo de caja recurrente, como un alquiler inmobiliario bien estructurado.
+  </div>
+</section>
+
+<!-- ⑩ RIESGOS -->
+<section class="section" id="riesgos" style="background:var(--bg)">
+  <div class="sec-ey" data-i18n="ris_ey">10 · Por qué no es riesgoso</div>
+  <div class="sec-title"><span data-i18n="ris_title1">LAS PREGUNTAS</span><br><span data-i18n="ris_title2">DIFÍCILES.</span><br><span data-i18n="ris_title3">LAS RESPUESTAS.</span></div>
+  <div class="sec-sub" data-i18n="ris_sub">No ocultamos los riesgos — los analizamos. Cada escenario adverso tiene una respuesta concreta porque el modelo fue diseñado para sobrevivir a ellos.</div>
+
+  <div style="display:flex;flex-direction:column;gap:12px;margin-top:1.5rem">
+
+    <div style="background:var(--bg2);border:1px solid var(--border);border-left:3px solid var(--green);border-radius:var(--radius);padding:1.25rem">
+      <div style="font-size:14px;font-weight:600;color:var(--text);margin-bottom:.5rem" data-i18n="ris_q1">¿Y si la ocupación cae por debajo del 85%?</div>
+      <div style="font-size:13px;color:var(--text2);line-height:1.65" data-i18n="ris_a1">El modelo fue auditado y sobrevive hasta <strong style="color:var(--text)">80% de ocupación</strong> con lucro positivo. Y el crecimiento es gradual por diseño: empezamos con 100 motos, luego 100 más, luego 500 — siempre en función de la respuesta real del mercado. Si la demanda estagna, paramos de comprar. <strong style="color:var(--text)">Nunca apostamos todo de una vez.</strong></div>
+    </div>
+
+    <div style="background:var(--bg2);border:1px solid var(--border);border-left:3px solid var(--green);border-radius:var(--radius);padding:1.25rem">
+      <div style="font-size:14px;font-weight:600;color:var(--text);margin-bottom:.5rem" data-i18n="ris_q2">¿Y la inadimplencia? ¿Y si no pagan?</div>
+      <div style="font-size:13px;color:var(--text2);line-height:1.65" data-i18n="ris_a2">IoT Ituran instalado de fábrica: la moto se <strong style="color:var(--text)">bloquea en segundos</strong> ante mora. El contrato permite recuperación inmediata. Multa contractual que encarece el incumplimiento. Historial quemado. La base Didi es de repartidores activos y verificados — no es el público general. <strong style="color:var(--text)">El riesgo de crédito está estructuralmente mitigado.</strong></div>
+    </div>
+
+    <div style="background:var(--bg2);border:1px solid var(--border);border-left:3px solid var(--green);border-radius:var(--radius);padding:1.25rem">
+      <div style="font-size:14px;font-weight:600;color:var(--text);margin-bottom:.5rem" data-i18n="ris_q3">¿Y si Mottu entra fuerte en México?</div>
+      <div style="font-size:13px;color:var(--text2);line-height:1.65" data-i18n="ris_a3">Mottu ya está en México — y eso <strong style="color:var(--text)">valida el mercado</strong>. La diferencia: ellos operan con motos de marcas indias. Chambix opera con <strong style="color:var(--text)">Yamaha YBR125</strong> — calidad japonesa comprobada. Para un repartidor que vive de su moto, la calidad importa. Cuando tiene la opción, elige mejor. Además, nuestros acuerdos con Yamaha, Ituran y Didi no son replicables de un día para otro.</div>
+    </div>
+
+    <div style="background:var(--bg2);border:1px solid var(--border);border-left:3px solid var(--green);border-radius:var(--radius);padding:1.25rem">
+      <div style="font-size:14px;font-weight:600;color:var(--text);margin-bottom:.5rem" data-i18n="ris_q4">¿Y si Yamaha cancela el acuerdo?</div>
+      <div style="font-size:13px;color:var(--text2);line-height:1.65" data-i18n="ris_a4"><strong style="color:var(--text)">Yamaha quiere vender motos.</strong> Es su negocio. Ninguna empresa cancela a un cliente que compra en escala creciente. El límite es la capacidad de producción en LATAM — no la voluntad. Crecemos al ritmo que ellos pueden abastecer, lo cual refuerza la escalada gradual.</div>
+    </div>
+
+    <div style="background:var(--bg2);border:1px solid var(--border);border-left:3px solid var(--green);border-radius:var(--radius);padding:1.25rem">
+      <div style="font-size:14px;font-weight:600;color:var(--text);margin-bottom:.5rem" data-i18n="ris_q5">¿Y si cambia la regulación del sector?</div>
+      <div style="font-size:13px;color:var(--text2);line-height:1.65" data-i18n="ris_a5">Una regulación de delivery afecta a Rappi, Didi Comida, Uber Eats — los contratantes de los repartidores. Chambix <strong style="color:var(--text)">alquila motos</strong>: es una categoría jurídica diferente. Si regulan el sector, nuestro cliente se formaliza más — lo que es buena noticia para nosotros. El modelo formal es una <strong style="color:var(--text)">ventaja frente al mercado informal</strong>.</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ⑪ USE OF FUNDS -->
+<section class="section" id="usofunds" style="background:var(--bg2)">
+  <div class="sec-ey" data-i18n="uof_ey">11 · Uso del Capital</div>
+  <div class="sec-title"><span data-i18n="uof_title1">PARA QUÉ</span><br><span data-i18n="uof_title2">ES EL DINERO.</span></div>
+  <div class="sec-sub" data-i18n="uof_sub">Capital total: <strong>USD 3,82M en dos rondas.</strong> Más del 90% va directo a activo físico — motos que generan ingreso desde el día 1.</div>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:1.5rem;margin-bottom:2rem">
+    <div style="background:var(--bg3);border-radius:var(--radius);padding:1.25rem;position:relative;overflow:hidden">
+      <div style="position:absolute;top:0;left:0;right:0;height:3px;background:var(--accent)"></div>
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:40px;letter-spacing:.04em;color:var(--accent2)">75%</div>
+      <div style="font-size:14px;font-weight:600;color:var(--text);margin-bottom:4px" data-i18n="uof_c1_t">Compra de flota</div>
+      <div style="font-size:12px;color:var(--text2);line-height:1.5" data-i18n="uof_c1_d">USD 2,86M → 2.500 motos YBR125 + emplacamiento. Ativo físico que genera ingreso desde el día 1.</div>
+    </div>
+    <div style="background:var(--bg3);border-radius:var(--radius);padding:1.25rem;position:relative;overflow:hidden">
+      <div style="position:absolute;top:0;left:0;right:0;height:3px;background:var(--blue)"></div>
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:40px;letter-spacing:.04em;color:var(--blue)">9%</div>
+      <div style="font-size:14px;font-weight:600;color:var(--text);margin-bottom:4px" data-i18n="uof_c2_t">App & tecnología</div>
+      <div style="font-size:12px;color:var(--text2);line-height:1.5" data-i18n="uof_c2_d">USD 340k → desarrollo del app, dashboard operacional, integraciones IoT Ituran y Didi.</div>
+    </div>
+    <div style="background:var(--bg3);border-radius:var(--radius);padding:1.25rem;position:relative;overflow:hidden">
+      <div style="position:absolute;top:0;left:0;right:0;height:3px;background:var(--green)"></div>
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:40px;letter-spacing:.04em;color:var(--green)">9%</div>
+      <div style="font-size:14px;font-weight:600;color:var(--text);margin-bottom:4px" data-i18n="uof_c3_t">Capital de trabajo</div>
+      <div style="font-size:12px;color:var(--text2);line-height:1.5" data-i18n="uof_c3_d">USD 340k → 3 meses de overhead, mantenimiento preventivo, buffer operacional para los primeros meses.</div>
+    </div>
+    <div style="background:var(--bg3);border-radius:var(--radius);padding:1.25rem;position:relative;overflow:hidden">
+      <div style="position:absolute;top:0;left:0;right:0;height:3px;background:var(--text2)"></div>
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:40px;letter-spacing:.04em;color:var(--text2)">7%</div>
+      <div style="font-size:14px;font-weight:600;color:var(--text);margin-bottom:4px" data-i18n="uof_c4_t">Legal & marca</div>
+      <div style="font-size:12px;color:var(--text2);line-height:1.5" data-i18n="uof_c4_d">USD 280k → constitución empresa, contratos parassociais, registro IMPI + WIPO, domínios, reserva.</div>
+    </div>
+  </div>
+
+  <div style="background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius);padding:1rem;font-size:12px;color:var(--text2);line-height:1.7" data-i18n="uof_note">
+    <strong style="color:var(--text)">Nota:</strong> Cero capital para salarios en el pre-seed. El salario del CEO inicia cuando la primera moto es alquilada — no antes. Esto garantiza que el 100% del capital inicial va al negocio, no a la operación de la empresa.
+  </div>
+</section>
+
+<!-- ⑫ ROADMAP -->
+<section class="section" id="roadmap" style="background:var(--bg2)">
+  <div class="sec-ey" data-i18n="sec09_ey">09 · Roadmap</div>
+  <div class="sec-title" data-i18n="sec09_title">EL PLAN<br>PASO A PASO.</div>
+  <div class="sec-sub" data-i18n="sec09_sub">Expansión por fases. México primero, LATAM después.</div>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-phase" data-i18n="tl0_phase">Fase 0 · Ahora — Año 1</div>
+      <div class="tl-title" data-i18n="tl0_title">MONTERREY · CIUDAD DE MÉXICO</div>
+      <div class="tl-desc" data-i18n="tl0_desc">Lanzamiento con 100–200 motos.</div>
+      <div class="tl-meta"><span class="tp tp-a tl-badge">100–200 motos</span><span class="tp tp-g tl-badge">Yamaha + Ituran + Didi</span><span class="tp tp-b tl-badge">App v1 live</span></div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-phase" data-i18n="tl1_phase">Fase 1 · 12–18 meses</div>
+      <div class="tl-title" data-i18n="tl1_title">GDL · NORTE MX · COLOMBIA</div>
+      <div class="tl-desc" data-i18n="tl1_desc">Expansión a 500–1.000 motos en México.</div>
+      <div class="tl-meta"><span class="tp tp-a tl-badge">500–1k motos MX</span><span class="tp tp-g tl-badge">Colombia</span><span class="tp tp-b tl-badge">Marca LATAM</span></div>
+    </div>
+    <div class="tl-item future">
+      <div class="tl-phase" data-i18n="tl2_phase">Fase 2 · 24–42 meses</div>
+      <div class="tl-title" data-i18n="tl2_title">PERÚ · ECUADOR · EUA HISPANO</div>
+      <div class="tl-desc" data-i18n="tl2_desc">Lima, Ecuador y ciudades de frontera EUA.</div>
+      <div class="tl-meta"><span class="tl-badge" style="background:var(--bg4);color:var(--text3)">Lima · .pe</span><span class="tl-badge" style="background:var(--bg4);color:var(--text3)">Ecuador +22%</span><span class="tl-badge" style="background:var(--bg4);color:var(--text3)">EUA frontera</span></div>
+    </div>
+    <div class="tl-item future">
+      <div class="tl-phase" data-i18n="tl3_phase">Fase 3 · 48+ meses · Bajo análisis</div>
+      <div class="tl-title" data-i18n="tl3_title">BRASIL · ESTRATEGIA A DEFINIR</div>
+      <div class="tl-desc" data-i18n="tl3_desc">El mayor mercado. Estrategia en análisis.</div>
+      <div class="tl-meta"><span class="tl-badge" style="background:rgba(226,75,74,.1);color:var(--red)">3.5M motos/año</span><span class="tl-badge" style="background:var(--bg4);color:var(--text3)">Franquicia / JV</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ⑩ EQUIPO -->
+<section class="section" id="equipo" style="background:var(--bg)">
+  <div class="sec-ey" data-i18n="sec10_ey">10 · Equipo</div>
+  <div class="sec-title" data-i18n="sec10_title">QUIÉN HAY<br>DETRÁS.</div>
+  <div class="founder-c">
+    <div class="founder-av">VS</div>
+    <div>
+      <div class="founder-n">Víctor Serra</div>
+      <div class="founder-t" data-i18n="founder_title">Fundador & CEO · Chambix</div>
+      <div class="founder-bio" data-i18n="founder_bio">Fundador del concepto Chambix.</div>
+      <div class="founder-ct"><span class="fc-i">📍 Monterrey, NL · México</span><span class="fc-i">✉ <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="e89e818b9c879ac69b8d9a9a89a88b8089858a8190c69a8d869c">[email&#160;protected]</a></span></div>
+    </div>
+  </div>
+  <div class="looking-c">
+    <div class="looking-t" data-i18n="looking_t">¿Qué busca Chambix en esta ronda?</div>
+    <ul class="looking-ul">
+      <li data-i18n="look_li1">Capital semilla para la primera flota.</li>
+      <li data-i18n="look_li2">Inversionistas con experiencia en movilidad.</li>
+      <li data-i18n="look_li3">Socios estratégicos en delivery.</li>
+      <li data-i18n="look_li4">Fondo o ángel con apetito asset-backed + tech.</li>
+    </ul>
+  </div>
+  <button class="ext-btn" onclick="openEmbed('slog','Estrategia de Comunicación & Marca')" data-i18n="slog_btn">🎨 Ver estrategia de comunicación y marca →</button>
+</section>
+
+<!-- ⑪ LEGAL -->
+<section class="section" id="legal" style="background:var(--bg);min-height:auto;padding-bottom:3rem">
+  <div class="sec-ey" data-i18n="sec11_ey">11 · Legal & Confidencialidad</div>
+  <div class="sec-title" data-i18n="sec11_title">PROTECCIÓN<br>DEL CONCEPTO.</div>
+  <div class="three-col">
+    <div class="stat-c" style="border:1px solid rgba(76,175,106,.3)"><div style="font-size:12px;font-weight:700;color:var(--green);margin-bottom:8px;letter-spacing:.06em;text-transform:uppercase" data-i18n="impi_t">✓ IMPI · México</div><div style="font-size:13px;font-weight:600;color:var(--text);margin-bottom:4px" data-i18n="impi_name">CHAMBIX — Libre</div><div style="font-size:12px;color:var(--text2);line-height:1.5" data-i18n="impi_d">Consultado marzo 2026.</div></div>
+    <div class="stat-c" style="border:1px solid rgba(76,175,106,.3)"><div style="font-size:12px;font-weight:700;color:var(--green);margin-bottom:8px;letter-spacing:.06em;text-transform:uppercase" data-i18n="wipo_t">✓ WIPO · Internacional</div><div style="font-size:13px;font-weight:600;color:var(--text);margin-bottom:4px" data-i18n="wipo_name">CHAMBIX — Libre globalmente</div><div style="font-size:12px;color:var(--text2);line-height:1.5" data-i18n="wipo_d">Sin registro ni solicitud.</div></div>
+    <div class="stat-c" style="border:1px solid rgba(232,184,75,.3)"><div style="font-size:12px;font-weight:700;color:var(--accent);margin-bottom:8px;letter-spacing:.06em;text-transform:uppercase" data-i18n="warn_t">⚠ chambix.com · Warning leve</div><div style="font-size:13px;font-weight:600;color:var(--text);margin-bottom:4px" data-i18n="warn_name">Dominio ocupado · Riesgo bajo</div><div style="font-size:12px;color:var(--text2);line-height:1.5" data-i18n="warn_d">Plataforma de freelancers, sin actividad desde 2023.</div></div>
+  </div>
+  <div class="legal-box" style="margin-top:1.5rem">
+    <div class="legal-t" data-i18n="dom_title">Dominios disponibles — registrar esta semana</div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px">
+      <span style="font-family:monospace;font-size:12px;padding:4px 12px;background:rgba(76,175,106,.1);border:1px solid rgba(76,175,106,.3);border-radius:6px;color:var(--green)">chambix.mx ✓</span>
+      <span style="font-family:monospace;font-size:12px;padding:4px 12px;background:rgba(76,175,106,.1);border:1px solid rgba(76,175,106,.3);border-radius:6px;color:var(--green)">chambix.rent ✓</span>
+      <span style="font-family:monospace;font-size:12px;padding:4px 12px;background:rgba(76,175,106,.1);border:1px solid rgba(76,175,106,.3);border-radius:6px;color:var(--green)">chambix.co ✓</span>
+      <span style="font-family:monospace;font-size:12px;padding:4px 12px;background:rgba(76,175,106,.1);border:1px solid rgba(76,175,106,.3);border-radius:6px;color:var(--green)">chambix.pe ✓</span>
+      <span style="font-family:monospace;font-size:12px;padding:4px 12px;background:rgba(76,175,106,.1);border:1px solid rgba(76,175,106,.3);border-radius:6px;color:var(--green)">chambix.us ✓</span>
+    </div>
+  </div>
+  <div class="legal-box">
+    <div class="legal-t" data-i18n="legal_t">Aviso de Confidencialidad y Propiedad Intelectual</div>
+    <div class="legal-p" data-i18n="legal_p">Este documento es propiedad exclusiva de Víctor Serra / Chambix.</div>
+  </div>
+</section>
+
+</div></div></div>
+
+<!-- EMBED OVERLAY -->
+<div id="emb-ov">
+  <div id="emb-rank" class="emb-panel">
+    <div class="emb-bar-top"><button class="emb-back-btn" onclick="closeEmbed()">← Volver al material</button><span class="emb-bar-label">Análisis Completo · Mercados LATAM</span></div>
+    <iframe src="ranking_mercados_moto_latam.html" style="width:100%;height:calc(100vh - 54px);border:none;display:block;background:#0c0c0c" loading="lazy"></iframe>
+    <div class="emb-bar-bot"><button class="emb-back-btn emb-back-btn-gold" onclick="closeEmbed()">← Volver al material de inversión</button></div>
+  </div>
+  <div id="emb-proj" class="emb-panel">
+    <div class="emb-bar-top"><button class="emb-back-btn" onclick="closeEmbed()">← Volver al material</button><span class="emb-bar-label">Proyección Financiera 36 Meses · YBR125</span></div>
+    <iframe src="projecao_motos_mexico.html" style="width:100%;height:calc(100vh - 54px);border:none;display:block;background:#1e1e1c" loading="lazy"></iframe>
+    <div class="emb-bar-bot"><button class="emb-back-btn emb-back-btn-gold" onclick="closeEmbed()">← Volver al material de inversión</button></div>
+  </div>
+  <div id="emb-cresc" class="emb-panel">
+    <div class="emb-bar-top"><button class="emb-back-btn" onclick="closeEmbed()">← Volver al material</button><span class="emb-bar-label">Proyección de Crecimiento 114 Meses</span></div>
+    <iframe src="chambix_crescimento.html" style="width:100%;height:calc(100vh - 54px);border:none;display:block;background:#0a0a0a" loading="lazy"></iframe>
+    <div class="emb-bar-bot"><button class="emb-back-btn emb-back-btn-gold" onclick="closeEmbed()">← Volver al material de inversión</button></div>
+  </div>
+  <div id="emb-slog" class="emb-panel">
+    <div class="emb-bar-top"><button class="emb-back-btn" onclick="closeEmbed()">← Volver al material</button><span class="emb-bar-label">Estrategia de Comunicación & Marca</span></div>
+    <iframe src="chambix_slogans.html" style="width:100%;height:calc(100vh - 54px);border:none;display:block;background:#0c0c0c" loading="lazy"></iframe>
+    <div class="emb-bar-bot"><button class="emb-back-btn emb-back-btn-gold" onclick="closeEmbed()">← Volver al material de inversión</button></div>
+  </div>
+</div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+const T = {"es":{"nda_tag":"⚠ Material Estrictamente Confidencial","nda_title":"Acuerdo de Confidencialidad","nda_text":"Este documento contiene <strong>información confidencial y propietaria</strong> de Chambix / Víctor Serra. Al acceder, usted acepta no divulgar, reproducir ni compartir el contenido sin autorización escrita expresa del propietario. El acceso queda registrado.","nda_check":"Acepto los términos de <strong>confidencialidad y no divulgación</strong>. Entiendo que el contenido es propiedad exclusiva de <strong>Víctor Serra / Chambix</strong> (Monterrey, NL, México) y no puede reproducirse sin autorización escrita.","nda_btn":"Acepto — Ver Material Confidencial","nda_ph_name":"Nombre completo *","nda_ph_org":"Empresa / Fondo / Institución *","nda_ph_email":"Correo electrónico *","sb_sub":"Material para Inversionistas","nav_overview":"Overview","nav_hero":"La Oportunidad","nav_prob":"El Problema","nav_sol":"La Solución","nav_vent":"Ventajas","nav_ali":"Alianzas Clave","nav_prod":"El Producto","nav_num":"Números","nav_merc":"Mercados","nav_proy":"Proyección","nav_crec":"Crecimiento","nav_emp":"Empresa","nav_road":"Roadmap","nav_equi":"Equipo","nav_legal":"Legal & NDA","hero_pre":"Ronda de Pre-Seed · Material Confidencial · 2026","hero_l1":"CADA VUELTA","hero_l2":"ES UN BILLETE.","hero_l2_note":"<em style=\"font-size:13px;color:var(--text3);font-family:'Barlow',sans-serif;font-weight:400;letter-spacing:0\">(\"Cada viagem é um dinheiro\" / \"Every ride is money in the pocket\")</em>","hero_desc":"<strong>Chambix</strong> es la primera plataforma de renta de motocicletas para repartidores en México, con tecnología IoT instalada de fábrica, acceso directo a plataformas de delivery y acuerdos exclusivos con Yamaha, Ituran y Didi.","hstat1_lbl":"Motos/año MX 2024","hstat2_lbl":"IoT extra al cliente","hstat3_lbl":"Alianzas únicas","hstat4_lbl":"Países objetivo","sec02_ey":"02 · El Problema","sec02_title":"EL REPARTIDOR<br>SIN MOTO.","sec02_sub":"Hay millones de personas que quieren trabajar como repartidores pero enfrentan una barrera imposible: <strong>necesitan una moto para ganar, pero necesitan dinero para comprar la moto</strong>.","prob1_t":"Crédito inaccesible","prob1_d":"Una YBR125 cuesta $43.000 MXN. El repartidor promedio no califica para crédito bancario. Las financieras cobran hasta 40% anual.","prob2_t":"Sin IoT = sin control real","prob2_d":"Las pocas rentas que existen no incluyen rastreo ni telemetría. El operador asume todo el riesgo de robo o accidente sin herramientas para mitigarlo.","prob3_t":"Plataformas sin solución","prob3_d":"Didi, Rappi y Uber Eats necesitan repartidores pero no les resuelven la herramienta. El repartidor queda solo en la cadena que genera miles de millones.","prob4_t":"Mercado formal inexistente","prob4_d":"No hay un operador profesional, tecnológico y escalable de renta de motos para trabajo en México. El mercado está atomizado en individuos con 1–5 motos sin app ni sistema.","prob_quote":"\"Tengo la app, tengo la licencia, tengo las ganas. Solo me falta la moto.\"","prob_cite":"— El cliente de Chambix. Hay millones como él.","sec03_ey":"03 · La Solución","sec03_title":"CÓMO FUNCIONA<br>CHAMBIX.","sec03_sub":"Un modelo simple con tres capas que ningún competidor actual tiene al mismo tiempo: <strong>moto + tecnología + acceso a trabajo</strong>.","hw1_t":"El repartidor se registra en el app","hw1_d":"Sube su licencia categoría A, valida su identidad y elige su plan. Sin buró de crédito. Sin fiador. Sin papeleos. Todo desde el celular.","hw2_t":"Paga una entrada y entra a la fila","hw2_d":"Un depósito de garantía reserva la moto. La entrega es en días. El primer pedal ya genera ingreso.","hw3_t":"La moto viene con IoT Ituran instalado de fábrica","hw3_d":"GPS en tiempo real, bloqueo remoto, telemetría. <strong>Sin costo adicional al cliente.</strong> Ituran negoció precio de flota directamente con Chambix — el diferencial que hace el modelo más seguro que cualquier competidor.","hw4_t":"Acceso a repartidores calificados vía Didi","hw4_d":"El acuerdo con Didi permite acceder a repartidores activos y verificados. CAC reducido, calidad de cliente más alta.","hw5_t":"El operador gestiona toda la flota desde un dashboard","hw5_d":"Contratos digitales, pagos automáticos, alertas de mantenimiento, geofencing. La moto que no paga se bloquea remotamente. 100 motos manejadas por 3 personas.","sec04_ey":"04 · Alianzas Clave","sec04_title":"LA AMARRACIÓN<br>QUE NOS<br>DIFERENCIA.","sec04_sub":"Tres acuerdos que tardaron meses en construirse y que <strong>ningún competidor puede replicar de un día para otro</strong>. Esta es la ventaja competitiva real de Chambix.","pc_y_tag":"Proveedor de flota · Precio mayorista exclusivo","pc_y_desc":"Acuerdo de <strong>precio de flota para la YBR125</strong> — la moto de trabajo líder de Yamaha en México. El descuento vs. precio de mostrador mejora directamente el unit economics de cada moto rentada.","pc_y_li1":"Precio preferencial de flota YBR125 (modelo de trabajo líder)","pc_y_li2":"60 km/litro — ideal para rutas urbanas de delivery","pc_y_li3":"Garantía y red de talleres Yamaha en toda la República","pc_y_li4":"Acuerdo escala con volumen de flota","pc_y_ex":"Acuerdo exclusivo de flota","pc_i_tag":"IoT instalado de fábrica · Sin costo de instalación","pc_i_desc":"El acuerdo más diferenciador: <strong>IoT instalado de fábrica</strong>, sin costo de instalación y con mensualidad negociada como precio de flota. Control total de cada vehículo desde el dashboard.","pc_i_li1":"GPS en tiempo real — ubicación permanente de cada moto","pc_i_li2":"Bloqueo remoto — si no paga, la moto se inmoviliza en segundos","pc_i_li3":"Telemetría — velocidad, rutas, comportamiento del conductor","pc_i_li4":"Mensualidad negociada: ~$150 MXN/moto vs. $300+ en el mercado","pc_i_ex":"IoT sin costo de instalación","pc_d_tag":"Canal de adquisición · Repartidores calificados","pc_d_desc":"Acceso directo a <strong>repartidores activos y verificados</strong> de Didi. Reduce el costo de adquisición de clientes y mejora el perfil de riesgo.","pc_d_li1":"Acceso a base de repartidores verificados y activos","pc_d_li2":"Clientes con historial de entregas — riesgo de pago más bajo","pc_d_li3":"CAC reducido vs. adquisición orgánica o pagada","pc_d_li4":"Potencial de co-marketing con la plataforma","pc_d_ex":"Canal directo de repartidores","pc_t_tag":"Plataforma de gestión de flota · Dashboard operativo","pc_t_desc":"La rama de movilidad de Ituran provee el <strong>dashboard de gestión de flota</strong> — control centralizado de cada moto, contratos y pagos. Todo integrado y escalable.","pc_t_li1":"Dashboard centralizado en tiempo real","pc_t_li2":"Alertas automáticas: mantenimiento, zona de riesgo, mora","pc_t_li3":"Gestión de contratos y pagos integrada","pc_t_li4":"Escalable: misma plataforma de 10 a 10.000 motos","pc_t_ex":"Plataforma de gestión integrada","sec05_ey":"05 · El Producto","sec05_title":"ASÍ SE RENTA<br>UNA CHAMBIX.","sec05_sub":"Un flujo de 5 pasos. Para el repartidor que tiene 10 minutos y un celular. <strong>Sin papeleos, sin fiador, sin buró.</strong>","app_s1":"Ver planes","app_s2":"Elegir plan","app_s3":"Datos y licencia","app_s4":"Entrada y pago","app_s5":"¡En fila!","feat1_t":"Sin buró de crédito","feat1_d":"Solo licencia vigente y comprobante de domicilio. El historial en delivery vale más que el buró.","feat2_t":"100% digital","feat2_d":"Contrato, pagos, soporte y renovaciones desde el celular. Sin visitar oficina.","feat3_t":"IoT Ituran de serie","feat3_d":"GPS y bloqueo remoto instalados. Si el cliente no paga, el operador puede inmovilizarla en segundos.","feat4_t":"Mantenimiento incluido","feat4_d":"Sin sorpresas. Preventivo incluido en todos los planes. Si se poncha, Chambix va donde está el cliente.","feat5_t":"Opción a compra","feat5_d":"En el plan de 24 meses, el cliente puede quedarse con la moto al final. La renta se convierte en inversión.","sec06_ey":"06 · Mercados","sec06_title":"DÓNDE OPERAMOS<br>PRIMERO.","sec06_sub":"México primero — consolidar el modelo en Monterrey y CDMX antes de expandir. Luego Colombia, Perú, Ecuador y el corredor hispano de EUA. Brasil es un mundo aparte: enorme, con barreras propias y bajo análisis estratégico separado.","mkt_btn":"📊 Ver análisis completo de mercados LATAM →","sec07_ey":"07 · Proyección Financiera","sec07_title":"LOS NÚMEROS<br>QUE IMPORTAN.","sec07_sub":"Unit economics por moto en un contrato de 36 meses. La rentabilidad es por unidad — lo que hace el modelo escalable desde la primera moto.","fin_c1_l":"Costo adquisición","fin_c1_s":"YBR125 precio flota Yamaha","fin_c2_l":"Renta mensual","fin_c2_s":"Plan estándar por moto","fin_c3_l":"Ocupación objetivo","fin_c3_s":"Con pipeline Didi activo","fin_c4_l":"IoT mensual/moto","fin_c4_s":"Tarifa de flota Ituran","fin_a_title":"Escenario A — Renta pura (36m)","fin_a_rec":"Ingresos totales/moto","fin_a_cos":"Costos operativos","fin_a_rev":"Valor de reventa","fin_a_gan":"Ganancia neta/moto","fin_b_title":"Escenario B — Lease (cliente compra)","fin_b_ren":"Renta mensual","fin_b_rec":"Ingresos 36m","fin_b_res":"Residual cliente","fin_b_gan":"Ganancia neta/moto","fin_btn":"📈 Ver proyección financiera interactiva completa →","sec08_ey":"08 · Proyección de Crecimiento","sec08_title":"100 → 20.000<br>MOTOS EN<br>9 AÑOS.","sec08_sub":"Un crecimiento conservador comparado con Mottu (que llegó a 93k motos en 5 años con capital de riesgo agresivo). <strong>Chambix crece de forma orgánica</strong> — cada fase financiada por los resultados de la anterior.","ph0_t":"🚀 FASE 0 · Meses 1–18","ph0_d":"Inversión: MXN 35,5M<br>Gan. acum: MXN 7,1M<br>Fact. prom: MXN 1,2M/mes","ph1_t":"📈 FASE 1 · Meses 19–78","ph1_d":"Inversión: MXN 319,5M<br>Gan. acum: MXN 250,7M<br>Fact. prom: MXN 11,7M/mes","ph2_t":"⚡ FASE 2 · Meses 79–114","ph2_d":"Inversión: MXN 355M<br>Gan. acum: MXN 411,8M<br>Fact. prom: MXN 31,9M/mes","tot_t":"📊 TOTAL 114 MESES","tot_d":"Ganancia acumulada total<br>Inversión total: MXN 710M<br>Fact. final: MXN 42,5M/mes","crec_viavel":"<strong>¿Viable? Sí — y conservador vs. la competencia.</strong> Mottu creció de 200 → 93.000 motos en ~5 años (465×). Chambix propone 100 → 20.000 en 9,5 años (200×) con crecimiento orgánico, sin depender de rondas agresivas de VC. Cada fase es autofinanciada. El único momento que requiere capital externo concentrado es la <strong style=\"color:var(--accent)\">Fase 0 (MXN 35,5M)</strong> — donde entra la ronda de pre-seed.","crec_btn":"📈 Ver gráficos interactivos de crecimiento →","sec09_ey":"09 · Roadmap","sec09_title":"EL PLAN<br>PASO A PASO.","sec09_sub":"Expansión por fases, cada una financiada por los resultados de la anterior. <strong>México primero, LATAM después.</strong>","tl0_phase":"Fase 0 · Ahora — Año 1","tl0_title":"MONTERREY · CIUDAD DE MÉXICO","tl0_desc":"Lanzamiento con <strong>100–200 motos</strong>. Probar el modelo, medir unit economics reales, activar el pipeline Didi para adquisición de clientes.","tl1_phase":"Fase 1 · 12–18 meses","tl1_title":"GDL · NORTE MX · COLOMBIA","tl1_desc":"Expansión a <strong>500–1.000 motos</strong> en México. Entrada a <strong>Bogotá y Medellín</strong> — mismo idioma, Yamaha presente, Rappi nació ahí. Registro de marca IMPI + WIPO Madrid System.","tl2_phase":"Fase 2 · 24–42 meses","tl2_title":"PERÚ · ECUADOR · EUA HISPANO","tl2_desc":"Lima concentra 50%+ del mercado peruano — sin jugador dominante en renta. Ecuador entra por cercanía con CO y PE y crecimiento del +22% en motos 2025. EUA: extensión de marca en El Paso, Houston y Los Ángeles.","tl3_phase":"Fase 3 · 48+ meses · Bajo análisis estratégico","tl3_title":"BRASIL · ESTRATEGIA A DEFINIR","tl3_desc":"El mayor mercado pero un mundo diferente: portugués, CNPJ obligatorio, Mottu con 93k motos establecido. <strong>No descartado — analizado con cuidado.</strong> Opciones: (1) franquicia con operador local, (2) joint venture, (3) entrada directa con capital dedicado.","sec10_ey":"10 · Equipo","sec10_title":"QUIÉN HAY<br>DETRÁS.","founder_title":"Fundador & CEO · Chambix","founder_bio":"Fundador del concepto Chambix — plataforma de renta de motocicletas con tecnología IoT para repartidores en México y LATAM. Constructor de los acuerdos estratégicos con Yamaha, Ituran, IturanMob y Didi que forman la ventaja competitiva central del negocio.","looking_t":"¿Qué busca Chambix en esta ronda?","look_li1":"Capital semilla para la primera flota de 100–200 motos en Monterrey y CDMX","look_li2":"Inversionistas con experiencia en movilidad, fintech o gig economy en LATAM","look_li3":"Socios estratégicos con red en plataformas de delivery o mercado logístico","look_li4":"Fondo o ángel con apetito por modelos asset-backed + tech","slog_btn":"🎨 Ver estrategia de comunicación y marca →","sec11_ey":"11 · Legal & Confidencialidad","sec11_title":"PROTECCIÓN<br>DEL CONCEPTO.","impi_t":"✓ IMPI · México","impi_name":"CHAMBIX — Libre","impi_d":"Consultado marzo 2026. Sin registro activo. Disponible para depósito inmediato en clases Nice 12, 39 y 42.","wipo_t":"✓ WIPO · Internacional","wipo_name":"CHAMBIX — Libre globalmente","wipo_d":"Sin registro ni solicitud. Camino libre para Madrid System cubriendo MX, CO, PE y US en un solo trámite.","warn_t":"⚠ chambix.com · Warning leve","warn_name":"Dominio ocupado · Riesgo bajo","warn_d":"Plataforma de freelancers digitales, sin actividad desde 2023. Sector completamente diferente. Sin marca registrada en IMPI ni WIPO.","dom_title":"Dominios disponibles — registrar esta semana","legal_t":"Aviso de Confidencialidad y Propiedad Intelectual","legal_p":"Este documento y todo su contenido — incluyendo pero no limitado a: concepto de negocio, modelo financiero, estrategia de expansión, nombre de marca CHAMBIX, slogans, estructura de alianzas y prototipos de producto — es PROPIEDAD EXCLUSIVA de Víctor Serra, con domicilio en Monterrey, Nuevo León, México.<br><br>Al haber accedido mediante el formulario de confidencialidad inicial, el receptor acepta expresamente: (1) no divulgar el contenido a terceros, (2) no reproducir total ni parcialmente el concepto de negocio, (3) no utilizar la información para desarrollar un negocio competidor, (4) notificar al propietario cualquier uso no autorizado.<br><br>El nombre CHAMBIX, el slogan \"Cada vuelta es un billete\" y todos los elementos de identidad visual están en proceso de registro ante el IMPI (México) y el Sistema de Madrid (WIPO). La divulgación no autorizada podrá ser objeto de acciones legales conforme a la Ley Federal del Derecho de Autor y la Ley de Propiedad Industrial de México.<br><br>Contacto: victor.serra@chambix.rent · Monterrey, NL, México · © 2026 Víctor Serra / Chambix — Todos los derechos reservados.,","inv_ey":"09 · Para el Inversionista","inv_title1":"CUÁNTO PONES.","inv_title2":"CUÁNDO RECIBES.","inv_title3":"QUÉ VALE.","inv_sub":"35% de la empresa disponible para inversionistas. Estructura flexible — desde un solo cheque hasta 5 inversionistas a 7% cada uno. Derecho de preferencia entre socios para cualquier salida futura.","inv_slider_lbl":"Tu inversión — ajusta el monto","inv_table_note":"A cada 36 meses — la flota se renueva con el propio flujo de caja. No pones más nada.","inv_col1":"Ciclo","inv_col2":"Período","inv_col3":"Dividendo recibido","inv_col4":"Acumulado","inv_col5":"% capital recuperado","inv_exit_title":"🚪 Si quieres salir — el precio es de mercado","inv_exit_note":"La empresa con 2.500 motos genera MXN 29,4M de EBITDA anual. A múltiplos de mercado (6–10x EBITDA), el valor está claro. Si quieres salir, los demás socios tienen derecho de preferencia. Con 5 inversionistas, cada uno puede absorber 1/4 de la parte del que sale redirigiendo un ciclo de dividendos.","inv_div_q":"¿Se puede recibir dividendo mensualmente?","inv_div_a":"Sí. Con una política de distribución mensual aprobada en asamblea, el dividendo entra en tu cuenta todos los meses a partir del mes 29. No es un bono anual — es flujo de caja recurrente, como un alquiler inmobiliario bien estructurado.","ris_ey":"10 · Por qué no es riesgoso","ris_title1":"LAS PREGUNTAS","ris_title2":"DIFÍCILES.","ris_title3":"LAS RESPUESTAS.","ris_sub":"No ocultamos los riesgos — los analizamos. Cada escenario adverso tiene una respuesta concreta porque el modelo fue diseñado para sobrevivir a ellos.","ris_q1":"¿Y si la ocupación cae por debajo del 85%?","ris_a1":"El modelo fue auditado y sobrevive hasta el 80% de ocupación con lucro positivo. El crecimiento es gradual: empezamos con 100 motos, luego más, siempre según la respuesta del mercado. Si la demanda estagna, paramos de comprar. Nunca apostamos todo de una vez.","ris_q2":"¿Y la inadimplencia? ¿Y si no pagan?","ris_a2":"IoT Ituran instalado de fábrica: la moto se bloquea en segundos ante mora. El contrato permite recuperación inmediata. Multa contractual. Historial quemado. La base Didi es de repartidores verificados. El riesgo de crédito está estructuralmente mitigado.","ris_q3":"¿Y si Mottu entra fuerte en México?","ris_a3":"Mottu ya está en México — y eso valida el mercado. La diferencia: ellos operan con motos indias. Chambix opera con Yamaha YBR125 — calidad japonesa comprobada. Nuestros acuerdos con Yamaha, Ituran y Didi no son replicables de un día para otro.","ris_q4":"¿Y si Yamaha cancela el acuerdo?","ris_a4":"Yamaha quiere vender motos. Es su negocio. Ninguna empresa cancela a un cliente que compra en escala creciente. El límite es la capacidad de producción en LATAM — no la voluntad. Crecemos al ritmo que ellos pueden abastecer.","ris_q5":"¿Y si cambia la regulación del sector?","ris_a5":"Una regulación de delivery afecta a Rappi, Didi Comida, Uber Eats. Chambix alquila motos: categoría jurídica diferente. Si regulan el sector, nuestro cliente se formaliza más. El modelo formal es una ventaja frente al mercado informal.","uof_ey":"11 · Uso del Capital","uof_title1":"PARA QUÉ","uof_title2":"ES EL DINERO.","uof_sub":"Capital total: USD 3,82M en dos rondas. Más del 90% va directo a activo físico — motos que generan ingreso desde el día 1.","uof_c1_t":"Compra de flota","uof_c1_d":"USD 2,86M → 2.500 motos YBR125 + emplacamiento. Activo físico que genera ingreso desde el día 1.","uof_c2_t":"App & tecnología","uof_c2_d":"USD 340k → desarrollo del app, dashboard operacional, integraciones IoT Ituran y Didi.","uof_c3_t":"Capital de trabajo","uof_c3_d":"USD 340k → 3 meses de overhead, mantenimiento preventivo, buffer operacional para los primeros meses.","uof_c4_t":"Legal & marca","uof_c4_d":"USD 280k → constitución empresa, contratos parassociales, registro IMPI + WIPO, dominios, reserva.","uof_note":"Nota: Cero capital para salarios en el pre-seed. El salario del CEO inicia cuando la primera moto es alquilada — no antes. Esto garantiza que el 100% del capital inicial va al negocio."},"pt":{"nda_tag":"⚠ Material Estritamente Confidencial","nda_title":"Acordo de Confidencialidade","nda_text":"Este documento contém <strong>informações confidenciais e proprietárias</strong> de Chambix / Víctor Serra. Ao acessar, você concorda em não divulgar, reproduzir ou compartilhar o conteúdo sem autorização escrita expressa do proprietário. O acesso fica registrado.","nda_check":"Aceito os termos de <strong>confidencialidade e não divulgação</strong>. Entendo que o conteúdo é propriedade exclusiva de <strong>Víctor Serra / Chambix</strong> (Monterrey, NL, México) e não pode ser reproduzido sem autorização escrita.","nda_btn":"Aceito — Ver Material Confidencial","nda_ph_name":"Nome completo *","nda_ph_org":"Empresa / Fundo / Instituição *","nda_ph_email":"E-mail *","sb_sub":"Material para Investidores","nav_overview":"Visão geral","nav_hero":"A Oportunidade","nav_prob":"O Problema","nav_sol":"A Solução","nav_vent":"Vantagens","nav_ali":"Alianças-Chave","nav_prod":"O Produto","nav_num":"Números","nav_merc":"Mercados","nav_proy":"Projeção","nav_crec":"Crescimento","nav_emp":"Empresa","nav_road":"Roadmap","nav_equi":"Equipe","nav_legal":"Legal & NDA","hero_pre":"Rodada de Pre-Seed · Material Confidencial · 2026","hero_l1":"CADA VUELTA","hero_l2":"ES UN BILLETE.","hero_l2_note":"<em style=\"font-size:13px;color:var(--text3);font-family:'Barlow',sans-serif;font-weight:400;letter-spacing:0\">(\"Cada viagem é um dinheiro\" / \"Every ride is money in the pocket\")</em>","hero_desc":"<strong>Chambix</strong> é a primeira plataforma de aluguel de motocicletas para entregadores no México, com tecnologia IoT instalada de fábrica, acesso direto a plataformas de delivery e acordos exclusivos com Yamaha, Ituran e Didi.","hstat1_lbl":"Motos/ano MX 2024","hstat2_lbl":"IoT extra ao cliente","hstat3_lbl":"Alianças únicas","hstat4_lbl":"Países alvo","sec02_ey":"02 · O Problema","sec02_title":"O ENTREGADOR<br>SEM MOTO.","sec02_sub":"Há milhões de pessoas que querem trabalhar como entregadores mas enfrentam uma barreira impossível: <strong>precisam de uma moto para ganhar, mas precisam de dinheiro para comprar a moto</strong>.","prob1_t":"Crédito inacessível","prob1_d":"Uma YBR125 custa $43.000 MXN. O entregador médio não se qualifica para crédito bancário. As financeiras cobram até 40% ao ano.","prob2_t":"Sem IoT = sem controle real","prob2_d":"Os poucos aluguéis que existem não incluem rastreamento nem telemetria. O operador assume todo o risco de roubo ou acidente sem ferramentas para mitigá-lo.","prob3_t":"Plataformas sem solução","prob3_d":"Didi, Rappi e Uber Eats precisam de entregadores mas não resolvem a ferramenta. O entregador fica sozinho na cadeia que gera bilhões.","prob4_t":"Mercado formal inexistente","prob4_d":"Não há um operador profissional, tecnológico e escalável de aluguel de motos para trabalho no México. O mercado está atomizado em indivíduos com 1–5 motos sem app nem sistema.","prob_quote":"\"Tenho o app, tenho a habilitação, tenho a vontade. Só me falta a moto.\"","prob_cite":"— O cliente da Chambix. Há milhões como ele.","sec03_ey":"03 · A Solução","sec03_title":"COMO FUNCIONA<br>A CHAMBIX.","sec03_sub":"Um modelo simples com três camadas que nenhum concorrente atual tem ao mesmo tempo: <strong>moto + tecnologia + acesso a trabalho</strong>.","hw1_t":"O entregador se cadastra no app","hw1_d":"Faz upload da sua habilitação categoria A, valida a identidade e escolhe o plano. Sem consulta ao SPC/Serasa. Sem fiador. Sem burocracia. Tudo pelo celular.","hw2_t":"Paga uma entrada e entra na fila","hw2_d":"Um depósito de garantia reserva a moto. A entrega ocorre em dias. O primeiro pedal já gera renda.","hw3_t":"A moto vem com IoT Ituran instalado de fábrica","hw3_d":"GPS em tempo real, bloqueio remoto, telemetria. <strong>Sem custo adicional ao cliente.</strong> Ituran negociou preço de frota diretamente com a Chambix — o diferencial que torna o modelo mais seguro do que qualquer concorrente.","hw4_t":"Acesso a entregadores qualificados via Didi","hw4_d":"O acordo com Didi permite acessar entregadores ativos e verificados. CAC reduzido, qualidade de cliente mais alta.","hw5_t":"O operador gerencia toda a frota pelo dashboard","hw5_d":"Contratos digitais, pagamentos automáticos, alertas de manutenção, geofencing. A moto que não paga é bloqueada remotamente. 100 motos gerenciadas por 3 pessoas.","sec04_ey":"04 · Alianças-Chave","sec04_title":"O QUE NOS<br>DIFERENCIA.","sec04_sub":"Três acordos que levaram meses para construir e que <strong>nenhum concorrente pode replicar do dia para a noite</strong>. Esta é a vantagem competitiva real da Chambix.","pc_y_tag":"Fornecedor de frota · Preço atacado exclusivo","pc_y_desc":"Acordo de <strong>preço de frota para a YBR125</strong> — a moto de trabalho líder da Yamaha no México. O desconto vs. preço de varejo melhora diretamente o unit economics de cada moto alugada.","pc_y_li1":"Preço preferencial de frota YBR125 (modelo de trabalho líder)","pc_y_li2":"60 km/litro — ideal para rotas urbanas de delivery","pc_y_li3":"Garantia e rede de oficinas Yamaha em todo o país","pc_y_li4":"Acordo escala com volume de frota","pc_y_ex":"Acordo exclusivo de frota","pc_i_tag":"IoT instalado de fábrica · Sem custo de instalação","pc_i_desc":"O acordo mais diferenciador: <strong>IoT instalado de fábrica</strong>, sem custo de instalação e com mensalidade negociada como preço de frota. Controle total de cada veículo pelo dashboard.","pc_i_li1":"GPS em tempo real — localização permanente de cada moto","pc_i_li2":"Bloqueio remoto — se não pagar, a moto é imobilizada em segundos","pc_i_li3":"Telemetria — velocidade, rotas, comportamento do condutor","pc_i_li4":"Mensalidade negociada: ~$150 MXN/moto vs. $300+ no mercado","pc_i_ex":"IoT sem custo de instalação","pc_d_tag":"Canal de aquisição · Entregadores qualificados","pc_d_desc":"Acesso direto a <strong>entregadores ativos e verificados</strong> do Didi. Reduz o custo de aquisição de clientes e melhora o perfil de risco.","pc_d_li1":"Acesso à base de entregadores verificados e ativos","pc_d_li2":"Clientes com histórico de entregas — risco de pagamento menor","pc_d_li3":"CAC reduzido vs. aquisição orgânica ou paga","pc_d_li4":"Potencial de co-marketing com a plataforma","pc_d_ex":"Canal direto de entregadores","pc_t_tag":"Plataforma de gestão de frota · Dashboard operacional","pc_t_desc":"O braço de mobilidade da Ituran fornece o <strong>dashboard de gestão de frota</strong> — controle centralizado de cada moto, contratos e pagamentos. Tudo integrado e escalável.","pc_t_li1":"Dashboard centralizado em tempo real","pc_t_li2":"Alertas automáticos: manutenção, zona de risco, inadimplência","pc_t_li3":"Gestão de contratos e pagamentos integrada","pc_t_li4":"Escalável: mesma plataforma de 10 a 10.000 motos","pc_t_ex":"Plataforma de gestão integrada","sec05_ey":"05 · O Produto","sec05_title":"ASSIM SE ALUGA<br>UMA CHAMBIX.","sec05_sub":"Um fluxo de 5 passos. Para o entregador que tem 10 minutos e um celular. <strong>Sem burocracia, sem fiador, sem consulta de crédito.</strong>","app_s1":"Ver planos","app_s2":"Escolher plano","app_s3":"Dados e habilitação","app_s4":"Entrada e pagamento","app_s5":"Na fila!","feat1_t":"Sem consulta de crédito","feat1_d":"Só habilitação vigente e comprovante de endereço. O histórico em delivery vale mais do que o score de crédito.","feat2_t":"100% digital","feat2_d":"Contrato, pagamentos, suporte e renovações pelo celular. Sem visitar escritório.","feat3_t":"IoT Ituran de série","feat3_d":"GPS e bloqueio remoto instalados. Se o cliente não pagar, o operador pode imobilizá-la em segundos.","feat4_t":"Manutenção incluída","feat4_d":"Sem surpresas. Preventiva incluída em todos os planos. Se furar, a Chambix vai até onde o cliente está.","feat5_t":"Opção de compra","feat5_d":"No plano de 24 meses, o cliente pode ficar com a moto ao final. O aluguel se torna investimento.","sec06_ey":"06 · Mercados","sec06_title":"ONDE OPERAMOS<br>PRIMEIRO.","sec06_sub":"México primeiro — consolidar o modelo em Monterrey e CDMX antes de expandir. Depois Colômbia, Peru, Equador e o corredor hispano dos EUA. Brasil é um mundo à parte: enorme, com barreiras próprias e sob análise estratégica separada.","mkt_btn":"📊 Ver análise completa de mercados LATAM →","sec07_ey":"07 · Projeção Financeira","sec07_title":"OS NÚMEROS<br>QUE IMPORTAM.","sec07_sub":"Unit economics por moto em um contrato de 36 meses. A rentabilidade é por unidade — o que torna o modelo escalável desde a primeira moto.","fin_c1_l":"Custo de aquisição","fin_c1_s":"YBR125 preço frota Yamaha","fin_c2_l":"Aluguel mensal","fin_c2_s":"Plano padrão por moto","fin_c3_l":"Ocupação objetivo","fin_c3_s":"Com pipeline Didi ativo","fin_c4_l":"IoT mensal/moto","fin_c4_s":"Tarifa de frota Ituran","fin_a_title":"Cenário A — Aluguel puro (36m)","fin_a_rec":"Receita total/moto","fin_a_cos":"Custos operacionais","fin_a_rev":"Valor de revenda","fin_a_gan":"Lucro líquido/moto","fin_b_title":"Cenário B — Lease (cliente compra)","fin_b_ren":"Aluguel mensal","fin_b_rec":"Receita 36m","fin_b_res":"Residual cliente","fin_b_gan":"Lucro líquido/moto","fin_btn":"📈 Ver projeção financeira interativa completa →","sec08_ey":"08 · Projeção de Crescimento","sec08_title":"100 → 20.000<br>MOTOS EM<br>9 ANOS.","sec08_sub":"Um crescimento conservador comparado com a Mottu (que chegou a 93k motos em 5 anos com capital de risco agressivo). <strong>A Chambix cresce de forma orgânica</strong> — cada fase financiada pelos resultados da anterior.","ph0_t":"🚀 FASE 0 · Meses 1–18","ph0_d":"Investimento: MXN 35,5M<br>Lucro acum: MXN 7,1M<br>Fat. médio: MXN 1,2M/mês","ph1_t":"📈 FASE 1 · Meses 19–78","ph1_d":"Investimento: MXN 319,5M<br>Lucro acum: MXN 250,7M<br>Fat. médio: MXN 11,7M/mês","ph2_t":"⚡ FASE 2 · Meses 79–114","ph2_d":"Investimento: MXN 355M<br>Lucro acum: MXN 411,8M<br>Fat. médio: MXN 31,9M/mês","tot_t":"📊 TOTAL 114 MESES","tot_d":"Lucro acumulado total<br>Investimento total: MXN 710M<br>Fat. final: MXN 42,5M/mês","crec_viavel":"<strong>Viável? Sim — e conservador vs. a concorrência.</strong> A Mottu cresceu de 200 → 93.000 motos em ~5 anos (465×). A Chambix propõe 100 → 20.000 em 9,5 anos (200×) com crescimento orgânico, sem depender de rodadas agressivas de VC. Cada fase é autofinanciada. O único momento que requer capital externo concentrado é a <strong style=\"color:var(--accent)\">Fase 0 (MXN 35,5M)</strong> — onde entra a rodada de pre-seed.","crec_btn":"📈 Ver gráficos interativos de crescimento →","sec09_ey":"09 · Roadmap","sec09_title":"O PLANO<br>PASSO A PASSO.","sec09_sub":"Expansão por fases, cada uma financiada pelos resultados da anterior. <strong>México primeiro, LATAM depois.</strong>","tl0_phase":"Fase 0 · Agora — Ano 1","tl0_title":"MONTERREY · CIDADE DO MÉXICO","tl0_desc":"Lançamento com <strong>100–200 motos</strong>. Testar o modelo, medir unit economics reais, ativar o pipeline Didi para aquisição de clientes.","tl1_phase":"Fase 1 · 12–18 meses","tl1_title":"GDL · NORTE MX · COLÔMBIA","tl1_desc":"Expansão para <strong>500–1.000 motos</strong> no México. Entrada em <strong>Bogotá e Medellín</strong> — mesmo idioma, Yamaha presente, Rappi nasceu lá. Registro de marca IMPI + WIPO Madrid System.","tl2_phase":"Fase 2 · 24–42 meses","tl2_title":"PERU · EQUADOR · EUA HISPANO","tl2_desc":"Lima concentra 50%+ do mercado peruano — sem jogador dominante em aluguel. Equador entra pela proximidade com CO e PE e crescimento de +22% em motos 2025. EUA: extensão de marca em El Paso, Houston e Los Angeles.","tl3_phase":"Fase 3 · 48+ meses · Sob análise estratégica","tl3_title":"BRASIL · ESTRATÉGIA A DEFINIR","tl3_desc":"O maior mercado mas um mundo diferente: português, CNPJ obrigatório, Mottu com 93k motos estabelecidas. <strong>Não descartado — analisado com cuidado.</strong> Opções: (1) franquia com operador local, (2) joint venture, (3) entrada direta com capital dedicado.","sec10_ey":"10 · Equipe","sec10_title":"QUEM ESTÁ<br>POR TRÁS.","founder_title":"Fundador & CEO · Chambix","founder_bio":"Fundador do conceito Chambix — plataforma de aluguel de motocicletas com tecnologia IoT para entregadores no México e LATAM. Construtor dos acordos estratégicos com Yamaha, Ituran, IturanMob e Didi que formam a vantagem competitiva central do negócio.","looking_t":"O que a Chambix busca nesta rodada?","look_li1":"Capital semente para a primeira frota de 100–200 motos em Monterrey e CDMX","look_li2":"Investidores com experiência em mobilidade, fintech ou gig economy na LATAM","look_li3":"Sócios estratégicos com rede em plataformas de delivery ou mercado logístico","look_li4":"Fundo ou anjo com apetite por modelos asset-backed + tech","slog_btn":"🎨 Ver estratégia de comunicação e marca →","sec11_ey":"11 · Legal & Confidencialidade","sec11_title":"PROTEÇÃO<br>DO CONCEITO.","impi_t":"✓ IMPI · México","impi_name":"CHAMBIX — Livre","impi_d":"Consultado março 2026. Sem registro ativo. Disponível para depósito imediato nas classes Nice 12, 39 e 42.","wipo_t":"✓ WIPO · Internacional","wipo_name":"CHAMBIX — Livre globalmente","wipo_d":"Sem registro ou solicitação. Caminho livre para Madrid System cobrindo MX, CO, PE e US em um único trâmite.","warn_t":"⚠ chambix.com · Aviso leve","warn_name":"Domínio ocupado · Risco baixo","warn_d":"Plataforma de freelancers digitais, sem atividade desde 2023. Setor completamente diferente. Sem marca registrada no IMPI nem WIPO.","dom_title":"Domínios disponíveis — registrar esta semana","legal_t":"Aviso de Confidencialidade e Propriedade Intelectual","legal_p":"Este documento e todo o seu conteúdo — incluindo mas não limitado a: conceito de negócio, modelo financeiro, estratégia de expansão, nome de marca CHAMBIX, slogans, estrutura de alianças e protótipos de produto — é PROPRIEDADE EXCLUSIVA de Víctor Serra, com domicílio em Monterrey, Nuevo León, México.<br><br>Ao ter acessado mediante o formulário de confidencialidade inicial, o receptor aceita expressamente: (1) não divulgar o conteúdo a terceiros, (2) não reproduzir total nem parcialmente o conceito de negócio, (3) não utilizar a informação para desenvolver um negócio concorrente, (4) notificar o proprietário de qualquer uso não autorizado.<br><br>O nome CHAMBIX, o slogan \"Cada vuelta es un billete\" e todos os elementos de identidade visual estão em processo de registro no IMPI (México) e no Sistema de Madri (WIPO). A divulgação não autorizada poderá ser objeto de ações legais conforme a Lei Federal de Direito Autoral e a Lei de Propriedade Industrial do México.<br><br>Contato: victor.serra@chambix.rent · Monterrey, NL, México · © 2026 Víctor Serra / Chambix — Todos os direitos reservados.,","inv_ey":"09 · Para o Investidor","inv_title1":"QUANTO VOCÊ COLOCA.","inv_title2":"QUANDO VOCÊ RECEBE.","inv_title3":"QUANTO VALE.","inv_sub":"35% da empresa disponível para investidores. Estrutura flexível — de um único cheque até 5 investidores a 7% cada. Direito de preferência entre sócios para qualquer saída futura.","inv_slider_lbl":"Seu investimento — ajuste o valor","inv_table_note":"A cada 36 meses — a frota se renova com o próprio caixa. Você não coloca mais nada.","inv_col1":"Ciclo","inv_col2":"Período","inv_col3":"Dividendo recebido","inv_col4":"Acumulado","inv_col5":"% capital recuperado","inv_exit_title":"🚪 Se quiser sair — o preço é de mercado","inv_exit_note":"A empresa com 2.500 motos gera MXN 29,4M de EBITDA anual. A múltiplos de mercado (6–10x EBITDA), o valor é claro. Se quiser sair, os demais sócios têm direito de preferência. Com 5 investidores, cada um pode absorver 1/4 da parte do que sai redirecionando um ciclo de dividendos.","inv_div_q":"É possível receber dividendo mensalmente?","inv_div_a":"Sim. Com uma política de distribuição mensal aprovada em assembleia, o dividendo entra na sua conta todo mês a partir do mês 29. Não é um bônus anual — é fluxo de caixa recorrente, como um aluguel imobiliário bem estruturado.","ris_ey":"10 · Por que não é arriscado","ris_title1":"AS PERGUNTAS","ris_title2":"DIFÍCEIS.","ris_title3":"AS RESPOSTAS.","ris_sub":"Não escondemos os riscos — nós os analisamos. Cada cenário adverso tem uma resposta concreta porque o modelo foi projetado para sobreviver a eles.","ris_q1":"E se a ocupação cair abaixo de 85%?","ris_a1":"O modelo foi auditado e sobrevive até 80% de ocupação com lucro positivo. O crescimento é gradual: começamos com 100 motos, depois mais, sempre conforme o mercado responde. Se estagnar, paramos de comprar. Nunca apostamos tudo de uma vez.","ris_q2":"E a inadimplência? E se não pagarem?","ris_a2":"IoT Ituran instalado de fábrica: a moto é bloqueada em segundos em caso de inadimplência. O contrato permite recuperação imediata. Multa contratual. Histórico queimado. A base Didi é de entregadores verificados. O risco de crédito está estruturalmente mitigado.","ris_q3":"E se a Mottu entrar forte no México?","ris_a3":"A Mottu já está no México — e isso valida o mercado. A diferença: eles operam com motos indianas. A Chambix opera com Yamaha YBR125 — qualidade japonesa comprovada. Nossos acordos com Yamaha, Ituran e Didi não são replicáveis do dia para a noite.","ris_q4":"E se a Yamaha cancelar o acordo?","ris_a4":"A Yamaha quer vender motos. É o negócio dela. Nenhuma empresa cancela um cliente que compra em escala crescente. O limite é a capacidade de produção na LATAM — não a vontade. Crescemos no ritmo que eles conseguem abastecer.","ris_q5":"E se mudar a regulação do setor?","ris_a5":"Uma regulação de delivery afeta Rappi, Didi Comida, Uber Eats. A Chambix aluga motos: categoria jurídica diferente. Se regularem, nosso cliente fica mais formalizado. O modelo formal é uma vantagem frente ao mercado informal.","uof_ey":"11 · Uso do Capital","uof_title1":"PARA ONDE","uof_title2":"VAI O DINHEIRO.","uof_sub":"Capital total: USD 3,82M em duas rodadas. Mais de 90% vai direto para ativo físico — motos que geram renda desde o dia 1.","uof_c1_t":"Compra de frota","uof_c1_d":"USD 2,86M → 2.500 motos YBR125 + emplacamento. Ativo físico que gera renda desde o dia 1.","uof_c2_t":"App & tecnologia","uof_c2_d":"USD 340k → desenvolvimento do app, dashboard operacional, integrações IoT Ituran e Didi.","uof_c3_t":"Capital de giro","uof_c3_d":"USD 340k → 3 meses de overhead, manutenção preventiva, buffer operacional para os primeiros meses.","uof_c4_t":"Legal & marca","uof_c4_d":"USD 280k → constituição empresa, contratos parassociais, registro IMPI + WIPO, domínios, reserva.","uof_note":"Nota: Zero capital para salários no pré-seed. O salário do CEO inicia quando a primeira moto é alugada — não antes. Isso garante que 100% do capital inicial vai para o negócio."},"en":{"nda_tag":"⚠ Strictly Confidential Material","nda_title":"Non-Disclosure Agreement","nda_text":"This document contains <strong>confidential and proprietary information</strong> of Chambix / Víctor Serra. By accessing it, you agree not to disclose, reproduce or share the content without express written authorization from the owner. Access is logged.","nda_check":"I accept the terms of <strong>confidentiality and non-disclosure</strong>. I understand that the content is the exclusive property of <strong>Víctor Serra / Chambix</strong> (Monterrey, NL, Mexico) and may not be reproduced without written authorization.","nda_btn":"I Agree — View Confidential Material","nda_ph_name":"Full name *","nda_ph_org":"Company / Fund / Institution *","nda_ph_email":"Email address *","sb_sub":"Investor Materials","nav_overview":"Overview","nav_hero":"The Opportunity","nav_prob":"The Problem","nav_sol":"The Solution","nav_vent":"Advantages","nav_ali":"Key Partnerships","nav_prod":"The Product","nav_num":"Numbers","nav_merc":"Markets","nav_proy":"Projection","nav_crec":"Growth","nav_emp":"Company","nav_road":"Roadmap","nav_equi":"Team","nav_legal":"Legal & NDA","hero_pre":"Pre-Seed Round · Confidential Material · 2026","hero_l1":"CADA VUELTA","hero_l2":"ES UN BILLETE.","hero_l2_note":"<em style=\"font-size:13px;color:var(--text3);font-family:'Barlow',sans-serif;font-weight:400;letter-spacing:0\">(\"Cada viagem é um dinheiro\" / \"Every ride is money in the pocket\")</em>","hero_desc":"<strong>Chambix</strong> is the first motorcycle rental platform for delivery riders in Mexico, with factory-installed IoT, direct access to delivery platforms, and exclusive agreements with Yamaha, Ituran and Didi.","hstat1_lbl":"Bikes/year MX 2024","hstat2_lbl":"IoT extra to customer","hstat3_lbl":"Unique partnerships","hstat4_lbl":"Target countries","sec02_ey":"02 · The Problem","sec02_title":"THE RIDER<br>WITHOUT A BIKE.","sec02_sub":"Millions of people want to work as delivery riders but face an impossible barrier: <strong>they need a bike to earn, but they need money to buy the bike</strong>.","prob1_t":"No access to credit","prob1_d":"A YBR125 costs $43,000 MXN. The average rider doesn't qualify for bank credit. Finance companies charge up to 40% per year.","prob2_t":"No IoT = no real control","prob2_d":"The few rentals that exist don't include tracking or telemetry. The operator assumes all theft or accident risk without tools to mitigate it.","prob3_t":"Platforms without a solution","prob3_d":"Didi, Rappi and Uber Eats need riders but don't solve the tool problem. The rider is left alone in the chain that generates billions.","prob4_t":"No formal market","prob4_d":"There is no professional, tech-enabled, scalable motorcycle rental operator for work in Mexico. The market is fragmented among individuals with 1–5 bikes and no app or system.","prob_quote":"\"I have the app, I have the license, I have the drive. I just need the bike.\"","prob_cite":"— The Chambix customer. There are millions like him.","sec03_ey":"03 · The Solution","sec03_title":"HOW CHAMBIX<br>WORKS.","sec03_sub":"A simple model with three layers no current competitor has simultaneously: <strong>bike + technology + access to work</strong>.","hw1_t":"The rider signs up on the app","hw1_d":"Uploads category A license, validates identity, chooses a plan. No credit check. No guarantor. No paperwork. All from the phone.","hw2_t":"Pays a deposit and joins the queue","hw2_d":"A security deposit reserves the bike. Delivery happens in days. The first ride already generates income.","hw3_t":"The bike comes with factory-installed Ituran IoT","hw3_d":"Real-time GPS, remote lockout, telemetry. <strong>No extra cost to the customer.</strong> Ituran negotiated fleet pricing directly with Chambix — the differentiator that makes the model safer than any competitor.","hw4_t":"Access to qualified riders via Didi","hw4_d":"The Didi agreement provides access to active, verified riders. Reduced CAC, higher customer quality.","hw5_t":"Operator manages the entire fleet from a dashboard","hw5_d":"Digital contracts, automatic payments, maintenance alerts, geofencing. A non-paying bike gets locked remotely. 100 bikes managed by 3 people.","sec04_ey":"04 · Key Partnerships","sec04_title":"THE MOAT THAT<br>SETS US<br>APART.","sec04_sub":"Three agreements that took months to build and that <strong>no competitor can replicate overnight</strong>. This is Chambix's real competitive advantage.","pc_y_tag":"Fleet supplier · Exclusive wholesale pricing","pc_y_desc":"<strong>Fleet pricing agreement for the YBR125</strong> — Yamaha's leading work bike in Mexico. The discount vs. retail price directly improves unit economics per bike rented.","pc_y_li1":"Preferential fleet price on YBR125 (leading work model)","pc_y_li2":"60 km/liter — ideal for urban delivery routes","pc_y_li3":"Yamaha warranty and dealer network nationwide","pc_y_li4":"Agreement scales with fleet volume","pc_y_ex":"Exclusive fleet agreement","pc_i_tag":"Factory-installed IoT · No installation cost","pc_i_desc":"The most differentiating agreement: <strong>factory-installed IoT</strong>, no installation cost, fleet-negotiated monthly fee. Full vehicle control from the dashboard.","pc_i_li1":"Real-time GPS — permanent location of every bike","pc_i_li2":"Remote lockout — non-payment immobilizes bike in seconds","pc_i_li3":"Telemetry — speed, routes, driver behavior","pc_i_li4":"Negotiated rate: ~$150 MXN/bike vs. $300+ on the market","pc_i_ex":"IoT at zero installation cost","pc_d_tag":"Acquisition channel · Qualified riders","pc_d_desc":"Direct access to <strong>active and verified Didi riders</strong>. Reduces customer acquisition cost and improves risk profile.","pc_d_li1":"Access to verified, active rider base","pc_d_li2":"Customers with delivery history — lower payment risk","pc_d_li3":"Reduced CAC vs. organic or paid acquisition","pc_d_li4":"Potential co-marketing with the platform","pc_d_ex":"Direct rider acquisition channel","pc_t_tag":"Fleet management platform · Operational dashboard","pc_t_desc":"Ituran's mobility arm provides the <strong>fleet management dashboard</strong> — centralized control of every bike, contracts and payments. Fully integrated and scalable.","pc_t_li1":"Centralized real-time dashboard","pc_t_li2":"Automatic alerts: maintenance, risk zone, late payment","pc_t_li3":"Integrated contract and payment management","pc_t_li4":"Scalable: same platform from 10 to 10,000 bikes","pc_t_ex":"Integrated management platform","sec05_ey":"05 · The Product","sec05_title":"THIS IS HOW YOU<br>RENT A CHAMBIX.","sec05_sub":"A 5-step flow. For the rider with 10 minutes and a phone. <strong>No paperwork, no guarantor, no credit check.</strong>","app_s1":"See plans","app_s2":"Choose plan","app_s3":"Details & license","app_s4":"Deposit & payment","app_s5":"In the queue!","feat1_t":"No credit check","feat1_d":"Just a valid license and proof of address. Delivery history is worth more than a credit score.","feat2_t":"100% digital","feat2_d":"Contract, payments, support and renewals from the phone. No office visits.","feat3_t":"Ituran IoT as standard","feat3_d":"GPS and remote lockout installed. If the customer doesn't pay, the operator can immobilize it in seconds.","feat4_t":"Maintenance included","feat4_d":"No surprises. Preventive maintenance included in all plans. If it breaks down, Chambix comes to the customer.","feat5_t":"Purchase option","feat5_d":"On the 24-month plan, the customer can keep the bike at the end. The rental becomes an investment.","sec06_ey":"06 · Markets","sec06_title":"WHERE WE<br>OPERATE FIRST.","sec06_sub":"Mexico first — consolidate the model in Monterrey and CDMX before expanding. Then Colombia, Peru, Ecuador and the US Hispanic corridor. Brazil is a world apart: huge, with its own barriers and under separate strategic analysis.","mkt_btn":"📊 View full LATAM market analysis →","sec07_ey":"07 · Financial Projection","sec07_title":"THE NUMBERS<br>THAT MATTER.","sec07_sub":"Unit economics per bike over a 36-month contract. Profitability is per unit — what makes the model scalable from bike one.","fin_c1_l":"Acquisition cost","fin_c1_s":"YBR125 Yamaha fleet price","fin_c2_l":"Monthly rental","fin_c2_s":"Standard plan per bike","fin_c3_l":"Target occupancy","fin_c3_s":"With active Didi pipeline","fin_c4_l":"IoT monthly/bike","fin_c4_s":"Ituran fleet rate","fin_a_title":"Scenario A — Pure rental (36m)","fin_a_rec":"Total revenue/bike","fin_a_cos":"Operating costs","fin_a_rev":"Resale value","fin_a_gan":"Net profit/bike","fin_b_title":"Scenario B — Lease (customer buys)","fin_b_ren":"Monthly rental","fin_b_rec":"Revenue 36m","fin_b_res":"Customer residual","fin_b_gan":"Net profit/bike","fin_btn":"📈 View full interactive financial projection →","sec08_ey":"08 · Growth Projection","sec08_title":"100 → 20,000<br>BIKES IN<br>9 YEARS.","sec08_sub":"A conservative growth rate compared to Mottu (which reached 93k bikes in 5 years with aggressive venture capital). <strong>Chambix grows organically</strong> — each phase funded by the results of the previous one.","ph0_t":"🚀 PHASE 0 · Months 1–18","ph0_d":"Investment: MXN 35.5M<br>Cum. profit: MXN 7.1M<br>Avg. revenue: MXN 1.2M/mo","ph1_t":"📈 PHASE 1 · Months 19–78","ph1_d":"Investment: MXN 319.5M<br>Cum. profit: MXN 250.7M<br>Avg. revenue: MXN 11.7M/mo","ph2_t":"⚡ PHASE 2 · Months 79–114","ph2_d":"Investment: MXN 355M<br>Cum. profit: MXN 411.8M<br>Avg. revenue: MXN 31.9M/mo","tot_t":"📊 TOTAL 114 MONTHS","tot_d":"Total cumulative profit<br>Total investment: MXN 710M<br>Final revenue: MXN 42.5M/mo","crec_viavel":"<strong>Viable? Yes — and conservative vs. competitors.</strong> Mottu grew from 200 → 93,000 bikes in ~5 years (465×). Chambix proposes 100 → 20,000 in 9.5 years (200×) with organic growth, without relying on aggressive VC rounds. Each phase is self-funded. The only moment requiring concentrated external capital is <strong style=\"color:var(--accent)\">Phase 0 (MXN 35.5M)</strong> — where the pre-seed round comes in.","crec_btn":"📈 View interactive growth charts →","sec09_ey":"09 · Roadmap","sec09_title":"THE PLAN<br>STEP BY STEP.","sec09_sub":"Phase-by-phase expansion, each funded by the results of the previous one. <strong>Mexico first, LATAM next.</strong>","tl0_phase":"Phase 0 · Now — Year 1","tl0_title":"MONTERREY · MEXICO CITY","tl0_desc":"Launch with <strong>100–200 bikes</strong>. Test the model, measure real unit economics, activate the Didi pipeline for customer acquisition.","tl1_phase":"Phase 1 · 12–18 months","tl1_title":"GDL · NORTH MX · COLOMBIA","tl1_desc":"Scale to <strong>500–1,000 bikes</strong> in Mexico. First international move to <strong>Bogotá and Medellín</strong> — same language, Yamaha present, Rappi was born there. Trademark registration IMPI + WIPO Madrid System.","tl2_phase":"Phase 2 · 24–42 months","tl2_title":"PERU · ECUADOR · US HISPANIC","tl2_desc":"Lima holds 50%+ of the Peruvian market — no dominant player in rentals. Ecuador enters due to proximity with CO and PE and +22% bike growth in 2025. USA: brand extension in El Paso, Houston and Los Angeles.","tl3_phase":"Phase 3 · 48+ months · Under strategic analysis","tl3_title":"BRAZIL · STRATEGY TBD","tl3_desc":"Largest market but a different world: Portuguese, mandatory CNPJ, Mottu with 93k bikes established. <strong>Not ruled out — analyzed carefully.</strong> Options: (1) franchise with local operator, (2) joint venture, (3) direct entry with dedicated capital.","sec10_ey":"10 · Team","sec10_title":"WHO'S<br>BEHIND IT.","founder_title":"Founder & CEO · Chambix","founder_bio":"Founder of the Chambix concept — motorcycle rental platform with IoT technology for delivery riders in Mexico and LATAM. Builder of the strategic agreements with Yamaha, Ituran, IturanMob and Didi that form the core competitive advantage of the business.","looking_t":"What is Chambix looking for in this round?","look_li1":"Seed capital for the first fleet of 100–200 bikes in Monterrey and CDMX","look_li2":"Investors with experience in mobility, fintech or gig economy in LATAM","look_li3":"Strategic partners with networks in delivery platforms or logistics markets","look_li4":"Fund or angel with appetite for asset-backed + tech models","slog_btn":"🎨 View brand & communication strategy →","sec11_ey":"11 · Legal & Confidentiality","sec11_title":"PROTECTING<br>THE CONCEPT.","impi_t":"✓ IMPI · Mexico","impi_name":"CHAMBIX — Available","impi_d":"Checked March 2026. No active registration. Available for immediate filing in Nice classes 12, 39 and 42.","wipo_t":"✓ WIPO · International","wipo_name":"CHAMBIX — Available globally","wipo_d":"No registration or application. Clear path for Madrid System covering MX, CO, PE and US in a single filing.","warn_t":"⚠ chambix.com · Minor warning","warn_name":"Domain taken · Low risk","warn_d":"Digital freelancer platform, inactive since 2023. Completely different sector. No trademark registered with IMPI or WIPO.","dom_title":"Available domains — register this week","legal_t":"Confidentiality & Intellectual Property Notice","legal_p":"This document and all its content — including but not limited to: business concept, financial model, expansion strategy, CHAMBIX brand name, slogans, alliance structure and product prototypes — is the EXCLUSIVE PROPERTY of Víctor Serra, domiciled in Monterrey, Nuevo León, Mexico.<br><br>By accessing through the initial confidentiality form, the recipient expressly agrees: (1) not to disclose the content to third parties, (2) not to reproduce the business concept in whole or in part, (3) not to use the information to develop a competing business, (4) to notify the owner of any unauthorized use.<br><br>The CHAMBIX name, the slogan \"Cada vuelta es un billete\" and all visual identity elements are in the process of registration with IMPI (Mexico) and the Madrid System (WIPO). Unauthorized disclosure may be subject to legal action under Mexican law.<br><br>Contact: victor.serra@chambix.rent · Monterrey, NL, Mexico · © 2026 Víctor Serra / Chambix — All rights reserved.,","inv_ey":"09 · For the Investor","inv_title1":"HOW MUCH YOU PUT IN.","inv_title2":"WHEN YOU GET PAID.","inv_title3":"WHAT IT'S WORTH.","inv_sub":"35% of the company available to investors. Flexible structure — from a single check to 5 investors at 7% each. Right of first refusal between partners for any future exit.","inv_slider_lbl":"Your investment — adjust the amount","inv_table_note":"Every 36 months — the fleet self-renews from operating cash flow. You put in nothing more.","inv_col1":"Cycle","inv_col2":"Period","inv_col3":"Dividend received","inv_col4":"Cumulative","inv_col5":"% capital recovered","inv_exit_title":"🚪 If you want to exit — the price is market rate","inv_exit_note":"The company with 2,500 bikes generates MXN 29.4M in annual EBITDA. At market multiples (6–10x EBITDA), the value is clear. If you want to exit, the other partners have right of first refusal. With 5 investors, each can absorb 1/4 of the exiting stake by redirecting one dividend cycle.","inv_div_q":"Can dividends be received monthly?","inv_div_a":"Yes. With a monthly distribution policy approved at a shareholder meeting, dividends hit your account every month starting from month 29. It is not an annual bonus — it is recurring cash flow, like a well-structured real estate rental.","ris_ey":"10 · Why It Is Not Risky","ris_title1":"THE TOUGH","ris_title2":"QUESTIONS.","ris_title3":"THE ANSWERS.","ris_sub":"We do not hide risks — we analyze them. Every adverse scenario has a concrete answer because the model was designed to survive them.","ris_q1":"What if occupancy falls below 85%?","ris_a1":"The model was audited and survives down to 80% occupancy with positive profit. Growth is gradual: we start with 100 bikes, then more — always based on real market response. If demand stagnates, we stop buying. We never bet everything at once.","ris_q2":"What about defaults? What if they do not pay?","ris_a2":"Factory-installed Ituran IoT: the bike gets locked in seconds on default. The contract allows immediate recovery. Contractual penalties. Burned credit history. The Didi base is active, verified riders. Credit risk is structurally mitigated.","ris_q3":"What if Mottu scales up in Mexico?","ris_a3":"Mottu is already in Mexico — and that validates the market. The difference: they use Indian brand bikes. Chambix runs Yamaha YBR125 — proven Japanese quality. Our agreements with Yamaha, Ituran and Didi cannot be replicated overnight.","ris_q4":"What if Yamaha cancels the agreement?","ris_a4":"Yamaha wants to sell bikes. That is their business. No company cancels a client buying at growing scale. The limit is LATAM production capacity — not willingness. We grow at the pace they can supply.","ris_q5":"What if sector regulation changes?","ris_a5":"Delivery regulation affects Rappi, Didi Food, Uber Eats. Chambix rents bikes: a different legal category. If the sector gets regulated, our customer becomes more formalized. The formal model is an advantage over the informal market.","uof_ey":"11 · Use of Funds","uof_title1":"WHERE THE","uof_title2":"MONEY GOES.","uof_sub":"Total capital: USD 3.82M in two rounds. Over 90% goes directly to physical assets — bikes generating income from day 1.","uof_c1_t":"Fleet purchase","uof_c1_d":"USD 2.86M → 2,500 YBR125 bikes + registration. Physical asset generating income from day 1.","uof_c2_t":"App & technology","uof_c2_d":"USD 340k → app development, operational dashboard, Ituran IoT and Didi integrations.","uof_c3_t":"Working capital","uof_c3_d":"USD 340k → 3 months of overhead, preventive maintenance, operational buffer for the first months.","uof_c4_t":"Legal & brand","uof_c4_d":"USD 280k → company formation, shareholder agreements, IMPI + WIPO registration, domains, reserve.","uof_note":"Note: Zero capital for salaries in the pre-seed. The CEO salary starts when the first bike is rented — not before. This ensures 100% of the initial capital goes to the business."}};
+var lang = 'es';
+
+function setLang(l) {
+  lang = l;
+  // Update buttons
+  document.querySelectorAll('.lbtn').forEach(function(b){b.classList.remove('act')});
+  var btn = document.getElementById('lbtn-'+l); if(btn) btn.classList.add('act');
+  // Apply all data-i18n
+  document.querySelectorAll('[data-i18n]').forEach(function(el){
+    var k = el.getAttribute('data-i18n');
+    if(T[l] && T[l][k] !== undefined) el.innerHTML = T[l][k];
+  });
+  // Apply placeholders
+  document.querySelectorAll('[data-i18n-ph]').forEach(function(el){
+    var k = el.getAttribute('data-i18n-ph');
+    if(T[l] && T[l][k] !== undefined) el.placeholder = T[l][k];
+  });
+  try { localStorage.setItem('chambix-lang', l); } catch(e){}
+  // Sync iframes
+  document.querySelectorAll('iframe').forEach(function(fr){
+    try { if(fr.contentWindow && fr.contentWindow.setLang) fr.contentWindow.setLang(l); } catch(e){}
+  });
+}
+
+// ── INVESTOR CALCULATOR ──
+var INV_TOTAL_USD=3818106,EQUITY_INV=0.35,DIV_MES_35PCT=21925,DIV_CICLO_35=1167530,EBITDA_ANUAL=1633333;
+function calcInv(){
+  var inv=+document.getElementById('sl-inv').value;
+  var pct=(inv/INV_TOTAL_USD)*EQUITY_INV*100;
+  var ratio=inv/INV_TOTAL_USD;
+  var label=inv>=1000000?'USD '+(inv/1000000).toFixed(1)+'M':'USD '+Math.round(inv/1000)+'k';
+  document.getElementById('inv-val').textContent=label;
+  var divMes=DIV_MES_35PCT*ratio;
+  var divCiclo=DIV_CICLO_35*ratio;
+  var equity8x=EBITDA_ANUAL*8*(pct/100);
+  var div5a=divMes*32;
+  var total5a=div5a+equity8x;
+  var multi=total5a/inv;
+  function fmt(n){if(n>=1e6)return'USD '+(n/1e6).toFixed(2)+'M';if(n>=1e3)return'USD '+Math.round(n/1e3)+'k';return'USD '+Math.round(n);}
+  document.getElementById('inv-kpis').innerHTML=[
+    [pct.toFixed(2)+'%','de la empresa'],
+    [fmt(divMes)+'/mes','desde el mes 29'],
+    [fmt(divCiclo),'dividendo/ciclo 36m'],
+    [fmt(equity8x),'equity a 8x EBITDA'],
+    [fmt(total5a),'patrimonio a 5 años'],
+    [multi.toFixed(1)+'x','tu inversión'],
+  ].map(function(d){return'<div style="background:var(--bg2);border-radius:10px;padding:.85rem;text-align:center"><div style="font-family:\'Bebas Neue\',sans-serif;font-size:22px;letter-spacing:.04em;color:var(--accent2)">'+d[0]+'</div><div style="font-size:10px;color:var(--text2);text-transform:uppercase;letter-spacing:.08em;margin-top:3px">'+d[1]+'</div></div>';}).join('');
+  var tbody='',acum=0;
+  for(var c=1;c<=7;c++){
+    acum+=divCiclo;
+    var pr=(acum/inv*100).toFixed(0);
+    var a0=c*3;var a1=a0+3;
+    var ok=acum>=inv;
+    var st=ok?'color:var(--green);font-weight:600':'';
+    tbody+='<tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px;color:var(--text)">Ciclo '+c+(ok?' ✓':'')+'</td><td style="padding:8px 12px;color:var(--text2)">Año '+a0+'–'+a1+'</td><td style="padding:8px 12px;text-align:right;color:var(--text)">'+fmt(divCiclo)+'</td><td style="padding:8px 12px;text-align:right;'+st+'">'+fmt(acum)+'</td><td style="padding:8px 12px;text-align:right;'+st+'">'+pr+'%</td></tr>';
+    if(acum>=inv*1.15)break;
+  }
+  document.getElementById('inv-tbody').innerHTML=tbody;
+  document.getElementById('exit-kpis').innerHTML=[['6x EBITDA',fmt(EBITDA_ANUAL*6*(pct/100)),'Conservador'],['8x EBITDA',fmt(EBITDA_ANUAL*8*(pct/100)),'Mercado justo'],['10x EBITDA',fmt(EBITDA_ANUAL*10*(pct/100)),'Optimista']].map(function(d){return'<div style="background:var(--bg2);border-radius:10px;padding:.85rem;text-align:center"><div style="font-size:11px;color:var(--text2);text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px">'+d[0]+'</div><div style="font-family:\'Bebas Neue\',sans-serif;font-size:22px;letter-spacing:.04em;color:var(--accent2)">'+d[1]+'</div><div style="font-size:10px;color:var(--text2);margin-top:3px">'+d[2]+'</div></div>';}).join('');
+}
+setTimeout(calcInv,200);
+
+// NDA
+var ndaBtn=document.getElementById('nda-btn');
+var ndaNi=document.getElementById('ni-name'),ndaOi=document.getElementById('ni-org'),ndaEi=document.getElementById('ni-email');
+var ndaCb=document.getElementById('ni-cb');
+function chkNda(){
+  var ok=ndaNi.value.trim()&&ndaOi.value.trim()&&ndaEi.value.trim();
+  ndaBtn.disabled=!ok;
+}
+[ndaCb,ndaNi,ndaOi,ndaEi].forEach(function(e){if(e)e.addEventListener('input',chkNda)});
+chkNda();
+function enterSite(){
+  if(!ndaNi.value.trim()||!ndaOi.value.trim()||!ndaEi.value.trim()) return;
+  var g=document.getElementById('nda-gate');
+  g.style.opacity='0';g.style.transition='opacity .5s';
+  setTimeout(function(){g.style.display='none';document.getElementById('main').style.display='block';},500);
+}
+
+// NAV
+function goTo(id){var el=document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth'})}
+window.addEventListener('scroll',function(){
+  var secs=['hero','slogans-anim','problema','solucion','parcerias','producto','mercado','financiero','crescimento','inversionista','riesgos','usofunds','roadmap','equipo','legal'];
+  var items=document.querySelectorAll('.nav-item');
+  var cur='hero';
+  secs.forEach(function(id){var el=document.getElementById(id);if(el&&window.scrollY>=el.offsetTop-200)cur=id;});
+  items.forEach(function(item,i){item.classList.toggle('active',secs[i]===cur);});
+});
+
+// APP PROTO
+function showScr(id,btn){
+  document.querySelectorAll('.scr').forEach(function(s){s.classList.remove('active')});
+  document.getElementById(id).classList.add('active');
+  if(btn){document.querySelectorAll('.app-sbtn').forEach(function(b){b.classList.remove('active')});btn.classList.add('active');}
+}
+document.querySelectorAll('.plan-c').forEach(function(c){
+  c.addEventListener('click',function(){document.querySelectorAll('.plan-c').forEach(function(x){x.classList.remove('sel')});c.classList.add('sel');});
+});
+
+// EMBED
+function openEmbed(w,t){
+  var ov=document.getElementById('emb-ov');
+  ov.style.display='block';
+  document.body.style.overflow='hidden';
+  document.querySelectorAll('.emb-panel').forEach(function(p){p.classList.remove('active')});
+  document.getElementById('emb-'+w).classList.add('active');
+  ov.scrollTop=0;
+}
+function closeEmbed(){
+  document.getElementById('emb-ov').style.display='none';
+  document.body.style.overflow='';
+}
+
+// INIT LANG
+(function(){
+  try{var s=localStorage.getItem('chambix-lang');if(s&&['es','pt','en'].indexOf(s)>-1){setLang(s);return;}}catch(e){}
+  var bl=navigator.language||'';
+  if(bl.startsWith('pt'))setLang('pt');
+  else if(bl.startsWith('en'))setLang('en');
+  else setLang('es');
+})();
+</script>
+</body>
+</html>

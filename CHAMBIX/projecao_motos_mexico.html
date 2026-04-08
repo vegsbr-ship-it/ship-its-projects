@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CHAMBIX — Proyección 36m YBR125</title>
+<style>
+  :root {
+    --bg:#ffffff;--bg2:#f5f5f3;--bg3:#eeecea;
+    --text:#1a1a18;--text2:#6b6b67;--text3:#9b9b97;
+    --border:rgba(0,0,0,.12);--border2:rgba(0,0,0,.22);
+    --ok-bg:#eaf3de;--ok-text:#3b6d11;--ok-border:#639922;
+    --warn-bg:#faeeda;--warn-text:#854f0b;
+    --info-bg:#e6f1fb;--info-text:#185fa5;--info-border:#378ADD;
+    --radius:12px;--radius-sm:8px;
+  }
+  @media(prefers-color-scheme:dark){:root{
+    --bg:#1e1e1c;--bg2:#2a2a28;--bg3:#323230;
+    --text:#f0efeb;--text2:#a0a09c;--text3:#6b6b67;
+    --border:rgba(255,255,255,.12);--border2:rgba(255,255,255,.22);
+    --ok-bg:#173404;--ok-text:#97C459;--ok-border:#639922;
+    --warn-bg:#412402;--warn-text:#FAC775;
+    --info-bg:#042C53;--info-text:#85B7EB;--info-border:#378ADD;
+  }}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg3);color:var(--text);min-height:100vh;padding:0;overflow-x:hidden}
+  #lang-bar .lang-btn{background:transparent;border:1px solid rgba(255,255,255,.18);border-radius:6px;padding:4px 11px;color:#92877a;font-size:11px;cursor:pointer;font-family:inherit;transition:all .15s}
+  #lang-bar .lang-btn:hover{border-color:rgba(255,255,255,.35);color:#f0ebe3}
+  #lang-bar .lang-btn.active-lang{border-color:#E8B84B;color:#E8B84B;background:rgba(232,184,75,.1)}
+  .container{max-width:100%;margin:0 auto;padding:1.5rem 1rem}
+  h1{font-size:22px;font-weight:500;margin-bottom:4px}
+  .subtitle{font-size:13px;color:var(--text2);margin-bottom:1.5rem}
+  .card{background:var(--bg);border:.5px solid var(--border);border-radius:var(--radius);padding:1rem 1.25rem;margin-bottom:1rem}
+  .card-title{font-size:13px;font-weight:500;margin-bottom:.75rem;color:var(--text)}
+  .sctabs{display:flex;gap:8px;margin-bottom:1rem;flex-wrap:wrap}
+  .sctab{padding:7px 16px;border-radius:var(--radius-sm);cursor:pointer;border:.5px solid var(--border2);background:var(--bg2);color:var(--text2);font-size:13px;transition:all .15s}
+  .sctab.active{background:var(--ok-bg);color:var(--ok-text);border-color:var(--ok-border)}
+  .ftabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:1rem}
+  .ftab{padding:6px 14px;border-radius:var(--radius-sm);cursor:pointer;border:.5px solid var(--border);background:var(--bg2);color:var(--text2);font-size:13px;transition:all .15s}
+  .ftab:hover{background:var(--bg3)}
+  .ftab.active{background:var(--info-bg);color:var(--info-text);border-color:var(--info-border)}
+  .slider-row{display:flex;align-items:center;gap:10px;font-size:13px;margin-bottom:10px;flex-wrap:wrap}
+  .slider-row label{color:var(--text2);min-width:140px;flex-shrink:0}
+  .slider-row input[type=range]{flex:1;min-width:120px;accent-color:#378ADD}
+  .slider-val{font-weight:500;min-width:70px;color:var(--text);font-size:13px}
+  .slider-unit{font-size:11px;color:var(--text3)}
+  .banner{border-radius:10px;padding:12px 16px;font-size:14px;font-weight:500;margin-bottom:1rem}
+  .banner.ok{background:var(--ok-bg);color:var(--ok-text)}
+  .banner.warn{background:var(--warn-bg);color:var(--warn-text)}
+  .section-title{font-size:11px;font-weight:600;letter-spacing:.05em;color:var(--text3);text-transform:uppercase;margin:1rem 0 .25rem}
+  .row{display:flex;align-items:center;padding:7px 0;border-bottom:.5px solid var(--border);font-size:13px;gap:6px}
+  .row:last-child{border-bottom:none}
+  .row.total{font-weight:500;font-size:14px;border-top:1px solid var(--border2);margin-top:4px;padding-top:10px;border-bottom:none}
+  .row.grand{font-size:16px;font-weight:600;border-top:2px solid var(--border2);margin-top:8px;padding-top:12px;border-bottom:none}
+  .lbl{color:var(--text2);flex:1;min-width:0;line-height:1.4}
+  .lbl b{color:var(--text);font-weight:500}
+  .lbl small{font-size:11px;color:var(--text3);display:block;margin-top:1px}
+  .bar-col{width:clamp(50px,12vw,100px);flex-shrink:0}
+  .bar-bg{background:var(--bg2);border-radius:3px;height:7px;overflow:hidden}
+  .bar-fill{height:7px;border-radius:3px;transition:width .4s ease}
+  .pct{font-size:12px;font-weight:600;min-width:36px;text-align:right;flex-shrink:0}
+  .val{font-weight:500;text-align:right;font-size:13px;min-width:60px;flex-shrink:0}
+  .pos{color:#3b6d11}.neg{color:#a32d2d}
+  .tag{display:inline-block;font-size:10px;padding:1px 6px;border-radius:4px;background:var(--info-bg);color:var(--info-text);margin-left:5px;font-weight:500;vertical-align:middle}
+  .tag.green{background:var(--ok-bg);color:var(--ok-text)}
+  .metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-bottom:1rem}
+  .metric{background:var(--bg2);border-radius:var(--radius-sm);padding:.85rem;text-align:center}
+  .metric .ml{font-size:11px;color:var(--text2);margin-bottom:3px}
+  .metric .mv{font-size:19px;font-weight:500}
+  .metric .ms{font-size:10px;color:var(--text3);margin-top:2px}
+  .note{font-size:11px;color:var(--text3);margin-top:6px;line-height:1.6}
+  .footer{font-size:11px;color:var(--text3);text-align:center;margin-top:2rem;padding-top:1rem;border-top:.5px solid var(--border)}
+  @media(max-width:700px){
+    .slider-row{flex-direction:column;align-items:flex-start;gap:6px}
+    .slider-row label{min-width:unset;width:100%}
+    .slider-row input[type=range]{width:100%;min-width:unset}
+    .metrics{grid-template-columns:repeat(2,1fr)}
+    .bar-col{display:none}
+    .row{font-size:12px;gap:4px}
+    .val{font-size:12px;min-width:50px}
+    .pct{min-width:30px;font-size:11px}
+    .sctab,.ftab{font-size:12px;padding:6px 10px}
+    .metric .mv{font-size:16px}
+    h1{font-size:18px}
+  }
+  @media(max-width:480px){
+    .metrics{grid-template-columns:repeat(2,1fr);gap:6px}
+    .row{padding:5px 0}
+    .lbl{font-size:11px}
+    .val{font-size:11px;min-width:44px}
+    .pct{display:none}
+    .card{padding:.75rem .85rem}
+    .banner{font-size:13px}
+    .row.grand .val{font-size:14px}
+  }
+</style>
+</head>
+<body>
+
+<div id="lang-bar" style="position:sticky;top:0;z-index:9998;background:rgba(30,30,28,.97);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.1);padding:7px 1.5rem;display:flex;align-items:center;justify-content:flex-end;gap:8px">
+  <span style="font-size:10px;color:#6b6b67;letter-spacing:.12em;text-transform:uppercase;margin-right:4px">Idioma / Language</span>
+  <button onclick="setLang('es')" id="btn-es" class="lang-btn active-lang">🇲🇽 Español</button>
+  <button onclick="setLang('pt')" id="btn-pt" class="lang-btn">🇧🇷 Português</button>
+  <button onclick="setLang('en')" id="btn-en" class="lang-btn">🇺🇸 English</button>
+</div>
+
+<div class="container">
+  <h1 data-i18n="title">Proyección 36 meses — Flota YBR125 México</h1>
+  <p class="subtitle" data-i18n="subtitle">Modelo financiero · Renta de motocicletas · Yamaha + Ituran + Didi &nbsp;·&nbsp; <strong>Escenario base: 85% de ocupación</strong> (conservador) · 95% = escenario optimista</p>
+
+  <div class="sctabs">
+    <button class="sctab active" id="sA" onclick="setSc('a')" data-i18n="sc_a">Escenario A — Renta $2.500/mes + reventa $19k</button>
+    <button class="sctab" id="sB" onclick="setSc('b')" data-i18n="sc_b">Escenario B — Leasing $3.200/mes + residual $5k</button>
+  </div>
+
+  <div class="ftabs">
+    <div class="ftab active" onclick="setFrota(100,this)">100</div>
+    <div class="ftab" onclick="setFrota(200,this)">200</div>
+    <div class="ftab" onclick="setFrota(500,this)">500</div>
+    <div class="ftab" onclick="setFrota(1000,this)">1.000</div>
+    <div class="ftab" onclick="setFrota(5000,this)">5.000</div>
+    <div class="ftab" onclick="setFrota(10000,this)">10.000</div>
+    <div class="ftab" onclick="setFrota(20000,this)">20.000</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title" data-i18n="lbl_premisas">Ajusta las premisas</div>
+
+    <div class="slider-row">
+      <label data-i18n="lbl_preco">Precio de compra por moto (mayoreo)</label>
+      <input type="range" min="28000" max="42000" step="1000" value="34000" id="slPreco" oninput="upd()">
+      <span class="slider-val" id="precoLbl">$34.000</span>
+      <span class="slider-unit" data-i18n="u_mxn">MXN</span>
+    </div>
+    <div class="slider-row">
+      <label data-i18n="lbl_renta">Precio de renta mensual</label>
+      <input type="range" min="1500" max="4500" step="100" value="2500" id="slRenta" oninput="upd()">
+      <span class="slider-val" id="rentaLbl">$2.500</span>
+      <span class="slider-unit" data-i18n="u_mes">MXN/moto/mes</span>
+    </div>
+    <div class="slider-row">
+      <label data-i18n="lbl_ocup">Ocupación / tasa de locación</label>
+      <input type="range" min="70" max="100" step="1" value="85" id="slOcup" oninput="upd()">
+      <span class="slider-val" id="ocupLbl">85%</span>
+      <span class="slider-unit" data-i18n="u_ocup">de las motos rentadas</span>
+    </div>
+    <div class="slider-row">
+      <label data-i18n="lbl_manut">Mantenimiento total por moto/año</label>
+      <input type="range" min="500" max="8000" step="100" value="3000" id="slManut" oninput="upd()">
+      <span class="slider-val" id="manutLbl">$3.000</span>
+      <span class="slider-unit" data-i18n="u_manut">MXN (prev + correctivo)</span>
+    </div>
+    <div class="slider-row">
+      <label data-i18n="lbl_seg">Seguro por moto/año</label>
+      <input type="range" min="500" max="6000" step="100" value="2000" id="slSeg" oninput="upd()">
+      <span class="slider-val" id="segLbl">$2.000</span>
+      <span class="slider-unit" data-i18n="u_seg">MXN (con IoT = riesgo menor)</span>
+    </div>
+    <div class="slider-row">
+      <label data-i18n="lbl_pneu">Llantas por moto/año</label>
+      <input type="range" min="200" max="1500" step="50" value="500" id="slPneu" oninput="upd()">
+      <span class="slider-val" id="pneuLbl">$500</span>
+      <span class="slider-unit" data-i18n="u_pneu">MXN</span>
+    </div>
+    <div class="slider-row">
+      <label data-i18n="lbl_iot">IoT Ituran mensualidad</label>
+      <input type="range" min="100" max="350" step="10" value="150" id="slIot" oninput="upd()">
+      <span class="slider-val" id="iotLbl">$150</span>
+      <span class="slider-unit" data-i18n="u_iot">MXN/moto/mes</span>
+    </div>
+    <div class="slider-row">
+      <label data-i18n="lbl_ov">Overhead fijo mensual (admin)</label>
+      <input type="range" min="5000" max="80000" step="5000" value="20000" id="slOv" oninput="upd()">
+      <span class="slider-val" id="ovLbl">$20.000</span>
+      <span class="slider-unit" data-i18n="u_ov">MXN/mes (espacio, admin, sistemas)</span>
+    </div>
+    <div class="slider-row">
+      <label data-i18n="lbl_resid">Valor de reventa por moto (36m)</label>
+      <input type="range" min="8000" max="28000" step="500" value="19000" id="slResidual" oninput="upd()">
+      <span class="slider-val" id="residualLbl">$19.000</span>
+      <span class="slider-unit" data-i18n="u_resid">MXN (Escenario A únicamente)</span>
+    </div>
+  </div>
+
+  <div id="content"></div>
+
+  <div class="footer" data-i18n="footer">
+    Modelo financiero YBR125 México · Valores en MXN · ISR 30% persona moral · Depreciación fiscal 10%/año (Art. 35 XIV LISR)<br>
+    Premisas: IoT ya instalado de fábrica · 1 mecánico por 60 motos · 1 gerente por 120 motos
+  </div>
+</div>
+
+<script>
+const T = {"es":{"title":"Proyección 36 meses — Flota YBR125 México","subtitle":"Modelo financiero · Renta de motocicletas · Yamaha + Ituran + Didi &nbsp;·&nbsp; <strong>Escenario base: 85% de ocupación</strong> (conservador) · 95% = escenario optimista","sc_a":"Escenario A — Renta $2.500/mes + reventa $19k","sc_b":"Escenario B — Leasing $3.200/mes + residual $5k","lbl_premisas":"Ajusta las premisas","lbl_preco":"Precio de compra por moto (mayoreo)","lbl_renta":"Precio de renta mensual","lbl_ocup":"Ocupación / tasa de locación","lbl_manut":"Mantenimiento total por moto/año","lbl_seg":"Seguro por moto/año","lbl_pneu":"Llantas por moto/año","lbl_iot":"IoT Ituran mensualidad","lbl_ov":"Overhead fijo mensual (admin)","lbl_resid":"Valor de reventa por moto (36m)","u_mxn":"MXN","u_mes":"MXN/moto/mes","u_ocup":"de las motos rentadas","u_manut":"MXN (prev + correctivo)","u_seg":"MXN (con IoT = riesgo menor)","u_pneu":"MXN","u_iot":"MXN/moto/mes","u_ov":"MXN/mes (espacio, admin, sistemas)","u_resid":"MXN (Escenario A únicamente)","card_flujo":"Flujo completo","s_entradas":"▲ Entradas","s_inv":"▼ Inversión inicial (mes 0)","s_custos":"▼ Costos operacionales 36 meses","s_imp":"▼ Impuestos","lbl_alug":"Ingreso por renta","lbl_rev_a":"Reventa de motos al final","lbl_rev_b":"Residual leasing (cliente paga y se queda la moto)","lbl_tot_ent":"<b>Total entradas</b>","lbl_compra":"Compra de motos","lbl_empl":"Emplacamiento / Registro","lbl_sub_inv":"<b>Subtotal inversión</b>","lbl_manut2":"Mantenimiento (prev + correctivo)","lbl_pneu2":"Llantas","lbl_seg2":"Seguro","lbl_iot2":"IoT Ituran mensualidad","lbl_refr":"Refrendo de placas","lbl_ov2":"Overhead: fijo + equipo escalable","lbl_sub_cu":"<b>Subtotal costos operacionales</b>","lbl_isr":"ISR 30% sobre utilidad fiscal","lbl_isr_neg":" — base negativa, ISR = cero","lbl_lucro":"GANANCIA NETA 36 MESES","lbl_inv_ini":"Inversión inicial","lbl_rec_tot":"Ingreso total 36m","lbl_cpm":"Costo/moto/mes","lbl_mpm":"Margen por moto/mes","lbl_liq":"Ganancia neta","lbl_roi":"ROI total","lbl_lpm":"Ganancia por moto","lbl_ovpm":"Overhead/moto/mes","ms_inv":"salida en mes 0","ms_rec":"renta + reventa","ms_cpm":"operacional promedio","ms_mpm":"renta − costo (sin amort.)","ms_liq":"después de ISR","ms_roi":"sobre inversión","ms_lpm":"en 36 meses","ms_ovpm":"diluido en la flota","bench_title":"Benchmarks y premisas:","bench_iot":"IoT Ituran: instalado de fábrica (sin costo de instalación) · mensualidad negociada $150/moto/mes","bench_mnt":"Mantenimiento: benchmark de flota = ~1,5% del valor del vehículo/año, uso delivery = 3–4× → $1.500–3.000/año","bench_pneu":"Llantas 125cc: par ~$400–600 MXN, dura ~18 meses → $400–500/año","bench_seg":"Seguro: con rastreador + bloqueo remoto Ituran, riesgo de robo reducido → $1.500–2.500/año","bench_ov":"Overhead: 1 mecánico por 60 motos ($16k/mes) · 1 gerente por 120 motos ($11k/mes) · fijo ajustable","bench_fisc":"Fiscal: ISR 30% persona moral · Depreciación fiscal moto 10%/año (Art. 35 XIV LISR) · Flota arrendadora 100% deducible","bench_refr":"Refrendo: ~$800/moto/año · Tenencia exenta (YBR125 valor < $115k MXN)","banner_ok":"✓ Ganancia neta: <strong>{lucro}</strong> &nbsp;·&nbsp; ROI {roi}% &nbsp;·&nbsp; Margen {margem}% sobre ingreso total","banner_warn":"⚠ Pérdida de {lucro} — reduce overhead o sube el precio de renta","footer":"Modelo financiero YBR125 México · Valores en MXN · ISR 30% persona moral · Depreciación fiscal 10%/año (Art. 35 XIV LISR)<br>Premisas: IoT ya instalado de fábrica · 1 mecánico por 60 motos · 1 gerente por 120 motos","tag_bench":"benchmark flota","tag_bench2":"benchmark","tag_iot":"negociado","tag_iot2":"con IoT","f_motos":"motos","f_mes":"/mes","f_x36":"× 36m ×","f_ano":"/moto/año × 3 años","f_mensual":"/moto/mes × 36 meses"},"pt":{"title":"Projeção 36 meses — Frota YBR125 México","subtitle":"Modelo financeiro · Aluguel de motocicletas · Yamaha + Ituran + Didi &nbsp;·&nbsp; <strong>Cenário base: 85% de ocupação</strong> (conservador) · 95% = cenário otimista","sc_a":"Cenário A — Aluguel $2.500/mês + revenda $19k","sc_b":"Cenário B — Leasing $3.200/mês + residual $5k","lbl_premisas":"Ajuste as premissas","lbl_preco":"Preço de compra por moto (atacado)","lbl_renta":"Preço de aluguel mensal","lbl_ocup":"Ocupação / taxa de locação","lbl_manut":"Manutenção total por moto/ano","lbl_seg":"Seguro por moto/ano","lbl_pneu":"Pneus por moto/ano","lbl_iot":"IoT Ituran mensalidade","lbl_ov":"Overhead fixo mensal (admin)","lbl_resid":"Valor de revenda por moto (36m)","u_mxn":"MXN","u_mes":"MXN/moto/mês","u_ocup":"das motos alugadas","u_manut":"MXN (prev + corretiva)","u_seg":"MXN (com IoT = risco menor)","u_pneu":"MXN","u_iot":"MXN/moto/mês","u_ov":"MXN/mês (espaço, admin, sistemas)","u_resid":"MXN (Cenário A apenas)","card_flujo":"Fluxo completo","s_entradas":"▲ Entradas","s_inv":"▼ Investimento inicial (mês 0)","s_custos":"▼ Custos operacionais 36 meses","s_imp":"▼ Impostos","lbl_alug":"Receita de aluguel","lbl_rev_a":"Revenda das motos ao final","lbl_rev_b":"Residual leasing (cliente paga e fica com a moto)","lbl_tot_ent":"<b>Total entradas</b>","lbl_compra":"Compra das motos","lbl_empl":"Emplacamento","lbl_sub_inv":"<b>Subtotal investimento</b>","lbl_manut2":"Manutenção (prev + corretiva)","lbl_pneu2":"Pneus","lbl_seg2":"Seguro","lbl_iot2":"IoT Ituran mensalidade","lbl_refr":"Refrendo de placas","lbl_ov2":"Overhead: fixo + equipe escalonável","lbl_sub_cu":"<b>Subtotal custos operacionais</b>","lbl_isr":"ISR 30% sobre utilidade fiscal","lbl_isr_neg":" — base negativa, ISR = zero","lbl_lucro":"LUCRO LÍQUIDO 36 MESES","lbl_inv_ini":"Investimento inicial","lbl_rec_tot":"Receita total 36m","lbl_cpm":"Custo/moto/mês","lbl_mpm":"Margem por moto/mês","lbl_liq":"Lucro líquido","lbl_roi":"ROI total","lbl_lpm":"Lucro por moto","lbl_ovpm":"Overhead/moto/mês","ms_inv":"saída no mês 0","ms_rec":"aluguel + revenda","ms_cpm":"operacional médio","ms_mpm":"aluguel − custo (sem amort.)","ms_liq":"após ISR","ms_roi":"sobre investimento","ms_lpm":"em 36 meses","ms_ovpm":"diluído na frota","bench_title":"Benchmarks e premissas:","bench_iot":"IoT Ituran: instalado de fábrica (sem custo de instalação) · mensalidade negociada $150/moto/mês","bench_mnt":"Manutenção: benchmark de frota = ~1,5% do valor do veículo/ano, uso delivery = 3–4× → $1.500–3.000/ano","bench_pneu":"Pneus 125cc: par ~$400–600 MXN, dura ~18 meses → $400–500/ano","bench_seg":"Seguro: com rastreador + bloqueio remoto Ituran, risco de roubo reduzido → $1.500–2.500/ano","bench_ov":"Overhead: 1 mecânico por 60 motos ($16k/mês) · 1 gestor por 120 motos ($11k/mês) · fixo ajustável","bench_fisc":"Fiscal: ISR 30% pessoa moral · Depreciação fiscal moto 10%/ano (Art. 35 XIV LISR) · Frota arrendadora 100% dedutível","bench_refr":"Refrendo: ~$800/moto/ano · Tenência isenta (YBR125 valor < $115k MXN)","banner_ok":"✓ Lucro líquido: <strong>{lucro}</strong> &nbsp;·&nbsp; ROI {roi}% &nbsp;·&nbsp; Margem {margem}% sobre receita total","banner_warn":"⚠ Prejuízo de {lucro} — reduza overhead ou aumente preço de aluguel","footer":"Modelo financeiro YBR125 México · Valores em MXN · ISR 30% pessoa moral · Depreciação fiscal 10%/ano (Art. 35 XIV LISR)<br>Premissas: IoT já instalado de fábrica · 1 mecânico por 60 motos · 1 gestor por 120 motos","tag_bench":"benchmark frota","tag_bench2":"benchmark","tag_iot":"negociado","tag_iot2":"com IoT","f_motos":"motos","f_mes":"/mês","f_x36":"× 36m ×","f_ano":"/moto/ano × 3 anos","f_mensual":"/moto/mês × 36 meses"},"en":{"title":"36-Month Projection — YBR125 Fleet Mexico","subtitle":"Financial model · Motorcycle rental company · Yamaha + Ituran + Didi &nbsp;·&nbsp; <strong>Base scenario: 85% occupancy</strong> (conservative) · 95% = optimistic scenario","sc_a":"Scenario A — Rental $2,500/mo + resale $19k","sc_b":"Scenario B — Lease $3,200/mo + residual $5k","lbl_premisas":"Adjust assumptions","lbl_preco":"Purchase price per bike (wholesale)","lbl_renta":"Monthly rental price","lbl_ocup":"Occupancy / rental rate","lbl_manut":"Total maintenance per bike/year","lbl_seg":"Insurance per bike/year","lbl_pneu":"Tires per bike/year","lbl_iot":"IoT Ituran monthly fee","lbl_ov":"Fixed monthly overhead (admin)","lbl_resid":"Resale value per bike (36m)","u_mxn":"MXN","u_mes":"MXN/bike/month","u_ocup":"of bikes rented","u_manut":"MXN (preventive + corrective)","u_seg":"MXN (with IoT = lower risk)","u_pneu":"MXN","u_iot":"MXN/bike/month","u_ov":"MXN/month (space, admin, systems)","u_resid":"MXN (Scenario A only)","card_flujo":"Full cash flow","s_entradas":"▲ Revenue","s_inv":"▼ Initial investment (month 0)","s_custos":"▼ Operating costs 36 months","s_imp":"▼ Taxes","lbl_alug":"Rental revenue","lbl_rev_a":"Bike resale at end of term","lbl_rev_b":"Lease residual (client buys the bike)","lbl_tot_ent":"<b>Total revenue</b>","lbl_compra":"Bike purchase","lbl_empl":"Registration / plates","lbl_sub_inv":"<b>Subtotal investment</b>","lbl_manut2":"Maintenance (preventive + corrective)","lbl_pneu2":"Tires","lbl_seg2":"Insurance","lbl_iot2":"IoT Ituran monthly fee","lbl_refr":"Plate renewal (refrendo)","lbl_ov2":"Overhead: fixed + scalable team","lbl_sub_cu":"<b>Subtotal operating costs</b>","lbl_isr":"ISR 30% on taxable income","lbl_isr_neg":" — negative base, ISR = zero","lbl_lucro":"NET PROFIT 36 MONTHS","lbl_inv_ini":"Initial investment","lbl_rec_tot":"Total revenue 36m","lbl_cpm":"Cost/bike/month","lbl_mpm":"Margin per bike/month","lbl_liq":"Net profit","lbl_roi":"Total ROI","lbl_lpm":"Profit per bike","lbl_ovpm":"Overhead/bike/month","ms_inv":"outflow at month 0","ms_rec":"rental + resale","ms_cpm":"operational average","ms_mpm":"rent − cost (excl. amort.)","ms_liq":"after income tax","ms_roi":"on investment","ms_lpm":"over 36 months","ms_ovpm":"diluted across fleet","bench_title":"Benchmarks & assumptions:","bench_iot":"IoT Ituran: factory-installed (no installation cost) · fleet-negotiated rate $150/bike/month","bench_mnt":"Maintenance: fleet benchmark = ~1.5% of vehicle value/year, delivery use = 3–4× → $1,500–3,000/year","bench_pneu":"Tires 125cc: pair ~$400–600 MXN, lasts ~18 months → $400–500/year","bench_seg":"Insurance: with Ituran GPS tracker + remote lockout, theft risk significantly reduced → $1,500–2,500/year","bench_ov":"Overhead: 1 mechanic per 60 bikes ($16k/month) · 1 manager per 120 bikes ($11k/month) · adjustable fixed cost","bench_fisc":"Tax: ISR 30% corporate · Tax depreciation 10%/year (Art. 35 XIV LISR) · Rental fleet 100% deductible","bench_refr":"Plate renewal: ~$800/bike/year · Vehicle tax exempt (YBR125 value < $115k MXN)","banner_ok":"✓ Net profit: <strong>{lucro}</strong> &nbsp;·&nbsp; ROI {roi}% &nbsp;·&nbsp; Margin {margem}% of total revenue","banner_warn":"⚠ Loss of {lucro} — reduce overhead or increase rental price","footer":"YBR125 Mexico financial model · Values in MXN · ISR 30% corporate · Tax depreciation 10%/year (Art. 35 XIV LISR)<br>Assumptions: IoT factory-installed · 1 mechanic per 60 bikes · 1 manager per 120 bikes","tag_bench":"fleet benchmark","tag_bench2":"benchmark","tag_iot":"negotiated","tag_iot2":"with IoT","f_motos":"bikes","f_mes":"/month","f_x36":"× 36m ×","f_ano":"/bike/year × 3 years","f_mensual":"/bike/month × 36 months"}};
+
+var currentLang = 'es';
+function setLang(l) {
+  currentLang = l;
+  document.querySelectorAll('[data-i18n]').forEach(function(el) {
+    var k = el.getAttribute('data-i18n');
+    if (T[l] && T[l][k] !== undefined) el.innerHTML = T[l][k];
+  });
+  document.querySelectorAll('.lang-btn').forEach(function(b){b.classList.remove('active-lang')});
+  var btn = document.getElementById('btn-'+l);
+  if (btn) btn.classList.add('active-lang');
+  try { localStorage.setItem('chambix-lang', l); } catch(e){}
+  render();
+}
+
+var frota = 100, sc = 'a';
+
+function upd() {
+  document.getElementById('precoLbl').textContent   = '$' + fmt(+document.getElementById('slPreco').value);
+  document.getElementById('rentaLbl').textContent   = '$' + fmt(+document.getElementById('slRenta').value);
+  document.getElementById('ocupLbl').textContent    = document.getElementById('slOcup').value + '%';
+  document.getElementById('manutLbl').textContent   = '$' + fmt(+document.getElementById('slManut').value);
+  document.getElementById('segLbl').textContent     = '$' + fmt(+document.getElementById('slSeg').value);
+  document.getElementById('pneuLbl').textContent    = '$' + fmt(+document.getElementById('slPneu').value);
+  document.getElementById('iotLbl').textContent     = '$' + document.getElementById('slIot').value;
+  document.getElementById('ovLbl').textContent      = '$' + fmt(+document.getElementById('slOv').value);
+  document.getElementById('residualLbl').textContent = '$' + fmt(+document.getElementById('slResidual').value);
+  render();
+}
+
+function fmt(n) { return Math.round(n).toLocaleString('pt-BR'); }
+function fmtS(n) {
+  var a=Math.abs(n), s=n<0?'-':'';
+  if (a>=1e6) return s+'$'+(a/1e6).toFixed(2)+'M';
+  if (a>=1000) return s+'$'+(a/1000).toFixed(0)+'k';
+  return s+'$'+Math.round(a);
+}
+
+function setSc(s) {
+  sc = s;
+  document.getElementById('sA').classList.toggle('active', s==='a');
+  document.getElementById('sB').classList.toggle('active', s==='b');
+  if (s==='b') {
+    document.getElementById('slResidual').value=5000;
+    document.getElementById('slRenta').value=3200;
+  } else {
+    document.getElementById('slResidual').value=19000;
+    document.getElementById('slRenta').value=2500;
+  }
+  upd();
+}
+
+function setFrota(n, el) {
+  frota=n;
+  document.querySelectorAll('.ftab').forEach(function(t){t.classList.remove('active')});
+  el.classList.add('active');
+  render();
+}
+
+function getVals() {
+  return {
+    precoMoto:  +document.getElementById('slPreco').value,
+    renta:      +document.getElementById('slRenta').value,
+    ocupacao:   +document.getElementById('slOcup').value/100,
+    manutAnual: +document.getElementById('slManut').value,
+    segAnual:   +document.getElementById('slSeg').value,
+    pneuAnual:  +document.getElementById('slPneu').value,
+    iotMens:    +document.getElementById('slIot').value,
+    ovFixo:     +document.getElementById('slOv').value,
+    residualU:  +document.getElementById('slResidual').value,
+  };
+}
+
+function overheadTotal(n, ovFixo) {
+  var fixo  = ovFixo*36;
+  var mecan = Math.ceil(n/60)*16000*36;
+  var gest  = Math.ceil(n/120)*11000*36;
+  return fixo+mecan+gest;
+}
+
+function calc(n) {
+  var v=getVals();
+  var invMoto=n*v.precoMoto, invEmpl=n*1500, invTotal=invMoto+invEmpl;
+  var recAl=n*v.renta*36*v.ocupacao, recRes=n*v.residualU, recTotal=recAl+recRes;
+  var manut=n*v.manutAnual*3, pneus=n*v.pneuAnual*3, seguro=n*v.segAnual*3;
+  var iot=n*v.iotMens*36, refrendo=n*800*3, ov=overheadTotal(n,v.ovFixo);
+  var custoOp=manut+pneus+seguro+iot+refrendo+ov;
+  var depr=n*v.precoMoto*0.10*3;
+  var base=recTotal-custoOp-depr-invTotal;
+  var isr=Math.max(0,base*0.30);
+  var lucro=recTotal-custoOp-invTotal-isr;
+  var roi=lucro/invTotal*100;
+  return {v,invMoto,invEmpl,invTotal,recAl,recRes,recTotal,
+          manut,pneus,seguro,iot,refrendo,ov,custoOp,
+          depr,base,isr,lucro,roi};
+}
+
+function t(key) { return (T[currentLang]&&T[currentLang][key])||T.es[key]||key; }
+
+function barRow(labelKey, sublabel, val, base, color, isNeg, tagKey, tagGreen) {
+  var pct=Math.min(Math.abs(val/base*100),100);
+  var sign=isNeg?'-':'+', cls=isNeg?'neg':'pos';
+  var tagHtml=tagKey?'<span class="tag'+(tagGreen?' green':'')+'">'+t(tagKey)+'</span>':'';
+  var subHtml=sublabel?'<small>'+sublabel+'</small>':'';
+  return '<div class="row">'+
+    '<span class="lbl">'+t(labelKey)+tagHtml+subHtml+'</span>'+
+    '<div class="bar-col"><div class="bar-bg"><div class="bar-fill" style="width:'+pct.toFixed(1)+'%;background:'+color+'"></div></div></div>'+
+    '<span class="pct" style="color:'+color+'">'+(Math.abs(val/base)*100).toFixed(1)+'%</span>'+
+    '<span class="val '+cls+'">'+sign+fmtS(Math.abs(val))+'</span>'+
+    '</div>';
+}
+
+function render() {
+  var r=calc(frota), ok=r.lucro>=0;
+  var base=r.recTotal;
+  var custoPorMotoMes=Math.round(r.custoOp/frota/36);
+  var margem=(r.lucro/base*100).toFixed(1);
+  var ovPorMotoMes=Math.round(r.ov/frota/36);
+
+  var bannerTpl = ok ? t('banner_ok') : t('banner_warn');
+  var bannerTxt = bannerTpl
+    .replace('{lucro}', fmtS(r.lucro))
+    .replace('{roi}',   r.roi.toFixed(0))
+    .replace('{margem}',margem);
+
+  var isrNeg = r.base<=0 ? t('lbl_isr_neg') : '';
+
+  document.getElementById('content').innerHTML =
+  '<div class="banner '+(ok?'ok':'warn')+'">'+bannerTxt+'</div>'+
+
+  '<div class="card">'+
+  '<div class="card-title">'+t('card_flujo')+' — '+fmt(frota)+' '+t('f_motos')+' · 36 meses</div>'+
+  '<div style="font-size:11px;color:var(--text3);margin-bottom:.75rem">% '+t('s_entradas').replace('▲ ','')+': '+fmtS(base)+'</div>'+
+
+  '<div class="section-title">'+t('s_entradas')+'</div>'+
+  barRow('lbl_alug', fmt(frota)+'u × $'+fmt(r.v.renta)+t('f_mes')+' × 36m × '+Math.round(r.v.ocupacao*100)+'%', r.recAl, base, '#378ADD', false)+
+  barRow(sc==='a'?'lbl_rev_a':'lbl_rev_b', fmt(frota)+'u × $'+fmt(r.v.residualU), r.recRes, base, '#639922', false)+
+  '<div class="row total"><span class="lbl" style="color:var(--text)"><b data-i18n="lbl_tot_ent">'+t('lbl_tot_ent')+'</b></span><div class="bar-col"></div><span class="pct">100%</span><span class="val pos">+'+fmtS(base)+'</span></div>'+
+
+  '<div class="section-title" style="margin-top:1rem">'+t('s_inv')+'</div>'+
+  barRow('lbl_compra', fmt(frota)+' × $'+fmt(r.v.precoMoto), r.invMoto, base, '#185FA5', true)+
+  barRow('lbl_empl', '$1.500/'+t('f_motos').slice(0,-1), r.invEmpl, base, '#B5D4F4', true)+
+  '<div class="row total"><span class="lbl"><b data-i18n="lbl_sub_inv">'+t('lbl_sub_inv')+'</b></span><div class="bar-col"></div><span class="pct neg">'+(r.invTotal/base*100).toFixed(1)+'%</span><span class="val neg">-'+fmtS(r.invTotal)+'</span></div>'+
+
+  '<div class="section-title" style="margin-top:1rem">'+t('s_custos')+'</div>'+
+  barRow('lbl_manut2', '$'+fmt(r.v.manutAnual)+t('f_ano'), r.manut, base, '#639922', true, 'tag_bench', true)+
+  barRow('lbl_pneu2',  '$'+fmt(r.v.pneuAnual)+t('f_ano'),  r.pneus, base, '#97C459', true, 'tag_bench2', true)+
+  barRow('lbl_seg2',   '$'+fmt(r.v.segAnual)+t('f_ano'),   r.seguro,base, '#BA7517', true, 'tag_iot2')+
+  barRow('lbl_iot2',   '$'+r.v.iotMens+t('f_mensual'),     r.iot,   base, '#EF9F27', true, 'tag_iot')+
+  barRow('lbl_refr',   '$800'+t('f_ano'),                   r.refrendo,base,'#FAC775',true)+
+  barRow('lbl_ov2',    '$'+fmt(ovPorMotoMes)+t('f_mensual'),r.ov,   base, '#E24B4A', true)+
+  '<div class="row total"><span class="lbl"><b data-i18n="lbl_sub_cu">'+t('lbl_sub_cu')+'</b> <span style="font-weight:400;font-size:12px;color:var(--text2)">= $'+fmt(custoPorMotoMes)+t('f_mensual').replace('× 36 meses','')+'</span></span><div class="bar-col"></div><span class="pct neg">'+(r.custoOp/base*100).toFixed(1)+'%</span><span class="val neg">-'+fmtS(r.custoOp)+'</span></div>'+
+
+  '<div class="section-title" style="margin-top:1rem">'+t('s_imp')+'</div>'+
+  barRow('lbl_isr', r.base>0?'Base: '+fmtS(r.base):'', r.isr, base, '#A32D2D', true)+
+
+  '<div class="row grand"><span class="lbl" style="color:var(--text)" data-i18n="lbl_lucro">'+t('lbl_lucro')+'</span><div class="bar-col"></div>'+
+  '<span class="pct '+(ok?'pos':'neg')+'" style="font-size:14px">'+margem+'%</span>'+
+  '<span class="val '+(ok?'pos':'neg')+'" style="font-size:16px">'+(ok?'+':'')+fmtS(r.lucro)+'</span></div>'+
+  '</div>'+
+
+  '<div class="metrics">'+
+  ['inv_ini','rec_tot','cpm','mpm','liq','roi','lpm','ovpm'].map(function(k,i){
+    var vals=[fmtS(r.invTotal),fmtS(r.recTotal),'$'+fmt(custoPorMotoMes),'$'+fmt(r.v.renta-custoPorMotoMes),fmtS(r.lucro),r.roi.toFixed(0)+'%',fmtS(r.lucro/frota),'$'+fmt(ovPorMotoMes)];
+    var clss=['',' ',' neg',r.v.renta-custoPorMotoMes>0?' pos':' neg',ok?' pos':' neg',ok?' pos':' neg',ok?' pos':' neg',' neg'];
+    return '<div class="metric"><div class="ml" data-i18n="lbl_'+k+'">'+t('lbl_'+k)+'</div>'+
+           '<div class="mv'+clss[i]+'">'+vals[i]+'</div>'+
+           '<div class="ms" data-i18n="ms_'+['inv','rec','cpm','mpm','liq','roi','lpm','ovpm'][i]+'">'+t('ms_'+['inv','rec','cpm','mpm','liq','roi','lpm','ovpm'][i])+'</div></div>';
+  }).join('')+
+  '</div>'+
+
+  '<div class="card" style="font-size:12px;color:var(--text2);line-height:1.7">'+
+  '<b style="color:var(--text)" data-i18n="bench_title">'+t('bench_title')+'</b><br>'+
+  '• <span data-i18n="bench_iot">'+t('bench_iot')+'</span><br>'+
+  '• <span data-i18n="bench_mnt">'+t('bench_mnt')+'</span><br>'+
+  '• <span data-i18n="bench_pneu">'+t('bench_pneu')+'</span><br>'+
+  '• <span data-i18n="bench_seg">'+t('bench_seg')+'</span><br>'+
+  '• <span data-i18n="bench_ov">'+t('bench_ov')+'</span><br>'+
+  '• <span data-i18n="bench_fisc">'+t('bench_fisc')+'</span><br>'+
+  '• <span data-i18n="bench_refr">'+t('bench_refr')+'</span>'+
+  '</div>';
+}
+
+// Init
+(function(){
+  try {
+    var saved=localStorage.getItem('chambix-lang');
+    if (saved&&['es','pt','en'].indexOf(saved)>-1){currentLang=saved;}
+    else {
+      var bl=navigator.language||'';
+      if(bl.startsWith('pt'))currentLang='pt';
+      else if(bl.startsWith('en'))currentLang='en';
+    }
+  }catch(e){}
+  // Update buttons
+  document.querySelectorAll('.lang-btn').forEach(function(b){b.classList.remove('active-lang')});
+  var btn=document.getElementById('btn-'+currentLang);
+  if(btn)btn.classList.add('active-lang');
+  // Apply translations to static elements
+  document.querySelectorAll('[data-i18n]').forEach(function(el){
+    var k=el.getAttribute('data-i18n');
+    if(T[currentLang]&&T[currentLang][k])el.innerHTML=T[currentLang][k];
+  });
+  render();
+})();
+</script>
+</body>
+</html>

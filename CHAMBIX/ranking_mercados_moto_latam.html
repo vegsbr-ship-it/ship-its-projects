@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ranking Mercados — Alquiler de Motos LATAM</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0e0e0e;
+    --bg2: #161616;
+    --bg3: #1e1e1e;
+    --bg4: #252525;
+    --text: #f0ede8;
+    --text2: #9a9590;
+    --text3: #5a5550;
+    --gold: #d4a017;
+    --gold2: #f0c040;
+    --silver: #9ba3af;
+    --bronze: #c07040;
+    --green: #4caf6a;
+    --green-dim: #1e3a27;
+    --red: #e05050;
+    --red-dim: #3a1e1e;
+    --amber: #e09030;
+    --amber-dim: #3a2a10;
+    --blue: #4a90d9;
+    --blue-dim: #1a2a3a;
+    --border: rgba(255,255,255,0.08);
+    --border2: rgba(255,255,255,0.14);
+    --radius: 16px;
+    --radius-sm: 10px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 0;
+    overflow-x: hidden;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    padding: 3rem 2rem 2rem;
+    max-width: 100%;
+    margin: 0 auto;
+    position: relative;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+  .header-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: .18em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .header-eyebrow::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border2);
+  }
+  .header-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(42px, 7vw, 72px);
+    letter-spacing: .02em;
+    line-height: .95;
+    color: var(--text);
+    margin-bottom: 1rem;
+  }
+  .header-title span { color: var(--gold); }
+  .header-sub {
+    font-size: 14px;
+    color: var(--text2);
+    line-height: 1.6;
+    max-width: 520px;
+  }
+  .header-meta {
+    display: flex;
+    gap: 2rem;
+    margin-top: 1.5rem;
+    flex-wrap: wrap;
+  }
+  .header-stat { text-align: left; }
+  .header-stat .val {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    color: var(--gold2);
+    letter-spacing: .03em;
+  }
+  .header-stat .lbl {
+    font-size: 11px;
+    color: var(--text3);
+    text-transform: uppercase;
+    letter-spacing: .1em;
+  }
+
+  /* ── TABS ── */
+  .tabs-wrap {
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 0 2rem 1.5rem;
+  }
+  .tabs {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    background: var(--bg2);
+    border-radius: var(--radius-sm);
+    padding: 6px;
+    border: 1px solid var(--border);
+  }
+  .tab {
+    padding: 8px 18px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text2);
+    transition: all .2s;
+    border: none;
+    background: transparent;
+    letter-spacing: .02em;
+  }
+  .tab:hover { color: var(--text); background: var(--bg3); }
+  .tab.active {
+    background: var(--gold);
+    color: #0e0e0e;
+    font-weight: 600;
+  }
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  /* ── MAIN CONTENT ── */
+  .content {
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 0 2rem 4rem;
+  }
+
+  /* ── COUNTRY CARD ── */
+  .rcard {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    transition: border-color .2s, background .2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .rcard::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity .3s;
+    pointer-events: none;
+  }
+  .rcard:hover { border-color: var(--border2); background: var(--bg3); }
+  .rcard:hover::before { opacity: 1; }
+
+  .rcard.gold { border-color: rgba(212,160,23,.4); }
+  .rcard.gold::before { background: radial-gradient(ellipse at 20% 50%, rgba(212,160,23,.07) 0%, transparent 70%); }
+  .rcard.gold:hover { border-color: rgba(212,160,23,.7); }
+
+  .rcard.silver { border-color: rgba(155,163,175,.3); }
+  .rcard.silver::before { background: radial-gradient(ellipse at 20% 50%, rgba(155,163,175,.06) 0%, transparent 70%); }
+
+  .rcard.bronze { border-color: rgba(192,112,64,.3); }
+  .rcard.bronze::before { background: radial-gradient(ellipse at 20% 50%, rgba(192,112,64,.06) 0%, transparent 70%); }
+
+  .rcard.warn { border-color: rgba(224,144,48,.25); }
+  .rcard.warn::before { background: radial-gradient(ellipse at 20% 50%, rgba(224,144,48,.05) 0%, transparent 70%); }
+
+  .rcard.danger { border-color: rgba(224,80,80,.2); }
+  .rcard.danger::before { background: radial-gradient(ellipse at 20% 50%, rgba(224,80,80,.05) 0%, transparent 70%); }
+
+  /* Rank number */
+  .rnum-wrap { flex-shrink: 0; text-align: center; padding-top: 4px; }
+  .rnum {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 52px;
+    line-height: 1;
+    letter-spacing: .02em;
+  }
+  .gold .rnum { color: var(--gold2); }
+  .silver .rnum { color: var(--silver); }
+  .bronze .rnum { color: var(--bronze); }
+  .warn .rnum { color: var(--amber); }
+  .danger .rnum { color: var(--red); }
+  .normal .rnum { color: var(--text3); }
+  .rnum-medal { font-size: 18px; display: block; margin-top: 2px; }
+
+  /* Card body */
+  .rbody { flex: 1; min-width: 0; }
+  .rheader {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: .75rem;
+  }
+  .rflag { font-size: 26px; line-height: 1; }
+  .rname { font-size: 20px; font-weight: 600; letter-spacing: -.01em; }
+  .rpop {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--text3);
+    letter-spacing: .04em;
+    margin-left: auto;
+  }
+
+  /* Score bars */
+  .scores { margin-bottom: .85rem; display: flex; flex-direction: column; gap: 5px; }
+  .score-row { display: flex; align-items: center; gap: 8px; }
+  .score-lbl {
+    font-size: 11px;
+    color: var(--text3);
+    min-width: 130px;
+    letter-spacing: .02em;
+  }
+  .score-bar {
+    flex: 1;
+    height: 4px;
+    background: rgba(255,255,255,.08);
+    border-radius: 2px;
+    overflow: hidden;
+    max-width: 200px;
+  }
+  .score-fill { height: 4px; border-radius: 2px; transition: width .8s ease; }
+  .score-fill.good { background: var(--green); }
+  .score-fill.warn { background: var(--amber); }
+  .score-fill.bad { background: var(--red); }
+  .score-fill.gold { background: var(--gold2); }
+  .score-val {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    font-weight: 500;
+    min-width: 36px;
+  }
+
+  /* Tags */
+  .tags { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: .85rem; }
+  .tag {
+    font-size: 10px;
+    font-weight: 500;
+    padding: 3px 10px;
+    border-radius: 20px;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+  }
+  .tag-green { background: var(--green-dim); color: var(--green); border: 1px solid rgba(76,175,106,.2); }
+  .tag-red { background: var(--red-dim); color: var(--red); border: 1px solid rgba(224,80,80,.2); }
+  .tag-amber { background: var(--amber-dim); color: var(--amber); border: 1px solid rgba(224,144,48,.2); }
+  .tag-blue { background: var(--blue-dim); color: var(--blue); border: 1px solid rgba(74,144,217,.2); }
+  .tag-gray { background: rgba(255,255,255,.05); color: var(--text2); border: 1px solid var(--border); }
+
+  /* Description */
+  .rdesc { font-size: 13px; color: var(--text2); line-height: 1.65; }
+  .rdesc strong { color: var(--text); font-weight: 500; }
+
+  /* Stats row */
+  .rmeta {
+    display: flex;
+    gap: 0;
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+  .rmeta-item {
+    flex: 1;
+    min-width: 80px;
+    padding: 0 12px;
+    border-right: 1px solid var(--border);
+    text-align: center;
+  }
+  .rmeta-item:first-child { padding-left: 0; }
+  .rmeta-item:last-child { border-right: none; }
+  .rmeta-val {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    letter-spacing: .03em;
+    color: var(--text);
+    display: block;
+  }
+  .gold .rmeta-val { color: var(--gold2); }
+  .silver .rmeta-val { color: var(--silver); }
+  .rmeta-lbl {
+    font-size: 10px;
+    color: var(--text3);
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    display: block;
+    margin-top: 2px;
+  }
+
+  /* Divider label */
+  .section-divider {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: .15em;
+    color: var(--text3);
+    text-transform: uppercase;
+    padding: .75rem 0 .5rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: .5rem;
+  }
+  .section-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* Info box */
+  .info-box {
+    border-radius: var(--radius-sm);
+    padding: 1rem 1.25rem;
+    margin-bottom: 1rem;
+    font-size: 13px;
+    line-height: 1.6;
+    border: 1px solid;
+  }
+  .info-box.amber {
+    background: var(--amber-dim);
+    border-color: rgba(224,144,48,.3);
+    color: var(--amber);
+  }
+  .info-box.amber strong { color: #f0b050; }
+  .info-box.red {
+    background: var(--red-dim);
+    border-color: rgba(224,80,80,.25);
+    color: #e07070;
+  }
+  .info-box.red strong { color: var(--red); }
+  .info-box.blue {
+    background: var(--blue-dim);
+    border-color: rgba(74,144,217,.3);
+    color: var(--blue);
+  }
+  .info-box.blue strong { color: #70b0f0; }
+
+  /* Motivos tab */
+  .motivo-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1rem;
+  }
+  .motivo-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: .04em;
+    color: var(--gold2);
+    margin-bottom: .5rem;
+  }
+  .motivo-body { font-size: 13px; color: var(--text2); line-height: 1.7; }
+  .motivo-body strong { color: var(--text); }
+
+  /* Estratégia tab */
+  .fase {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    margin-bottom: 1.25rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .fase:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+  .fase-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px;
+    line-height: 1;
+    color: var(--gold);
+    opacity: .4;
+    min-width: 44px;
+  }
+  .fase-title {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: .4rem;
+    color: var(--text);
+  }
+  .fase-subtitle {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--gold);
+    letter-spacing: .08em;
+    margin-bottom: .5rem;
+  }
+  .fase-body { font-size: 13px; color: var(--text2); line-height: 1.65; }
+  .fase-body strong { color: var(--text); }
+
+  /* Criterios */
+  .criteria-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 10px;
+    margin-bottom: 1.5rem;
+  }
+  .criteria-item {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: .85rem 1rem;
+  }
+  .criteria-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    color: var(--gold);
+    opacity: .5;
+    line-height: 1;
+  }
+  .criteria-title { font-size: 12px; font-weight: 600; margin-bottom: 4px; color: var(--text); }
+  .criteria-desc { font-size: 11px; color: var(--text3); line-height: 1.5; }
+
+  /* Footer */
+  .footer {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 1.5rem 2rem 3rem;
+    font-size: 11px;
+    color: var(--text3);
+    border-top: 1px solid var(--border);
+    font-family: 'DM Mono', monospace;
+    letter-spacing: .04em;
+    line-height: 1.8;
+  }
+
+  /* Animations */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .rcard, .motivo-card, .info-box, .fase, .criteria-item {
+    animation: fadeUp .4s ease both;
+  }
+  .rcard:nth-child(1) { animation-delay: .05s; }
+  .rcard:nth-child(2) { animation-delay: .1s; }
+  .rcard:nth-child(3) { animation-delay: .15s; }
+  .rcard:nth-child(4) { animation-delay: .2s; }
+  .rcard:nth-child(5) { animation-delay: .25s; }
+  .rcard:nth-child(6) { animation-delay: .3s; }
+  .rcard:nth-child(7) { animation-delay: .35s; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 860px) {
+    .score-lbl { min-width: 90px; }
+    .score-bar { max-width: 120px; }
+    .rpop { display: none; }
+    .rmeta { flex-wrap: wrap; gap: 6px; }
+    .rmeta-item { min-width: 70px; padding: 0 8px; border-right: none; border-bottom: 0.5px solid var(--border); padding-bottom: 6px; }
+    .criteria-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 600px) {
+    .rcard { flex-direction: column; gap: 8px; }
+    .rnum-wrap { display: flex; align-items: center; gap: 10px; }
+    .rnum { font-size: 36px; line-height: 1; }
+    .rnum-medal { display: none; }
+    .rpop { display: none; }
+    .score-lbl { min-width: 80px; font-size: 10px; }
+    .score-bar { max-width: 80px; }
+    .score-val { font-size: 11px; min-width: 28px; }
+    .scores { margin-bottom: .5rem; }
+    .rmeta { gap: 4px; flex-wrap: wrap; padding-top: .5rem; }
+    .rmeta-item { min-width: 60px; padding: 0 6px; border-right: none; flex: 0 0 auto; }
+    .rmeta-val { font-size: 16px; }
+    .header { padding: 1.5rem 1rem 1rem; }
+    .header-title { font-size: clamp(36px, 8vw, 56px); }
+    .header-meta { gap: 1rem; }
+    .content { padding: 0 1rem 2rem; }
+    .tabs-wrap { padding: 0 1rem 1rem; }
+    .tabs { gap: 4px; }
+    .tab { padding: 6px 10px; font-size: 11px; }
+    .warn-card, .na-card, .info-box { padding: .75rem 1rem; }
+    .motivo-card { padding: .85rem 1rem; }
+    .criteria-grid { grid-template-columns: 1fr; }
+    .fase { flex-direction: column; gap: 6px; }
+    .fase-num { font-size: 32px; }
+    .tags { gap: 3px; }
+    .tag { font-size: 9px; padding: 1px 6px; }
+    .rheader { gap: 6px; }
+    .rflag { font-size: 20px; }
+    .rname { font-size: 16px; }
+    .rdesc { font-size: 12px; }
+  }
+
+  .lang-btn-r{background:transparent;border:1px solid rgba(255,255,255,.18);border-radius:6px;padding:4px 11px;color:#92877a;font-size:11px;cursor:pointer;font-family:inherit;transition:all .15s}
+  .lang-btn-r:hover{border-color:rgba(255,255,255,.35);color:#f0ebe3}
+  .lang-btn-r.active-lang-r{border-color:#E8B84B;color:#E8B84B;background:rgba(232,184,75,.1)}
+
+</style>
+</head>
+<body>
+<div id="lang-bar" style="position:sticky;top:0;z-index:9998;background:rgba(10,10,10,.97);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.1);padding:7px 1.5rem;display:flex;align-items:center;justify-content:flex-end;gap:8px">
+  <span style="font-size:10px;color:#48403a;letter-spacing:.12em;text-transform:uppercase;margin-right:4px">Idioma / Language</span>
+  <button onclick="setLang('es')" id="btn-es" class="lang-btn-r active-lang-r">🇲🇽 Español</button>
+  <button onclick="setLang('pt')" id="btn-pt" class="lang-btn-r">🇧🇷 Português</button>
+  <button onclick="setLang('en')" id="btn-en" class="lang-btn-r">🇺🇸 English</button>
+</div>
+
+<div class="header">
+  <div class="header-eyebrow"><span data-i18n="eyebrow">Análisis de mercado · Marzo 2026</span></div>
+  <h1 class="header-title"><span data-i18n="main_title">Ranking<br><span>Mercados</span><br>Moto Rental</span></h1>
+  <p class="header-sub">Dónde debe expandir Chambix — estrategia LATAM</p>
+  <div class="header-meta">
+    <div class="header-stat"><div class="val">8</div><div class="lbl">países analisados</div></div>
+    <div class="header-stat"><div class="val">13,6M</div><div class="lbl">motos vendidas LATAM 2024</div></div>
+    <div class="header-stat"><div class="val">+22%</div><div class="lbl">crecimiento LATAM 2025</div></div>
+    <div class="header-stat"><div class="val">YBR125</div><div class="lbl">modelo referência</div></div>
+  </div>
+</div>
+
+<div class="tabs-wrap">
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab('ranking', this)"><span data-i18n="tab_rank">Ranking completo</span></button>
+    <button class="tab" onclick="switchTab('motivos', this)">Por que cada posição</button>
+    <button class="tab" onclick="switchTab('estrategia', this)">Estratégia de entrada</button>
+  </div>
+</div>
+
+<div class="content">
+
+<!-- ══════════════════ RANKING ══════════════════ -->
+<div id="panel-ranking" class="panel active">
+
+  <!-- #1 México -->
+  <div class="rcard gold">
+    <div class="rnum-wrap">
+      <div class="rnum">1</div>
+      <span class="rnum-medal">🥇</span>
+    </div>
+    <div class="rbody">
+      <div class="rheader">
+        <span class="rflag">🇲🇽</span>
+        <span class="rname">México</span>
+        <span class="rpop">130M hab · SEU MERCADO ATUAL</span>
+      </div>
+      <div class="scores">
+        <div class="score-row">
+          <span class="score-lbl">Volume de motos</span>
+          <div class="score-bar"><div class="score-fill gold" style="width:100%"></div></div>
+          <span class="score-val" style="color:var(--gold2)">10/10</span>
+        </div>
+        <div class="score-row">
+          <span class="score-lbl">Delivery apps</span>
+          <div class="score-bar"><div class="score-fill gold" style="width:95%"></div></div>
+          <span class="score-val" style="color:var(--gold2)">9/10</span>
+        </div>
+        <div class="score-row">
+          <span class="score-lbl">Sin burocracia</span>
+          <div class="score-bar"><div class="score-fill gold" style="width:100%"></div></div>
+          <span class="score-val" style="color:var(--gold2)">10/10</span>
+        </div>
+        <div class="score-row">
+          <span class="score-lbl">Acordos existentes</span>
+          <div class="score-bar"><div class="score-fill gold" style="width:100%"></div></div>
+          <span class="score-val" style="color:var(--gold2)">10/10</span>
+        </div>
+        <div class="score-row">
+          <span class="score-lbl">Competencia rental</span>
+          <div class="score-bar"><div class="score-fill good" style="width:80%"></div></div>
+          <span class="score-val" style="color:var(--green)">8/10</span>
+        </div>
+      </div>
+      <div class="tags">
+        <span class="tag tag-green">Yamaha local</span>
+        <span class="tag tag-green">Ituran local</span>
+        <span class="tag tag-green">Didi local</span>
+        <span class="tag tag-green">Sem restrições</span>
+        <span class="tag tag-blue">Competencia baja</span>
+        <span class="tag tag-green">1,6M motos/ano</span>
+      </div>
+      <p class="rdesc">Você já está aqui com todos os acordos fechados. <strong>Nenhum outro mercado oferece esta vantagem competitiva</strong>. 1,6M motos vendidas em 2024 (+10,3%), Didi Food + Rappi + Uber Eats = demanda enorme de repartidores. Sem regulação de domínio, sem CNPJ local. Base de operação e laboratório perfeito para provar o modelo antes de expandir.</p>
+      <div class="rmeta">
+        <div class="rmeta-item"><span class="rmeta-val">1,6M</span><span class="rmeta-lbl">motos/ano 2024</span></div>
+        <div class="rmeta-item"><span class="rmeta-val">+10,3%</span><span class="rmeta-lbl">crecimiento 2024</span></div>
+        <div class="rmeta-item"><span class="rmeta-val">$0</span><span class="rmeta-lbl">burocracia</span></div>
+        <div class="rmeta-item"><span class="rmeta-val">Didi+Rappi</span><span class="rmeta-lbl">delivery apps</span></div>
+        <div class="rmeta-item"><span class="rmeta-val">.mx</span><span class="rmeta-lbl">dominio abierto</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- #2 Colômbia -->
+  <div class="rcard silver">
+    <div class="rnum-wrap">
+      <div class="rnum">2</div>
+      <span class="rnum-medal">🥈</span>
+    </div>
+    <div class="rbody">
+      <div class="rheader">
+        <span class="rflag">🇨🇴</span>
+        <span class="rname">Colômbia</span>
+        <span class="rpop">52M hab · +20% crecimiento 2024</span>
+      </div>
+      <div class="scores">
+        <div class="score-row">
+          <span class="score-lbl">Volume de motos</span>
+          <div class="score-bar"><div class="score-fill good" style="width:85%"></div></div>
+          <span class="score-val" style="color:var(--green)">8/10</span>
+        </div>
+        <div class="score-row">
+          <span class="score-lbl">Delivery apps</span>
+          <div class="score-bar"><div class="score-fill good" style="width:90%"></div></div>
+          <span class="score-val" style="color:var(--green)">9/10</span>
+        </div>
+        <div class="score-row">
+          <span class="score-lbl">Sin burocracia</span>
+          <div class="score-bar"><div class="score-fill good" style="width:90%"></div></div>
+          <span class="score-val" style="color:var(--green)">9/10</span>
+        </div>
+        <div class="score-row">
+          <span class="score-lbl">Mercado alquiler</span>
+          <div class="score-bar"><div class="score-fill good" style="width:85%"></div></div>
+          <span class="score-val" style="color:var(--green)">8/10</span>
+        </div>
+        <div class="score-row">
+          <span class="score-lbl">125cc dominante</span>
+          <div class="score-bar"><div class="score-fill good" style="width:95%"></div></div>
+          <span class="score-val" style="color:var(--green)">9/10</span>
+        </div>
+      </div>
+      <div class="tags">
+        <span class="tag tag-green">Dominio .co aberto</span>
+        <span class="tag tag-green">+20% em 2024</span>
+        <span class="tag tag-green">Rappi nasceu aqui</span>
+        <span class="tag tag-green">125cc = 48% vendas</span>
+        <span class="tag tag-blue">Yamaha top 1 lá</span>
+        <span class="tag tag-blue">Picap app local</span>
+      </div>
+      <p class="rdesc"><strong>3º maior mercado de motos da LATAM</strong>, 815k–833k unidades em 2024 com crecimiento de +20%. A Rappi nació en Bogotá — ecossistema de delivery fortíssimo. <strong>Segmento de 125cc domina 48% das vendas</strong> — perfeito para YBR125. Dominio .co sem restrições, Yamaha distribui bem no país. Mercado de alquiler ainda naciente, sem um dominante como Mottu no Brasil.</p>
+      <div class="rmeta">
+        <div class="rmeta-item"><span class="rmeta-val">815k</span><span class="rmeta-lbl">motos/ano 2024</span></div>
+        <div class="rmeta-item"><span class="rmeta-val">+20%</span><span class="rmeta-lbl">crecimiento 2024</span></div>
+        <div class="rmeta-item"><span class="rmeta-val">.co</span><span class="rmeta-lbl">dominio abierto</span></div>
+        <div class="rmeta-item"><span class="rmeta-val">Rappi</span><span class="rmeta-lbl">app líder</span></div>
+        <div class="rmeta-item"><span class="rmeta-val">Bogotá+Medellín</span><span class="rmeta-lbl">cidades alvo</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- #3 Peru -->
+  <div class="rcard normal" style="border-color:rgba(74,144,217,.35)">
+    <div class="rnum-wrap">
+      <div class="rnum" style="color:var(--blue)">3</div>
+      <span class="rnum-medal">📈</span>
+    </div>
+    <div class="rbody">
+      <div class="rheader">
+        <span class="rflag">🇵🇪</span>
+        <span class="rname">Peru</span>
+        <span class="rpop">33M hab · +16% crecimiento 2025</span>
+      </div>
+      <div class="scores">
+        <div class="score-row">
+          <span class="score-lbl">Volume de motos</span>
+          <div class="score-bar"><div class="score-fill good" style="width:60%"></div></div>
+          <span class="score-val" style="color:var(--green)">6/10</span>
+        </div>
+        <div class="score-row">
+          <span class="score-lbl">Sin burocracia</span>
+          <div class="score-bar"><div class="score-fill good" style="width:85%"></div></div>
+          <span class="score-val" style="color:var(--green)">8/10</span>
+        </div>
+        <div class="score-row">
+          <span class="score-lbl">Competencia baja</span>
+          <div class="score-bar"><div class="score-fill good" style="width:80%"></div></div>
+          <span class="score-val" style="color:var(--green)">8/10</span>
+        </div>
+        <div class="score-row">
+          <span class="score-lbl">Crecimiento</span>
+          <div class="score-bar"><div class="score-fill good" style="width:75%"></div></div>
+          <span class="score-val" style="color:var(--green)">7/10</span>
+        </div>
+      </div>
+      <div class="tags">
+        <span class="tag tag-green">Dominio .pe aberto</span>
+        <span class="tag tag-green">Mercado naciente</span>
+        <span class="tag tag-green">+16% crecimiento</span>
+        <span class="tag tag-blue">PedidosYa 6k repartidores</span>
+        <span class="tag tag-blue">Lima = 50% mercado</span>
+      </div>
+      <p class="rdesc"><strong>Mercado emergente com pouca concorrência no alquiler</strong>. PedidosYa tem 6.000 repartidores activos e Rappi cresce. Dominio .pe aberto sem restrições. Lima concentra 50%+ da flota — operação focada primeiro na capital já captura a maioria do mercado. A startup local Rento planeja dobrar sua flota em 2025, sinalizando que o mercado está aquecendo mas ainda sin un jugador dominante.</p>
+      <div class="rmeta">
+        <div class="rmeta-item"><span class="rmeta-val">269k</span><span class="rmeta-lbl">motos ene-ago 2025</span></div>
+        <div class="rmeta-item"><span class="rmeta-val">+16%</span><span class="rmeta-lbl">crecimiento</span></div>
+        <div class="rmeta-item"><span class="rmeta-val">.pe</span><span class="rmeta-lbl">dominio abierto</span></div>
+        <div class="rmeta-item"><span class="rmeta-val">Lima</span><span class="rmeta-lbl">ciudad-foco</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- #4 Equador -->
+  <div class="rcard normal" style="border-color:rgba(76,175,106,.35)">
+    <div class="rnum-wrap">
+      <div class="rnum" style="color:var(--green)">4</div>
+      <span class="rnum-medal">🌱</span>
+    </div>
+    <div class="rbody">
+      <div class="rheader">
+        <span class="rflag">🇪🇨</span>
+        <span class="rname">Equador</span>
+        <span class="rpop">18M hab · +22% crecimiento motos 2025</span>
+      </div>
+      <div class="scores">
+        <div class="score-row">
+          <span class="score-lbl">Crecimiento motos</span>
+          <div class="score-bar"><div class="score-fill good" style="width:85%"></div></div>
+          <span class="score-val" style="color:var(--green)">8/10</span>
+        </div>
+        <div class="score-row">
+          <span class="score-lbl">Proximidade CO+PE</span>
+          <div class="score-bar"><div class="score-fill good" style="width:90%"></div></div>
+          <span class="score-val" style="color:var(--green)">9/10</span>
+        </div>
+        <div class="score-row">
+          <span class="score-lbl">Competencia rental</span>
+          <div class="score-bar"><div class="score-fill good" style="width:90%"></div></div>
+          <span class="score-val" style="color:var(--green)">9/10</span>
+        </div>
+        <div class="score-row">
+          <span class="score-lbl">Burocracia (RUC)</span>
+          <div class="score-bar"><div class="score-fill warn" style="width:55%"></div></div>
+          <span class="score-val" style="color:var(--amber)">5/10</span>
+        </div>
+      </div>
+      <div class="tags">
+        <span class="tag tag-green">+22% motos 2025</span>
+        <span class="tag tag-green">Mercado rental vazio</span>
+        <span class="tag tag-green">Frontera con Perú y Colombia</span>
+        <span class="tag tag-blue">Rappi + PedidosYa presentes</span>
+        <span class="tag tag-amber">RUC local para .ec</span>
+      </div>
+      <p class="rdesc">O Equador é a peça que <strong>fecha o arco andino</strong>: ao operar em Colômbia e Peru, o Equador fica no meio geográfico e cultural dos dois. +22% de crecimiento em motos em 2025 sinaliza demanda crescente. O mercado de alquiler de motos para trabalho está praticamente vazio — sem players estabelecidos. <strong>Quito e Guayaquil</strong> são os focos naturais. Exige RUC (registro fiscal local) para dominio .ec, mas pode operar com dominio .com e parceiro local.</p>
+      <div class="rmeta">
+        <div class="rmeta-item"><span class="rmeta-val">+22%</span><span class="rmeta-lbl"><span data-i18n="growth_2025">crecimiento 2025</span></span></div>
+        <div class="rmeta-item"><span class="rmeta-val">Zero</span><span class="rmeta-lbl">concorrentes rental</span></div>
+        <div class="rmeta-item"><span class="rmeta-val">Quito+GYE</span><span class="rmeta-lbl">cidades-foco</span></div>
+        <div class="rmeta-item"><span class="rmeta-val">Arco andino</span><span class="rmeta-lbl">CO → EC → PE</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- #5 EUA hispanos -->
+  <div class="rcard normal" style="border-color:rgba(155,163,175,.2)">
+    <div class="rnum-wrap">
+      <div class="rnum" style="color:var(--text3)">5</div>
+      <span class="rnum-medal">🇺🇸</span>
+    </div>
+    <div class="rbody">
+      <div class="rheader">
+        <span class="rflag">🇺🇸</span>
+        <span class="rname">EUA — Comunidade Hispana</span>
+        <span class="rpop">60M+ latinos · Delivery economy enorme</span>
+      </div>
+      <div class="scores">
+        <div class="score-row">
+          <span class="score-lbl">Poder adquisitivo</span>
+          <div class="score-bar"><div class="score-fill good" style="width:100%"></div></div>
+          <span class="score-val" style="color:var(--green)">10/10</span>
+        </div>
+        <div class="score-row">
+          <span class="score-lbl">Regulación/complejidad</span>
+          <div class="score-bar"><div class="score-fill bad" style="width:25%"></div></div>
+          <span class="score-val" style="color:var(--red)">3/10</span>
+        </div>
+        <div class="score-row">
+          <span class="score-lbl">Modelo escalable</span>
+          <div class="score-bar"><div class="score-fill warn" style="width:50%"></div></div>
+          <span class="score-val" style="color:var(--amber)">5/10</span>
+        </div>
+        <div class="score-row">
+          <span class="score-lbl">Seguro / operação</span>
+          <div class="score-bar"><div class="score-fill bad" style="width:20%"></div></div>
+          <span class="score-val" style="color:var(--red)">2/10</span>
+        </div>
+      </div>
+      <div class="tags">
+        <span class="tag tag-green">Renda altíssima</span>
+        <span class="tag tag-green">DoorDash+Uber Eats</span>
+        <span class="tag tag-red">Regulação por estado</span>
+        <span class="tag tag-red">Seguro muito caro</span>
+        <span class="tag tag-amber">Expansão de marca</span>
+        <span class="tag tag-blue">Ciudades de frontera MX</span>
+      </div>
+      <p class="rdesc">Enorme potencial mas modelo totalmente diferente. Regulação varia por estado, seguro dramaticamente mais caro, flota mais cara de manter. <strong>Melhor ângulo: extensão da marca Chambix nas ciudades de frontera</strong> — El Paso, San Diego, Houston, Los Angeles — onde a comunidade mexicana já conhece a marca do México. Não operação própria no início, mas reconhecimento natural e possível franquia futura.</p>
+    </div>
+  </div>
+
+  <div class="section-divider"><span data-i18n="div_brasil">Brasil — caso especial · bajo análisis estratégico</span></div>
+
+  <!-- Brasil SUB JUDICE -->
+  <div class="rcard" style="border:2px dashed rgba(226,75,74,.35);background:rgba(226,75,74,.03)">
+    <div class="rnum-wrap">
+      <div class="rnum" style="color:rgba(226,75,74,.4);font-size:36px">BR</div>
+      <span class="rnum-medal">⚖️</span>
+    </div>
+    <div class="rbody">
+      <div class="rheader">
+        <span class="rflag">🇧🇷</span>
+        <span class="rname" style="color:var(--text2)">Brasil</span>
+        <span class="rpop" style="color:var(--text3)">215M hab · Otro mundo, otra criatura</span>
+      </div>
+      <div style="background:rgba(226,75,74,.08);border:1px solid rgba(226,75,74,.2);border-radius:10px;padding:.85rem 1rem;margin-bottom:1rem;font-size:13px;color:var(--red);line-height:1.6">
+        <strong style="font-size:14px">⚖️ Bajo análisis — validação estratégica futura</strong><br>
+        O Brasil é o maior mercado da LATAM mas representa um caso completamente diferente: idioma, regulação, cultura de negócios e competidor estabelecido. A estratégia de entrada está sendo analisada separadamente.
+      </div>
+      <div class="scores">
+        <div class="score-row">
+          <span class="score-lbl">Volume de motos</span>
+          <div class="score-bar"><div class="score-fill good" style="width:100%"></div></div>
+          <span class="score-val" style="color:var(--green)">10/10</span>
+        </div>
+        <div class="score-row">
+          <span class="score-lbl">Delivery apps</span>
+          <div class="score-bar"><div class="score-fill good" style="width:100%"></div></div>
+          <span class="score-val" style="color:var(--green)">10/10</span>
+        </div>
+        <div class="score-row">
+          <span class="score-lbl">Barrera de entrada</span>
+          <div class="score-bar"><div class="score-fill bad" style="width:15%"></div></div>
+          <span class="score-val" style="color:var(--red)">1/10</span>
+        </div>
+        <div class="score-row">
+          <span class="score-lbl">Competencia rental</span>
+          <div class="score-bar"><div class="score-fill bad" style="width:10%"></div></div>
+          <span class="score-val" style="color:var(--red)">1/10</span>
+        </div>
+      </div>
+      <div class="tags">
+        <span class="tag tag-green">3,5M motos/ano</span>
+        <span class="tag tag-green">iFood 60M pedidos/mês</span>
+        <span class="tag tag-red">Idioma: portugués</span>
+        <span class="tag tag-red">CNPJ obrigatório</span>
+        <span class="tag tag-red">Mottu: 93k motos estabelecidas</span>
+        <span class="tag tag-amber">Opções: franquia / JV / direto</span>
+      </div>
+      <p class="rdesc" style="color:var(--text3)">El mayor premio da LATAM — mas um bicho completamente diferente. A Mottu já tem 93k motos em 160+ cidades e foi a 4ª marca mais emplacada no Brasil em 2024. Entrar direto é enfrentar um player maduro, bem capitalizado, em seu próprio território. <strong>Tres caminos en análisis:</strong> (1) franquia com operador local já estabelecido, (2) joint venture trazendo tecnologia e acordos Yamaha/Ituran, (3) entrada direta com capital dedicado e sócio brasileiro. La decisión depende dos resultados nas Fases 1 e 2 e do ecossistema regulatório no momento da entrada.</p>
+      <div class="rmeta">
+        <div class="rmeta-item"><span class="rmeta-val" style="color:var(--text3)">3,5M+</span><span class="rmeta-lbl">motos/año</span></div>
+        <div class="rmeta-item"><span class="rmeta-val" style="color:var(--text3)">Mottu 93k</span><span class="rmeta-lbl">concorrente</span></div>
+        <div class="rmeta-item"><span class="rmeta-val" style="color:var(--text3)">CNPJ</span><span class="rmeta-lbl">obrigatório</span></div>
+        <div class="rmeta-item"><span class="rmeta-val" style="color:var(--text3)">Fase 3+</span><span class="rmeta-lbl">decisão futura</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-divider"><span data-i18n="div_outros">Otros mercados — con reservas</span></div>
+
+  <!-- Argentina -->
+  <div class="rcard warn">
+    <div class="rnum-wrap">
+      <div class="rnum">6</div>
+      <span class="rnum-medal">⚠️</span>
+    </div>
+    <div class="rbody">
+      <div class="rheader">
+        <span class="rflag">🇦🇷</span>
+        <span class="rname">Argentina</span>
+        <span class="rpop">46M hab · 418k motos ene-ago 2025</span>
+      </div>
+      <div class="tags">
+        <span class="tag tag-amber">DNI/CUIT obrigatório</span>
+        <span class="tag tag-amber">Inflação/câmbio instável</span>
+        <span class="tag tag-green">PedidosYa 35k repartidores</span>
+        <span class="tag tag-green">Rappi crescendo</span>
+        <span class="tag tag-red">Risco macroeconômico</span>
+      </div>
+      <p class="rdesc">Forte mercado de delivery (PedidosYa lidera com 35k repartidores, Rappi tem 15k), mas instabilidade macroeconômica severa torna difícil planejar. Exige DNI argentino ou CUIT. <strong>Espere estabilización política-econômica.</strong> Quando o cenário normalizar, o mercado estará sedento por novas opções — bom para entrar depois da estabilização.</p>
+      <div class="rmeta">
+        <div class="rmeta-item"><span class="rmeta-val">418k</span><span class="rmeta-lbl">motos ene-ago 2025</span></div>
+        <div class="rmeta-item"><span class="rmeta-val">DNI/CUIT</span><span class="rmeta-lbl">doc obrigatório</span></div>
+        <div class="rmeta-item"><span class="rmeta-val">PedidosYa</span><span class="rmeta-lbl">líder delivery</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Chile -->
+  <div class="rcard warn">
+    <div class="rnum-wrap">
+      <div class="rnum">7</div>
+      <span class="rnum-medal">📉</span>
+    </div>
+    <div class="rbody">
+      <div class="rheader">
+        <span class="rflag">🇨🇱</span>
+        <span class="rname">Chile</span>
+        <span class="rpop">19M hab · Maior renda per capita LATAM</span>
+      </div>
+      <div class="tags">
+        <span class="tag tag-red">Vendas motos -16% em 2024</span>
+        <span class="tag tag-red">Queda em 2025 também</span>
+        <span class="tag tag-amber">Dirección local req.</span>
+        <span class="tag tag-green">Renda per capita alta</span>
+        <span class="tag tag-amber">Mercado pequeño</span>
+      </div>
+      <p class="rdesc">Apesar da renda mais alta da LATAM, <strong>as vendas de motos caíram 16% em 2024 e seguem negativas em 2025</strong>. Menos motos = menos repartidores = menos clientes potenciais. Exige endereço físico local. Mercado menor em volume. Prioridade baixa por ora.</p>
+    </div>
+  </div>
+
+  <!-- Panamá / descartados -->
+  <div class="info-box red">
+    <strong>🇵🇦 Panamá · 🇺🇾 Uruguai — Não priorize agora</strong><br><br>
+    <strong>Panamá (.pa):</strong> Mercado minúsculo de motos para trabalho, exige empresa local cara, hub financeiro mas não de delivery urbano massivo. E note: <em>.pn ≠ Panamá</em> — .pn é as Ilhas Pitcairn (50 habitantes no Pacífico).<br><br>
+    <strong>Uruguai (.uy):</strong> Apenas 3,5M habitantes, mercado de nicho, exige empresa local uruguaia. Baixo volume para justificar operação própria.
+  </div>
+
+</div>
+
+<!-- ══════════════════ MOTIVOS ══════════════════ -->
+<div id="panel-motivos" class="panel">
+
+  <div class="criteria-grid">
+    <div class="criteria-item"><div class="criteria-num">01</div><div class="criteria-title">Volume de motos</div><div class="criteria-desc">Mais motos no país = mais repartidores que precisam de moto alugada</div></div>
+    <div class="criteria-item"><div class="criteria-num">02</div><div class="criteria-title">Ecossistema delivery</div><div class="criteria-desc">Rappi, iFood, Didi, PedidosYa. Sem app de entrega, sem demanda por moto</div></div>
+    <div class="criteria-item"><div class="criteria-num">03</div><div class="criteria-title">Facilidade de entrada</div><div class="criteria-desc">CNPJ, DNI, endereço local — tudo isso atrasa meses de operação</div></div>
+    <div class="criteria-item"><div class="criteria-num">04</div><div class="criteria-title">Competencia rental</div><div class="criteria-desc">Brasil tem Mottu com 93k motos. Entrar lá é lutar com um gigante</div></div>
+    <div class="criteria-item"><div class="criteria-num">05</div><div class="criteria-title">Crecimiento do mercado</div><div class="criteria-desc">Colômbia +20%, Peru +16%, Chile -16%. Timing importa tanto quanto volume</div></div>
+  </div>
+
+  <div class="motivo-card">
+    <div class="motivo-title">¿Por qué Colombia es #2 e não Brasil?</div>
+    <p class="motivo-body">Brasil tem <strong>más volumen absoluto</strong>, mas: (1) Mottu já domina com 93k motos — foi a 4ª marca mais emplacada no país em 2024; (2) requiere CNPJ y empresa local; (3) português vs espanhol = marca diferente, marketing diferente, operação diferente.<br><br>Colômbia tem crecimiento de +20% em 2024, Rappi nasceu lá, dominio .co aberto para qualquer pessoa do mundo, Yamaha bem distribuída, e <strong>o mercado de alquiler de motos ainda é naciente</strong> — sem um Mottu local dominando. Llegarías antes que el mercado se sature.</p>
+  </div>
+
+  <div class="motivo-card">
+    <div class="motivo-title">¿Por qué Ecuador es #4, logo depois do Peru?</div>
+    <p class="motivo-body">Ecuador cierra el <strong>arco andino</strong>: Colômbia al norte, Perú al sur — o Equador está no meio geográfico e cultural dos dois. Ao operar nos dois, a expansión a Ecuador es casi natural.<br><br>+22% de crecimiento em motos em 2025 é o maior da região. Mercado de alquiler praticamente vazio — sem player dominante. Quito e Guayaquil têm perfil idêntico ao de Lima: cidade grande, trânsito caótico, delivery crescente. <strong>El único obstáculo es el RUC para dominio .ec</strong> — resuelto con socio local ou usando dominio .com.</p>
+  </div>
+
+  <div class="motivo-card">
+    <div class="motivo-title">¿Por qué EUA es #5 e não #3?</div>
+    <p class="motivo-body">Los ingresos altos no resuelven o problema operacional. Regulação varia por estado, seguro dramaticamente mais caro, e o modelo de delivery nos EUA é diferente: muitos repartidores usam carro, não moto.<br><br>El mejor ángulo en EUA não é operação própria, mas <strong>extensão da marca nas ciudades de frontera</strong> — El Paso, San Diego, Laredo, Houston — onde a comunidade mexicana vai reconhecer a Chambix que já conhece do México. Chega depois de consolidar o arco andino.</p>
+  </div>
+
+  <div class="motivo-card" style="border-color:rgba(226,75,74,.25);background:rgba(226,75,74,.03)">
+    <div class="motivo-title" style="color:var(--red)">Por que Brasil está bajo análisis e não no ranking principal?</div>
+    <p class="motivo-body">Brasil es otra criatura. Não é só uma barreira burocrática — é um ecossistema completamente diferente: <strong>idioma, cultura de negócios, regulação, e um competidor já maduro</strong> (Mottu com 93k motos em 160+ cidades).<br><br>Entrar en Brasil sin un plan específico seria diluir recursos em um mercado que exige atención total. <strong>Por isso a estratégia está bajo análisis</strong> — sendo analisada separadamente com três possíveis caminhos: franquia, joint venture ou entrada direta. La decisión depende do sucesso nas fases anteriores e do momento regulatório.</p>
+  </div>
+
+  <div class="motivo-card">
+    <div class="motivo-title">O que torna o México imbatível agora?</div>
+    <p class="motivo-body">Três acordos que nenhuma outra empresa tem ao entrar no mercado: <strong>Yamaha</strong> (preço de flota), <strong>Ituran</strong> (IoT já instalado de fábrica, rastreamento e bloqueio remoto) e <strong>Didi</strong> (acesso direto a motoristas qualificados e canal de aquisição de clientes).<br><br>Esses acordos levam meses ou anos para construir. Você já tem — é uma vantagem competitiva real que não aparece em nenhum spreadsheet mas vale muito na prática.</p>
+  </div>
+</div>
+
+<!-- ══════════════════ ESTRATÉGIA ══════════════════ -->
+<div id="panel-estrategia" class="panel">
+
+  <div class="info-box blue" style="margin-bottom:1.5rem">
+    <strong>Registre os domínios HOJE — antes de decidir o nome final</strong><br>
+    Mesmo que não vá para esses países nos próximos 2 anos, proteger a marca custa $10–25 USD por país por ano e pode salvar você de um troll de domínio. Total do pacote completo: ~$80–100 USD/ano.
+  </div>
+
+  <div class="motivo-card" style="margin-bottom:1.5rem">
+    <div class="motivo-title" style="font-size:13px;font-family:'DM Mono';letter-spacing:.1em;margin-bottom:.75rem">Dominios a registrar ahora</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;font-family:'DM Mono';font-size:12px">
+      <div style="background:var(--bg3);border-radius:8px;padding:.6rem .8rem;border:1px solid var(--border)"><span style="color:var(--gold2)">nombre.mx</span><br><span style="color:var(--text3);font-size:10px">~$15/ano · akky.mx</span></div>
+      <div style="background:var(--bg3);border-radius:8px;padding:.6rem .8rem;border:1px solid var(--border)"><span style="color:var(--gold2)">nombre.com.mx</span><br><span style="color:var(--text3);font-size:10px">~$12/ano · akky.mx</span></div>
+      <div style="background:var(--bg3);border-radius:8px;padding:.6rem .8rem;border:1px solid var(--border)"><span style="color:var(--gold2)">nombre.rentals</span><br><span style="color:var(--text3);font-size:10px">~$10/ano · Namecheap</span></div>
+      <div style="background:var(--bg3);border-radius:8px;padding:.6rem .8rem;border:1px solid var(--border)"><span style="color:var(--gold2)">nombre.com</span><br><span style="color:var(--text3);font-size:10px">~$12/ano · Namecheap</span></div>
+      <div style="background:var(--bg3);border-radius:8px;padding:.6rem .8rem;border:1px solid var(--border)"><span style="color:var(--silver)">nome.co</span><br><span style="color:var(--text3);font-size:10px">~$25/ano · Colômbia</span></div>
+      <div style="background:var(--bg3);border-radius:8px;padding:.6rem .8rem;border:1px solid var(--border)"><span style="color:var(--silver)">nome.pe</span><br><span style="color:var(--text3);font-size:10px">~$25/ano · Peru</span></div>
+    </div>
+  </div>
+
+  <div style="background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem">
+
+    <div class="fase">
+      <div class="fase-num">0</div>
+      <div>
+        <div class="fase-subtitle">AHORA — 0 a 12 meses</div>
+        <div class="fase-title">México · Consolida el modelo</div>
+        <p class="fase-body">Escala de 100 para 500–1.000 motos. Use Yamaha + Ituran + Didi como diferencial. Prueba el unit economics, documente tudo — esos números van a abrir puertas para capital e parceiros nos outros países.</p>
+      </div>
+    </div>
+
+    <div class="fase">
+      <div class="fase-num">1</div>
+      <div>
+        <div class="fase-subtitle">12 a 18 meses</div>
+        <div class="fase-title">Colômbia · Expansión natural</div>
+        <p class="fase-body">Mismo idioma, mesma cultura, Yamaha presente, dominio .co aberto. <strong>Bogotá + Medellín</strong> — maior densidade de repartidores Rappi. El modelo ya estará probado pelo México. Potencial de acuerdo com a própria Rappi, que nació en Bogotá.</p>
+      </div>
+    </div>
+
+    <div class="fase">
+      <div class="fase-num">2</div>
+      <div>
+        <div class="fase-subtitle">24 a 36 meses</div>
+        <div class="fase-title">Peru · Mercado vacío</div>
+        <p class="fase-body"><strong>Lima</strong> concentra 50%+ do mercado. PedidosYa + Rappi dominam o delivery. Mercado de alquiler sin jugador dominante. Dominio .pe aberto — regístralo hoy. Mais simples que Brasil, sem batalha contra a Mottu.</p>
+      </div>
+    </div>
+
+    <div class="fase">
+      <div class="fase-num">3</div>
+      <div>
+        <div class="fase-subtitle">30 a 42 meses</div>
+        <div class="fase-title">Equador · Cerrar el arco andino</div>
+        <p class="fase-body">Operando em Colômbia e Peru, o Equador fica no meio geográfico e natural dos dois. <strong>Quito + Guayaquil</strong>. +22% de crecimiento em motos, mercado de alquiler vazio, Rappi e PedidosYa presentes. Parceiro local resolve o RUC para o dominio .ec. É o elo que completa a presença andina.</p>
+      </div>
+    </div>
+
+    <div class="fase">
+      <div class="fase-num">4</div>
+      <div>
+        <div class="fase-subtitle">36 a 48 meses</div>
+        <div class="fase-title">EUA · Extensión de marca</div>
+        <p class="fase-body">Não como operação própria de alquiler, mas como extensão de marca nas ciudades de frontera com comunidade mexicana. El Paso, San Diego, Laredo, Houston, Los Angeles. <strong>Quem conhece a marca do México vai confiar nos EUA</strong> — 60M+ latinos com poder de compra crescente.</p>
+      </div>
+    </div>
+
+    <div class="fase" style="border-bottom:none">
+      <div class="fase-num" style="opacity:.3">⚖</div>
+      <div>
+        <div class="fase-subtitle" style="color:var(--red)">Bajo análisis — decisão futura</div>
+        <div class="fase-title" style="color:var(--text2)">Brasil · Estrategia a definir</div>
+        <p class="fase-body" style="color:var(--text3)">No entrar solo. Tres caminos en análisis: (1) franquia com operador local que já tenha CNPJ e estrutura, (2) joint venture trazendo tecnologia + acordos, (3) entrada direta com capital dedicado. La decisión depende do sucesso nas fases anteriores, do ecossistema regulatório e de um parceiro brasileiro certo. <strong>El mayor premio da LATAM — tratado con el cuidado que merece.</strong></p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+</div><!-- /content -->
+
+<div class="footer">
+  Dados baseados em: ANDI/Fenalco Colombia 2024 · INEGI México 2024 · Alianza Motolatam 2025 · Bloomberg Línea · Mottu relatórios 2024 ·
+  iFood / Rappi dados públicos · Sensor Tower LatAm 2024 · Análisis de mercado elaborada em março 2026<br>
+  Valores em USD · .moto = exclusivo Motorola, não disponível ao público · .pn ≠ Panamá (.pn = Ilhas Pitcairn, Oceania)
+</div>
+
+<script>
+  function switchTab(id, el) {
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.getElementById('panel-' + id).classList.add('active');
+    el.classList.add('active');
+
+    // Reanimate cards
+    document.querySelectorAll('.rcard, .motivo-card, .fase, .criteria-item').forEach((el, i) => {
+      el.style.animation = 'none';
+      el.offsetHeight;
+      el.style.animation = `fadeUp .4s ease ${i * 0.05}s both`;
+    });
+  }
+</script>
+
+
+<script>
+var currentLang = 'es';
+var RANK_T = {
+  es: {
+    tab_rank: 'Ranking completo',
+    tab_motivos: '¿Por qué cada posición?',
+    tab_estrat: 'Estrategia de expansión',
+    hdr_eye: 'Análisis de mercado · Marzo 2026',
+    hdr_sub: 'Dónde debe expandir Chambix — estrategia LATAM',
+    hdr_title: 'Ranking<br><span>Mercados</span><br>Moto Rental',
+  },
+  pt: {
+    tab_rank: 'Ranking completo',
+    tab_motivos: 'Por que cada posição?',
+    tab_estrat: 'Estratégia de expansão',
+    hdr_eye: 'Análise de mercado · Março 2026',
+    hdr_sub: 'Onde a Chambix deve expandir — estratégia LATAM',
+    hdr_title: 'Ranking<br><span>Mercados</span><br>Moto Rental',
+  },
+  en: {
+    tab_rank: 'Full ranking',
+    tab_motivos: 'Why each position?',
+    tab_estrat: 'Expansion strategy',
+    hdr_eye: 'Market analysis · March 2026',
+    hdr_sub: 'Where should Chambix expand — LATAM strategy',
+    hdr_title: 'Market<br><span>Ranking</span><br>Moto Rental',
+  }
+};
+function setLang(l) {
+  currentLang = l;
+  document.querySelectorAll('.lang-btn-r').forEach(function(b){b.classList.remove('active-lang-r')});
+  var btn = document.getElementById('btn-'+l); if(btn)btn.classList.add('active-lang-r');
+  try{localStorage.setItem('chambix-lang',l);}catch(e){}
+  var t = RANK_T[l] || RANK_T.es;
+  // Swap tab labels
+  var tabs = document.querySelectorAll('.tab');
+  var keys = ['tab_rank','tab_motivos','tab_estrat'];
+  tabs.forEach(function(tab,i){if(keys[i]&&t[keys[i]])tab.innerHTML=t[keys[i]];});
+  // Header
+  var eye = document.querySelector('.header-eyebrow'); if(eye)eye.innerHTML=t.hdr_eye;
+  var sub = document.querySelector('.header-sub'); if(sub)sub.innerHTML=t.hdr_sub;
+  var ttl = document.querySelector('.header-title'); if(ttl)ttl.innerHTML=t.hdr_title;
+}
+(function(){
+  try{var s=localStorage.getItem('chambix-lang');if(s&&['es','pt','en'].indexOf(s)>-1&&s!=='es'){setLang(s);return;}}catch(e){}
+  var bl=navigator.language||'';
+  if(bl.startsWith('pt'))setLang('pt');
+  else if(bl.startsWith('en'))setLang('en');
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CHAMBIX — Slogans & Estrategia</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0c0c0c;
+    --bg2: #141414;
+    --bg3: #1c1c1c;
+    --bg4: #242424;
+    --text: #f2ede6;
+    --text2: #9a9488;
+    --text3: #4a4540;
+    --accent: #E8B84B;
+    --accent2: #f5d080;
+    --red: #E24B4A;
+    --blue: #4A8FD4;
+    --green: #4caf6a;
+    --border: rgba(255,255,255,0.07);
+    --border2: rgba(255,255,255,0.13);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Barlow', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    padding: 5rem 3rem 4rem;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 80% at 90% 50%, rgba(232,184,75,.07) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 60% at 10% 80%, rgba(74,143,212,.05) 0%, transparent 60%);
+  }
+
+  .hero-noise {
+    position: absolute;
+    inset: 0;
+    opacity: .03;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  }
+
+  .hero-content { position: relative; max-width: 960px; margin: 0 auto; }
+
+  .hero-eyebrow {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .25em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    width: 32px;
+    height: 2px;
+    background: var(--accent);
+  }
+
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(72px, 14vw, 140px);
+    line-height: .9;
+    letter-spacing: .02em;
+    color: var(--text);
+    margin-bottom: .5rem;
+  }
+
+  .hero-title .dot { color: var(--accent); }
+
+  .hero-hero-slogan {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(20px, 4vw, 36px);
+    font-weight: 700;
+    color: var(--text2);
+    letter-spacing: .04em;
+    margin-bottom: 2rem;
+    text-transform: uppercase;
+  }
+  .hero-hero-slogan span { color: var(--accent); }
+
+  .hero-meta {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+  .meta-item { }
+  .meta-val {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    color: var(--accent2);
+    letter-spacing: .04em;
+  }
+  .meta-lbl {
+    font-size: 11px;
+    color: var(--text3);
+    text-transform: uppercase;
+    letter-spacing: .1em;
+  }
+
+  /* ── MAIN SLOGAN ── */
+  .main-slogan-section {
+    padding: 3rem;
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .2em;
+    color: var(--text3);
+    text-transform: uppercase;
+    margin-bottom: 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .main-slogan-card {
+    background: var(--bg2);
+    border: 1px solid var(--accent);
+    border-radius: 20px;
+    padding: 2.5rem 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .main-slogan-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 30% 50%, rgba(232,184,75,.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .main-badge {
+    display: inline-block;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    background: var(--accent);
+    color: #0c0c0c;
+    padding: 3px 14px;
+    border-radius: 20px;
+    margin-bottom: 1.25rem;
+  }
+
+  .main-slogan-text {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(32px, 6vw, 58px);
+    line-height: 1;
+    color: var(--text);
+    letter-spacing: .02em;
+    margin-bottom: .85rem;
+  }
+  .main-slogan-text .brand { color: var(--accent); }
+
+  .main-slogan-desc {
+    font-size: 14px;
+    color: var(--text2);
+    line-height: 1.65;
+    max-width: 560px;
+  }
+  .main-slogan-desc strong { color: var(--text); }
+
+  .use-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 1.25rem;
+  }
+  .use-badge {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    padding: 3px 12px;
+    border-radius: 6px;
+    border: 1px solid rgba(232,184,75,.3);
+    color: var(--accent);
+    background: rgba(232,184,75,.06);
+  }
+
+  /* ── CAMPAIGN SLOGANS ── */
+  .campaigns-section {
+    padding: 0 3rem 4rem;
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  .slogan-card {
+    display: grid;
+    grid-template-columns: 3px 1fr;
+    gap: 0;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    margin-bottom: 1rem;
+    transition: border-color .2s, background .2s;
+  }
+  .slogan-card:hover {
+    border-color: var(--border2);
+    background: var(--bg3);
+  }
+
+  .card-stripe { }
+  .s-red { background: var(--red); }
+  .s-blue { background: var(--blue); }
+  .s-green { background: var(--green); }
+  .s-accent { background: var(--accent); }
+  .s-purple { background: #8B5CF6; }
+
+  .card-body { padding: 1.5rem 2rem; }
+
+  .card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: .85rem;
+    flex-wrap: wrap;
+  }
+
+  .funnel-tag {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    padding: 3px 12px;
+    border-radius: 20px;
+    flex-shrink: 0;
+  }
+  .ft-red { background: rgba(226,75,74,.15); color: var(--red); border: 1px solid rgba(226,75,74,.25); }
+  .ft-blue { background: rgba(74,143,212,.15); color: var(--blue); border: 1px solid rgba(74,143,212,.25); }
+  .ft-green { background: rgba(76,175,106,.15); color: var(--green); border: 1px solid rgba(76,175,106,.25); }
+  .ft-accent { background: rgba(232,184,75,.12); color: var(--accent); border: 1px solid rgba(232,184,75,.25); }
+  .ft-purple { background: rgba(139,92,246,.15); color: #A78BFA; border: 1px solid rgba(139,92,246,.25); }
+
+  .moment-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--text3);
+  }
+
+  .card-slogan {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(24px, 4vw, 38px);
+    line-height: 1.05;
+    letter-spacing: .02em;
+    color: var(--text);
+    margin-bottom: .75rem;
+  }
+  .card-slogan .brand-name { color: var(--accent); }
+
+  .card-desc {
+    font-size: 13px;
+    color: var(--text2);
+    line-height: 1.65;
+    margin-bottom: 1rem;
+  }
+  .card-desc strong { color: var(--text); }
+
+  .card-channels {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    padding-top: .85rem;
+    border-top: 1px solid var(--border);
+  }
+  .channel {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 5px;
+    background: var(--bg4);
+    color: var(--text3);
+  }
+
+  /* ── FUNIL VISUAL ── */
+  .funnel-section {
+    padding: 0 3rem 4rem;
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  .funnel-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 10px;
+  }
+
+  .funnel-box {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
+    position: relative;
+  }
+
+  .funnel-step {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 13px;
+    letter-spacing: .15em;
+    color: var(--text3);
+    margin-bottom: 4px;
+  }
+
+  .funnel-who {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+
+  .funnel-slogan-ref {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    font-style: italic;
+    line-height: 1.3;
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    padding: 2rem 3rem;
+    border-top: 1px solid var(--border);
+    max-width: 960px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .footer-brand {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    letter-spacing: .04em;
+    color: var(--text3);
+  }
+  .footer-brand span { color: var(--accent); }
+
+  .footer-note {
+    font-size: 11px;
+    color: var(--text3);
+    letter-spacing: .04em;
+    font-family: monospace;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-content { animation: fadeUp .6s ease both; }
+  .main-slogan-card { animation: fadeUp .6s ease .1s both; }
+  .slogan-card:nth-child(1) { animation: fadeUp .5s ease .15s both; }
+  .slogan-card:nth-child(2) { animation: fadeUp .5s ease .2s both; }
+  .slogan-card:nth-child(3) { animation: fadeUp .5s ease .25s both; }
+  .slogan-card:nth-child(4) { animation: fadeUp .5s ease .3s both; }
+  .slogan-card:nth-child(5) { animation: fadeUp .5s ease .35s both; }
+
+  @media (max-width: 640px) {
+    .hero, .main-slogan-section, .campaigns-section, .funnel-section { padding-left: 1.5rem; padding-right: 1.5rem; }
+    .main-slogan-card { padding: 1.5rem; }
+    .card-body { padding: 1.25rem 1.25rem; }
+    .footer { padding: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══ HERO ══ -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-noise"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Estrategia de Comunicación · Chambix 2025</div>
+    <h1 class="hero-title">CHAMB<span class="dot">IX</span></h1>
+    <div class="hero-hero-slogan"><span>Cada vuelta</span> es un billete.</div>
+    <div class="hero-meta">
+      <div class="meta-item"><div class="meta-val">1</div><div class="meta-lbl">Slogan principal</div></div>
+      <div class="meta-item"><div class="meta-val">5</div><div class="meta-lbl">Slogans de campaña</div></div>
+      <div class="meta-item"><div class="meta-val">6</div><div class="meta-lbl">Momentos del funnel</div></div>
+      <div class="meta-item"><div class="meta-val">MX·CO·PE·EC·US</div><div class="meta-lbl">Mercados</div></div>
+      <div class="meta-item"><div class="meta-val" style="color:var(--green)">✓ IMPI</div><div class="meta-lbl">Marca libre</div></div>
+      <div class="meta-item"><div class="meta-val" style="color:var(--green)">✓ WIPO</div><div class="meta-lbl">Internacional libre</div></div>
+      <div class="meta-item"><div class="meta-val" style="color:var(--green)">5 dominios</div><div class="meta-lbl">Disponibles</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SLOGAN PRINCIPAL ══ -->
+<div class="main-slogan-section">
+  <div class="section-label">Slogan principal — aparece en todo</div>
+
+  <div class="main-slogan-card">
+    <div class="main-badge">Hero Slogan · Uso permanente</div>
+    <div class="main-slogan-text"><span class="brand">Chambix</span>, cada vuelta es un billete.</div>
+    <div class="main-slogan-desc">
+      El nombre + el resultado en una frase. <strong>"Vuelta"</strong> es la ruta de entrega, la vuelta del motor y el retorno de la inversión al mismo tiempo. <strong>"Billete"</strong> es universal en toda LATAM — todos entienden. Es el slogan que queda debajo del logo, en la bio del Instagram, en el footer del sitio, en la pantalla de bienvenida del app.
+      <br><br>
+      <strong>Lo que vende:</strong> no la moto — la oportunidad de generar dinero.
+    </div>
+    <div class="use-badges">
+      <span class="use-badge">Logo</span>
+      <span class="use-badge">App</span>
+      <span class="use-badge">Outdoor</span>
+      <span class="use-badge">Uniforme</span>
+      <span class="use-badge">Sitio web</span>
+      <span class="use-badge">Instagram bio</span>
+      <span class="use-badge">Tarjeta</span>
+      <span class="use-badge">Todo</span>
+    </div>
+  </div>
+</div>
+
+<!-- ══ CAMPAIGN SLOGANS ══ -->
+<div class="campaigns-section">
+  <div class="section-label">Slogans de campaña — cada uno para un momento</div>
+
+  <!-- 1 -->
+  <div class="slogan-card">
+    <div class="card-stripe s-red"></div>
+    <div class="card-body">
+      <div class="card-top">
+        <div class="moment-label">Adquisición · Primer contacto</div>
+        <div class="funnel-tag ft-red">Fase 1 — Conquista</div>
+      </div>
+      <div class="card-slogan">Otros rentan motos. <span class="brand-name">Chambix</span> te da chamba.</div>
+      <div class="card-desc">
+        Para quien nunca te conoció. <strong>Posiciona contra la competencia sin nombrarla.</strong> La diferencia no es el vehículo — es la oportunidad. Mientras otros te dan metal, Chambix te da ingresos. Perfecto para campañas de lanzamiento y mercados nuevos donde hay que explicar por qué eres diferente.
+      </div>
+      <div class="card-channels">
+        <span class="channel">Anuncio pagado</span>
+        <span class="channel">TikTok</span>
+        <span class="channel">YouTube pre-roll</span>
+        <span class="channel">Valla</span>
+        <span class="channel">Lanzamiento</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2 -->
+  <div class="slogan-card">
+    <div class="card-stripe s-blue"></div>
+    <div class="card-body">
+      <div class="card-top">
+        <div class="moment-label">Conversión · Momento de decisión</div>
+        <div class="funnel-tag ft-blue">Fase 2 — Cierra</div>
+      </div>
+      <div class="card-slogan">Ya tienes moto. Ya tienes chamba.</div>
+      <div class="card-desc">
+        Para quien ya está considerando. El <strong>"ya" cierra la duda</strong> — no hay más qué pensar, todo está resuelto. Dos frases paralelas que responden los dos problemas del repartidor de una vez: la herramienta (moto) y el propósito (chamba). Funciona en la landing page, en el primer WhatsApp después del interés, en la pantalla de planes.
+      </div>
+      <div class="card-channels">
+        <span class="channel">Landing page</span>
+        <span class="channel">App onboarding</span>
+        <span class="channel">WhatsApp</span>
+        <span class="channel">Email</span>
+        <span class="channel">Pantalla de planes</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3 -->
+  <div class="slogan-card">
+    <div class="card-stripe s-green"></div>
+    <div class="card-body">
+      <div class="card-top">
+        <div class="moment-label">Activación · Arranca el día</div>
+        <div class="funnel-tag ft-green">Fase 3 — Activa</div>
+      </div>
+      <div class="card-slogan">Súbete a tu <span class="brand-name">Chambix</span> y a chambear.</div>
+      <div class="card-desc">
+        Para el cliente que ya tiene la moto pero necesita energía para arrancar. <strong>La notificación de las 6am</strong> — "Súbete a tu Chambix y a chambear" es lo mejor que puede leer antes de salir. Usa su gíria, habla su idioma. "Chambear" como verbo derivado es natural en México, Perú y Ecuador. La moto deja de ser un servicio y se vuelve una extensión de él.
+      </div>
+      <div class="card-channels">
+        <span class="channel">Notificación push</span>
+        <span class="channel">Stories</span>
+        <span class="channel">Reels</span>
+        <span class="channel">SMS mañana</span>
+        <span class="channel">Comunidad</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4 -->
+  <div class="slogan-card">
+    <div class="card-stripe s-accent"></div>
+    <div class="card-body">
+      <div class="card-top">
+        <div class="moment-label">Tech diferencial · Confianza</div>
+        <div class="funnel-tag ft-accent">B2B · Socios</div>
+      </div>
+      <div class="card-slogan">Moto inteligente. Chamba garantizada.</div>
+      <div class="card-desc">
+        Para hablar de los acuerdos sin tener que explicarlos. <strong>"Inteligente"</strong> = IoT Ituran instalado de fábrica, rastreo en tiempo real, bloqueo remoto. <strong>"Garantizada"</strong> = acceso a los mejores repartidores via Didi. Es el slogan corporativo — el que va en el pitch deck, en el press release y en presentaciones a Yamaha, Ituran y socios financieros.
+      </div>
+      <div class="card-channels">
+        <span class="channel">Pitch deck</span>
+        <span class="channel">Prensa</span>
+        <span class="channel">Inversores</span>
+        <span class="channel">Socios B2B</span>
+        <span class="channel">LinkedIn</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5 -->
+  <div class="slogan-card">
+    <div class="card-stripe s-purple"></div>
+    <div class="card-body">
+      <div class="card-top">
+        <div class="moment-label">Emocional · Identidad de marca</div>
+        <div class="funnel-tag ft-purple">Manifiesto</div>
+      </div>
+      <div class="card-slogan">La moto es tuya. La <span class="brand-name">Chambix</span>, también.</div>
+      <div class="card-desc">
+        El más poderoso emocionalmente. Habla de <strong>pertenencia y propiedad</strong> — la moto deja de ser un alquiler y se vuelve parte de su identidad. Para el video de lanzamiento, el post del primer día de operación, la campaña de aniversario. Cuando quieras que el repartidor sienta que la empresa es de él — no que él es de la empresa. Genera comunidad, no solo clientes.
+      </div>
+      <div class="card-channels">
+        <span class="channel">Video manifiesto</span>
+        <span class="channel">Lanzamiento</span>
+        <span class="channel">Aniversario</span>
+        <span class="channel">Campaña emocional</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ══ FUNNEL MAP ══ -->
+<div class="funnel-section">
+  <div class="section-label">Mapa de uso — cuándo usar cada slogan</div>
+  <div class="funnel-grid">
+
+    <div class="funnel-box">
+      <div class="funnel-step">Fase 01</div>
+      <div class="funnel-who">Nunca oyó de Chambix</div>
+      <div class="funnel-slogan-ref" style="color:var(--red)">"Otros rentan motos. Chambix te da chamba."</div>
+    </div>
+
+    <div class="funnel-box">
+      <div class="funnel-step">Fase 02</div>
+      <div class="funnel-who">Está considerando</div>
+      <div class="funnel-slogan-ref" style="color:var(--blue)">"Ya tienes moto. Ya tienes chamba."</div>
+    </div>
+
+    <div class="funnel-box">
+      <div class="funnel-step">Fase 03</div>
+      <div class="funnel-who">Acaba de registrarse</div>
+      <div class="funnel-slogan-ref" style="color:var(--green)">"Súbete a tu Chambix y a chambear."</div>
+    </div>
+
+    <div class="funnel-box">
+      <div class="funnel-step">Fase 04</div>
+      <div class="funnel-who">Usa todos los días</div>
+      <div class="funnel-slogan-ref" style="color:var(--accent)">"Chambix, cada vuelta es un billete."</div>
+    </div>
+
+    <div class="funnel-box">
+      <div class="funnel-step">B2B</div>
+      <div class="funnel-who">Empresa / Socio / Inversor</div>
+      <div class="funnel-slogan-ref" style="color:var(--accent2)">"Moto inteligente. Chamba garantizada."</div>
+    </div>
+
+    <div class="funnel-box">
+      <div class="funnel-step">Campaña</div>
+      <div class="funnel-who">Lanzamiento / Manifiesto</div>
+      <div class="funnel-slogan-ref" style="color:#A78BFA">"La moto es tuya. La Chambix, también."</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══ DOMINIOS & MARCAS ══ -->
+<div class="funnel-section" style="padding-bottom:0">
+  <div class="section-label">Dominios & Marcas — Due Diligence · Marzo 2026</div>
+
+  <!-- dominios grid -->
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:1.5rem">
+
+    <div style="background:var(--bg2);border:1px solid rgba(76,175,106,.4);border-radius:12px;padding:1rem 1.1rem;position:relative;overflow:hidden">
+      <div style="position:absolute;top:0;left:0;right:0;height:3px;background:var(--green)"></div>
+      <div style="font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--green);margin-bottom:6px">✓ Libre</div>
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:.04em;color:var(--text);line-height:1;margin-bottom:4px">chambix.mx</div>
+      <div style="font-size:11px;color:var(--text3)">Mercado principal · akky.mx</div>
+      <div style="font-size:11px;color:var(--text2);margin-top:4px;font-weight:500">~$15 USD/año</div>
+    </div>
+
+    <div style="background:var(--bg2);border:1px solid rgba(76,175,106,.4);border-radius:12px;padding:1rem 1.1rem;position:relative;overflow:hidden">
+      <div style="position:absolute;top:0;left:0;right:0;height:3px;background:var(--green)"></div>
+      <div style="font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--green);margin-bottom:6px">✓ Libre</div>
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:.04em;color:var(--text);line-height:1;margin-bottom:4px">chambix.rent</div>
+      <div style="font-size:11px;color:var(--text3)">Mayor sinergia · Namecheap</div>
+      <div style="font-size:11px;color:var(--text2);margin-top:4px;font-weight:500">~$30 USD/año</div>
+    </div>
+
+    <div style="background:var(--bg2);border:1px solid rgba(76,175,106,.4);border-radius:12px;padding:1rem 1.1rem;position:relative;overflow:hidden">
+      <div style="position:absolute;top:0;left:0;right:0;height:3px;background:var(--green)"></div>
+      <div style="font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--green);margin-bottom:6px">✓ Libre</div>
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:.04em;color:var(--text);line-height:1;margin-bottom:4px">chambix.co</div>
+      <div style="font-size:11px;color:var(--text3)">Colombia · abierto global</div>
+      <div style="font-size:11px;color:var(--text2);margin-top:4px;font-weight:500">~$25 USD/año</div>
+    </div>
+
+    <div style="background:var(--bg2);border:1px solid rgba(76,175,106,.4);border-radius:12px;padding:1rem 1.1rem;position:relative;overflow:hidden">
+      <div style="position:absolute;top:0;left:0;right:0;height:3px;background:var(--green)"></div>
+      <div style="font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--green);margin-bottom:6px">✓ Libre</div>
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:.04em;color:var(--text);line-height:1;margin-bottom:4px">chambix.pe</div>
+      <div style="font-size:11px;color:var(--text3)">Perú · abierto global</div>
+      <div style="font-size:11px;color:var(--text2);margin-top:4px;font-weight:500">~$25 USD/año</div>
+    </div>
+
+    <div style="background:var(--bg2);border:1px solid rgba(76,175,106,.4);border-radius:12px;padding:1rem 1.1rem;position:relative;overflow:hidden">
+      <div style="position:absolute;top:0;left:0;right:0;height:3px;background:var(--green)"></div>
+      <div style="font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--green);margin-bottom:6px">✓ Libre</div>
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:.04em;color:var(--text);line-height:1;margin-bottom:4px">chambix.us</div>
+      <div style="font-size:11px;color:var(--text3)">EUA hispano · requiere presencia</div>
+      <div style="font-size:11px;color:var(--text2);margin-top:4px;font-weight:500">~$10 USD/año</div>
+    </div>
+
+  </div>
+
+  <!-- marcas status -->
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:1.5rem">
+
+    <div style="background:var(--bg2);border:1px solid rgba(76,175,106,.35);border-radius:12px;padding:1rem 1.25rem">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:.5rem">
+        <div style="width:8px;height:8px;border-radius:50%;background:var(--green);flex-shrink:0"></div>
+        <div style="font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--green)">IMPI · México</div>
+      </div>
+      <div style="font-size:13px;font-weight:600;color:var(--text);margin-bottom:3px">CHAMBIX — Libre</div>
+      <div style="font-size:12px;color:var(--text2);line-height:1.5">Ningún registro activo ni en trámite. Disponible para depósito inmediato en todas las clases Nice relevantes.</div>
+    </div>
+
+    <div style="background:var(--bg2);border:1px solid rgba(76,175,106,.35);border-radius:12px;padding:1rem 1.25rem">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:.5rem">
+        <div style="width:8px;height:8px;border-radius:50%;background:var(--green);flex-shrink:0"></div>
+        <div style="font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--green)">WIPO · Internacional</div>
+      </div>
+      <div style="font-size:13px;font-weight:600;color:var(--text);margin-bottom:3px">CHAMBIX — Libre</div>
+      <div style="font-size:12px;color:var(--text2);line-height:1.5">Sin registro ni solicitud activa en la base global. Camino libre para registro Madrid System cubriendo MX, CO, PE, US.</div>
+    </div>
+
+    <div style="background:var(--bg2);border:1px solid rgba(232,184,75,.3);border-radius:12px;padding:1rem 1.25rem">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:.5rem">
+        <div style="width:8px;height:8px;border-radius:50%;background:var(--accent);flex-shrink:0"></div>
+        <div style="font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)">chambix.com · Warning</div>
+      </div>
+      <div style="font-size:13px;font-weight:600;color:var(--text);margin-bottom:3px">Dominio ocupado — riesgo bajo</div>
+      <div style="font-size:12px;color:var(--text2);line-height:1.5">Existió una plataforma de freelancers digitales (clone de Fiverr) creada por Carlos Lanzagorta. Sin actividad visible desde 2023. Sector completamente diferente (servicios digitales ≠ renta de motos). Sin marca registrada en IMPI ni WIPO. Riesgo legal: mínimo. Riesgo de confusión: bajo y transitorio.</div>
+    </div>
+
+  </div>
+
+  <!-- accion inmediata -->
+  <div style="background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:1.5rem 2rem;margin-bottom:3rem">
+    <div style="font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:1rem">Acción inmediata recomendada</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px">
+      <div>
+        <div style="font-size:13px;font-weight:600;color:var(--text);margin-bottom:4px">① Registra los dominios hoy</div>
+        <div style="font-size:12px;color:var(--text2);line-height:1.55">chambix.mx en akky.mx · chambix.rent, .co, .pe en Namecheap. Costo total: ~$80–100 USD/año. Antes de cualquier otra cosa.</div>
+      </div>
+      <div>
+        <div style="font-size:13px;font-weight:600;color:var(--text);margin-bottom:4px">② Deposita en el IMPI esta semana</div>
+        <div style="font-size:12px;color:var(--text2);line-height:1.55">La fecha de depósito ya protege la marca desde el día uno. Clases Nice: 12 (vehículos), 39 (transporte), 42 (tech/plataforma). Costo: ~$3.000–6.000 MXN con agente de PI.</div>
+      </div>
+      <div>
+        <div style="font-size:13px;font-weight:600;color:var(--text);margin-bottom:4px">③ Madrid System (WIPO) — opcional</div>
+        <div style="font-size:12px;color:var(--text2);line-height:1.55">Cubre Colombia, Perú, Ecuador y EUA en un solo trámite. Más caro pero mucho más eficiente para expansión LATAM. Hacerlo 6–12 meses después del IMPI.</div>
+      </div>
+      <div>
+        <div style="font-size:13px;font-weight:600;color:var(--text);margin-bottom:4px">④ chambix.com — ignorar por ahora</div>
+        <div style="font-size:12px;color:var(--text2);line-height:1.55">Sector diferente, sin marca registrada, inactivo desde 2023. No bloquea tu operación. Si el propietario quisiera vender, el precio sería bajo dado el abandono.</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ══ FOOTER ══ -->
+<div class="footer">
+  <div class="footer-brand">CHAMB<span>IX</span></div>
+  <div class="footer-note">Estrategia de comunicación · MX · CO · PE · EC · US · Marzo 2026</div>
+</div>
+
+</body>
+</html>

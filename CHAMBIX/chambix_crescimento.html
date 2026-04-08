@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CHAMBIX — Crescimento & Remuneração</title>
+<style>
+:root{--bg:#0a0a0a;--bg2:#141414;--bg3:#1c1c1c;--text:#f0ebe3;--text2:#92877a;--text3:#48403a;--accent:#E8B84B;--accent2:#f5d47a;--red:#E24B4A;--blue:#4A8FD4;--green:#4caf6a;--border:rgba(255,255,255,.07);--radius:12px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);padding:1.5rem 1rem}
+.header{margin-bottom:1.5rem}
+h1{font-size:15px;font-weight:700;color:var(--text);margin-bottom:2px}
+.sub{font-size:11px;color:var(--text2)}
+
+.kpi-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:1.25rem}
+.kpi{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:.75rem .9rem;text-align:center}
+.kpi.hl{border-color:rgba(232,184,75,.3);background:rgba(232,184,75,.05)}
+.kpi-v{font-size:18px;font-weight:700;color:var(--accent2)}
+.kpi.hl .kpi-v{color:var(--accent);font-size:22px}
+.kpi-l{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.08em;margin-top:3px}
+
+.phases{display:flex;gap:6px;margin-bottom:1rem;flex-wrap:wrap}
+.ph{flex:1;min-width:110px;border-radius:var(--radius);padding:.55rem .75rem;font-size:11px}
+.ph0{background:rgba(232,184,75,.08);border:1px solid rgba(232,184,75,.2)}.ph0 .ph-t{color:var(--accent)}
+.ph1{background:rgba(74,143,212,.08);border:1px solid rgba(74,143,212,.2)}.ph1 .ph-t{color:var(--blue)}
+.ph2{background:rgba(76,175,106,.08);border:1px solid rgba(76,175,106,.2)}.ph2 .ph-t{color:var(--green)}
+.ph-t{font-size:11px;font-weight:700;margin-bottom:2px}
+.ph-s{font-size:10px;opacity:.7;line-height:1.4}
+
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:1rem;margin-bottom:.85rem}
+.card.hl{border-color:rgba(232,184,75,.2)}
+.ct{font-size:12px;font-weight:600;color:var(--text);margin-bottom:.3rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px}
+.cd{font-size:11px;color:var(--text3);margin-bottom:.6rem;line-height:1.5}
+.leg{display:flex;gap:10px;flex-wrap:wrap}
+.leg-i{display:flex;align-items:center;gap:4px;font-size:10px;color:var(--text3)}
+.leg-dot{width:9px;height:9px;border-radius:2px;flex-shrink:0}
+canvas{width:100%;display:block;cursor:crosshair}
+.tip{position:fixed;background:rgba(10,10,10,.97);border:1px solid rgba(255,255,255,.13);border-radius:8px;padding:7px 11px;font-size:11px;pointer-events:none;display:none;z-index:999;line-height:1.9;min-width:200px;box-shadow:0 4px 20px rgba(0,0,0,.5)}
+
+/* Tab selector */
+.tabs{display:flex;gap:6px;margin-bottom:1rem;flex-wrap:wrap}
+.tab{padding:6px 14px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--text2);font-size:12px;cursor:pointer;font-family:inherit;transition:all .15s}
+.tab:hover{border-color:rgba(255,255,255,.2);color:var(--text)}
+.tab.act{border-color:var(--accent);color:var(--accent);background:rgba(232,184,75,.08)}
+.panel{display:none}.panel.act{display:block}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>CHAMBIX · Crescimento & Remuneração CEO</h1>
+  <div class="sub">Objetivo 1: 2.500 motos · Víctor 65% equity · 60 meses · MXN</div>
+</div>
+
+<div class="kpi-row">
+  <div class="kpi hl"><div class="kpi-v">Mês 29</div><div class="kpi-l">2.500 motos atingidas</div></div>
+  <div class="kpi hl"><div class="kpi-v">USD 47k</div><div class="kpi-l">Víctor/mês (estab.)</div></div>
+  <div class="kpi"><div class="kpi-v">MXN 226M</div><div class="kpi-l">Receita total 60m</div></div>
+  <div class="kpi"><div class="kpi-v">MXN 79.8M</div><div class="kpi-l">Lucro líquido 60m</div></div>
+  <div class="kpi"><div class="kpi-v">MXN 30.1M</div><div class="kpi-l">Total Víctor 60m</div></div>
+  <div class="kpi"><div class="kpi-v">USD 3.8M</div><div class="kpi-l">Capital captado total</div></div>
+</div>
+
+<div class="phases">
+  <div class="ph ph0"><div class="ph-t">🚀 Fase 0 · M1–18</div><div class="ph-s">100 → 1.000 motos<br>Só salário · avg MXN 84k/mês</div></div>
+  <div class="ph ph1"><div class="ph-t">📈 Fase 1A · M19–28</div><div class="ph-s">1.000 → 2.500 motos<br>Salário · avg MXN 122k/mês</div></div>
+  <div class="ph ph2"><div class="ph-t">⚡ Estabilizado · M29+</div><div class="ph-s">2.500 motos operando<br>Sal + Div · MXN 855k/mês</div></div>
+</div>
+
+<div class="tabs">
+  <button class="tab act" onclick="showPanel('frota')">🏍 Frota</button>
+  <button class="tab" onclick="showPanel('receita')">💰 Receita & Lucro</button>
+  <button class="tab" onclick="showPanel('victor')">👤 Remuneração Víctor</button>
+  <button class="tab" onclick="showPanel('ciclos')">🔄 Ciclos 36m</button>
+</div>
+
+<!-- PANEL: FROTA -->
+<div class="panel act" id="p-frota">
+  <div class="card">
+    <div class="ct"><span style="color:var(--accent)">Crescimento da frota — 60 meses</span>
+      <div class="leg"><div class="leg-i"><div class="leg-dot" style="background:var(--accent)"></div>Motos ativas</div></div>
+    </div>
+    <div class="cd">Crescimento de 100 para 2.500 motos em 29 meses. A linha verde marca a estabilização — a partir daí 100% do lucro disponível para distribuição.</div>
+    <canvas id="cFrota" style="height:220px"></canvas>
+  </div>
+  <div class="card">
+    <div class="ct"><span>Investimento acumulado vs Receita acumulada</span>
+      <div class="leg">
+        <div class="leg-i"><div class="leg-dot" style="background:var(--red)"></div>Capital externo acum.</div>
+        <div class="leg-i"><div class="leg-dot" style="background:var(--green)"></div>Receita acum.</div>
+        <div class="leg-i"><div class="leg-dot" style="background:var(--blue)"></div>Lucro acum.</div>
+      </div>
+    </div>
+    <div class="cd">Quanto entrou de fora vs quanto o negócio gerou. A partir do M29 o lucro acumulado cresce acima do capital investido.</div>
+    <canvas id="cAcum" style="height:200px"></canvas>
+  </div>
+</div>
+
+<!-- PANEL: RECEITA & LUCRO -->
+<div class="panel" id="p-receita">
+  <div class="card hl">
+    <div class="ct"><span style="color:var(--accent)">Receita vs Custos vs Lucro mensal</span>
+      <div class="leg">
+        <div class="leg-i"><div class="leg-dot" style="background:var(--blue)"></div>Receita</div>
+        <div class="leg-i"><div class="leg-dot" style="background:var(--red)"></div>Custos</div>
+        <div class="leg-i"><div class="leg-dot" style="background:var(--green)"></div>Lucro líq.</div>
+      </div>
+    </div>
+    <div class="cd">No M1 os custos superam a receita (frota pequena + overhead fixo). Break-even mensal ocorre no M2. A partir do M29 o lucro estabiliza em MXN 1,93M/mês.</div>
+    <canvas id="cRec" style="height:220px"></canvas>
+  </div>
+  <div class="card">
+    <div class="ct"><span>Margem líquida mensal (%)</span></div>
+    <div class="cd">Margem cresce conforme a frota escala e diluí o overhead fixo. Estabiliza em ~36% com 2.500 motos — modelo altamente rentável por unidade.</div>
+    <canvas id="cMargem" style="height:180px"></canvas>
+  </div>
+</div>
+
+<!-- PANEL: REMUNERAÇÃO VÍCTOR -->
+<div class="panel" id="p-victor">
+  <div class="card hl">
+    <div class="ct"><span style="color:var(--accent)">Total líquido Víctor/mês (salário + dividendo)</span>
+      <div class="leg">
+        <div class="leg-i"><div class="leg-dot" style="background:var(--blue)"></div>Salário líq.</div>
+        <div class="leg-i"><div class="leg-dot" style="background:var(--green)"></div>Dividendo líq.</div>
+        <div class="leg-i"><div class="leg-dot" style="background:var(--accent)"></div>Total</div>
+      </div>
+    </div>
+    <div class="cd">Salário inicia com a 1ª moto alugada. Dividendo começa no M29 quando a frota de 2.500 motos está estabilizada. No M29: MXN 855k/mês (USD 47k).</div>
+    <canvas id="cVictor" style="height:220px"></canvas>
+  </div>
+  <div class="card">
+    <div class="ct"><span>Acumulado Víctor em 60 meses</span>
+      <div class="leg">
+        <div class="leg-i"><div class="leg-dot" style="background:var(--blue)"></div>Salário acum.</div>
+        <div class="leg-i"><div class="leg-dot" style="background:var(--green)"></div>Dividendo acum.</div>
+      </div>
+    </div>
+    <div class="cd">Em 60 meses Víctor recebe MXN 6,6M em salários e MXN 23,5M em dividendos = MXN 30,1M total (USD 1,67M).</div>
+    <canvas id="cVicAcum" style="height:180px"></canvas>
+  </div>
+</div>
+
+<!-- PANEL: CICLOS 36M -->
+<div class="panel" id="p-ciclos">
+  <div class="card hl">
+    <div class="ct"><span style="color:var(--accent)">Ciclos de 36 meses — renovação de frota</span></div>
+    <div class="cd">A cada 36 meses as motas são revendidas (MXN 19k cada) e substituídas por novas. A renovação se autofinancia com o caixa operacional — sem novo capital externo a partir do Ciclo 2.</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-top:.75rem">
+      <div style="background:var(--bg3);border-radius:var(--radius);padding:1rem;text-align:center">
+        <div style="font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:.1em;margin-bottom:6px">Ciclo 1 · Ano 3–6</div>
+        <div style="font-size:11px;color:var(--text2);margin-bottom:4px">Dividendo Víctor</div>
+        <div style="font-size:22px;font-weight:700;color:var(--accent)">MXN 39M</div>
+        <div style="font-size:11px;color:var(--text2);margin-top:2px">USD 2,17M</div>
+        <div style="font-size:10px;color:var(--text3);margin-top:6px">+ Salário MXN 4,4M</div>
+      </div>
+      <div style="background:var(--bg3);border-radius:var(--radius);padding:1rem;text-align:center">
+        <div style="font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:.1em;margin-bottom:6px">Ciclo 2 · Ano 6–9</div>
+        <div style="font-size:11px;color:var(--text2);margin-bottom:4px">Dividendo Víctor</div>
+        <div style="font-size:22px;font-weight:700;color:var(--accent)">MXN 39M</div>
+        <div style="font-size:11px;color:var(--text2);margin-top:2px">USD 2,17M</div>
+        <div style="font-size:10px;color:var(--text3);margin-top:6px">Frota renovada com caixa próprio</div>
+      </div>
+      <div style="background:var(--bg3);border-radius:var(--radius);padding:1rem;text-align:center">
+        <div style="font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:.1em;margin-bottom:6px">Ciclo 3 · Ano 9–12</div>
+        <div style="font-size:11px;color:var(--text2);margin-bottom:4px">Dividendo Víctor</div>
+        <div style="font-size:22px;font-weight:700;color:var(--accent)">MXN 39M</div>
+        <div style="font-size:11px;color:var(--text2);margin-top:2px">USD 2,17M</div>
+        <div style="font-size:10px;color:var(--text3);margin-top:6px">Capital investidor 91% recuperado</div>
+      </div>
+      <div style="background:rgba(76,175,106,.1);border:1px solid rgba(76,175,106,.3);border-radius:var(--radius);padding:1rem;text-align:center">
+        <div style="font-size:11px;color:var(--green);text-transform:uppercase;letter-spacing:.1em;margin-bottom:6px">Ciclo 4 · Ano 12–15</div>
+        <div style="font-size:11px;color:var(--text2);margin-bottom:4px">Dividendo Víctor</div>
+        <div style="font-size:22px;font-weight:700;color:var(--green)">MXN 39M</div>
+        <div style="font-size:11px;color:var(--text2);margin-top:2px">USD 2,17M</div>
+        <div style="font-size:10px;color:var(--green);margin-top:6px">✓ Capital investidor 100% recuperado</div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="ct"><span>Cenários de equity — Víctor por mês (estabilizado M29+)</span></div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:.5rem">
+      <div style="background:var(--bg3);border-radius:10px;padding:.85rem;text-align:center">
+        <div style="font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px">Pior · 50/50 oculto</div>
+        <div style="font-size:18px;font-weight:700;color:var(--text)">USD 27k</div>
+        <div style="font-size:10px;color:var(--text3);margin-top:2px">Victor 32,5%</div>
+      </div>
+      <div style="background:var(--bg3);border-radius:10px;padding:.85rem;text-align:center">
+        <div style="font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px">Médio · 70/30 oculto</div>
+        <div style="font-size:18px;font-weight:700;color:var(--text)">USD 35k</div>
+        <div style="font-size:10px;color:var(--text3);margin-top:2px">Victor 45,5%</div>
+      </div>
+      <div style="background:var(--bg3);border-radius:10px;padding:.85rem;text-align:center">
+        <div style="font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px">Bom · 80/20 oculto</div>
+        <div style="font-size:18px;font-weight:700;color:var(--accent2)">USD 39k</div>
+        <div style="font-size:10px;color:var(--text3);margin-top:2px">Victor 52%</div>
+      </div>
+      <div style="background:rgba(232,184,75,.08);border:1px solid rgba(232,184,75,.2);border-radius:10px;padding:.85rem;text-align:center">
+        <div style="font-size:10px;color:var(--accent);text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px">Melhor · sem oculto</div>
+        <div style="font-size:18px;font-weight:700;color:var(--accent)">USD 47k</div>
+        <div style="font-size:10px;color:var(--text3);margin-top:2px">Victor 65%</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="tip" id="tip"></div>
+
+<script>
+var D=[{"m":1,"frota":100,"rec":212500,"lucro":-44000,"sal_liq":61200,"div_vic":0,"total_vic":61200,"estab":false,"caixa":0},{"m":2,"frota":152,"rec":323000,"lucro":4400,"sal_liq":61200,"div_vic":0,"total_vic":61200,"estab":false,"caixa":0},{"m":3,"frota":205,"rec":435625,"lucro":63100,"sal_liq":61200,"div_vic":0,"total_vic":61200,"estab":false,"caixa":0},{"m":4,"frota":258,"rec":548250,"lucro":102500,"sal_liq":61200,"div_vic":0,"total_vic":61200,"estab":false,"caixa":0},{"m":5,"frota":311,"rec":660875,"lucro":149600,"sal_liq":61200,"div_vic":0,"total_vic":61200,"estab":false,"caixa":0},{"m":6,"frota":364,"rec":773500,"lucro":189000,"sal_liq":61200,"div_vic":0,"total_vic":61200,"estab":false,"caixa":0},{"m":7,"frota":417,"rec":886125,"lucro":198300,"sal_liq":95200,"div_vic":0,"total_vic":95200,"estab":false,"caixa":0},{"m":8,"frota":470,"rec":998750,"lucro":245400,"sal_liq":95200,"div_vic":0,"total_vic":95200,"estab":false,"caixa":0},{"m":9,"frota":523,"rec":1111375,"lucro":284800,"sal_liq":95200,"div_vic":0,"total_vic":95200,"estab":false,"caixa":0},{"m":10,"frota":576,"rec":1224000,"lucro":331900,"sal_liq":95200,"div_vic":0,"total_vic":95200,"estab":false,"caixa":0},{"m":11,"frota":629,"rec":1336625,"lucro":371300,"sal_liq":95200,"div_vic":0,"total_vic":95200,"estab":false,"caixa":0},{"m":12,"frota":682,"rec":1449250,"lucro":418400,"sal_liq":95200,"div_vic":0,"total_vic":95200,"estab":false,"caixa":0},{"m":13,"frota":735,"rec":1561875,"lucro":457800,"sal_liq":95200,"div_vic":0,"total_vic":95200,"estab":false,"caixa":0},{"m":14,"frota":788,"rec":1674500,"lucro":504900,"sal_liq":95200,"div_vic":0,"total_vic":95200,"estab":false,"caixa":0},{"m":15,"frota":841,"rec":1787125,"lucro":544300,"sal_liq":95200,"div_vic":0,"total_vic":95200,"estab":false,"caixa":0},{"m":16,"frota":894,"rec":1899750,"lucro":602600,"sal_liq":95200,"div_vic":0,"total_vic":95200,"estab":false,"caixa":0},{"m":17,"frota":947,"rec":2012375,"lucro":649700,"sal_liq":95200,"div_vic":0,"total_vic":95200,"estab":false,"caixa":0},{"m":18,"frota":1000,"rec":2125000,"lucro":689100,"sal_liq":95200,"div_vic":0,"total_vic":95200,"estab":false,"caixa":0},{"m":19,"frota":1000,"rec":2125000,"lucro":649900,"sal_liq":122400,"div_vic":0,"total_vic":122400,"estab":false,"caixa":649900},{"m":20,"frota":1152,"rec":2448000,"lucro":775800,"sal_liq":122400,"div_vic":0,"total_vic":122400,"estab":false,"caixa":0},{"m":21,"frota":1305,"rec":2773125,"lucro":914000,"sal_liq":122400,"div_vic":0,"total_vic":122400,"estab":false,"caixa":0},{"m":22,"frota":1457,"rec":3096125,"lucro":1032200,"sal_liq":122400,"div_vic":0,"total_vic":122400,"estab":false,"caixa":0},{"m":23,"frota":1610,"rec":3421250,"lucro":1170400,"sal_liq":122400,"div_vic":0,"total_vic":122400,"estab":false,"caixa":0},{"m":24,"frota":1762,"rec":3744250,"lucro":1296300,"sal_liq":122400,"div_vic":0,"total_vic":122400,"estab":false,"caixa":0},{"m":25,"frota":1915,"rec":4069375,"lucro":1434500,"sal_liq":122400,"div_vic":0,"total_vic":122400,"estab":false,"caixa":0},{"m":26,"frota":2067,"rec":4392375,"lucro":1552700,"sal_liq":122400,"div_vic":0,"total_vic":122400,"estab":false,"caixa":0},{"m":27,"frota":2220,"rec":4717500,"lucro":1690900,"sal_liq":122400,"div_vic":0,"total_vic":122400,"estab":false,"caixa":0},{"m":28,"frota":2372,"rec":5040500,"lucro":1816800,"sal_liq":122400,"div_vic":0,"total_vic":122400,"estab":false,"caixa":0},{"m":29,"frota":2500,"rec":5312500,"lucro":1927500,"sal_liq":122400,"div_vic":732932,"total_vic":855332,"estab":true,"caixa":0},{"m":30,"frota":2500,"rec":5312500,"lucro":1927500,"sal_liq":122400,"div_vic":732932,"total_vic":855332,"estab":true,"caixa":1927500},{"m":31,"frota":2500,"rec":5312500,"lucro":1927500,"sal_liq":122400,"div_vic":732932,"total_vic":855332,"estab":true,"caixa":3855000},{"m":32,"frota":2500,"rec":5312500,"lucro":1927500,"sal_liq":122400,"div_vic":732932,"total_vic":855332,"estab":true,"caixa":5782500},{"m":33,"frota":2500,"rec":5312500,"lucro":1927500,"sal_liq":122400,"div_vic":732932,"total_vic":855332,"estab":true,"caixa":7710000},{"m":34,"frota":2500,"rec":5312500,"lucro":1927500,"sal_liq":122400,"div_vic":732932,"total_vic":855332,"estab":true,"caixa":9637500},{"m":35,"frota":2500,"rec":5312500,"lucro":1927500,"sal_liq":122400,"div_vic":732932,"total_vic":855332,"estab":true,"caixa":11565000},{"m":36,"frota":2500,"rec":5312500,"lucro":1927500,"sal_liq":122400,"div_vic":732932,"total_vic":855332,"estab":true,"caixa":13492500},{"m":37,"frota":2500,"rec":5312500,"lucro":1927500,"sal_liq":122400,"div_vic":732932,"total_vic":855332,"estab":true,"caixa":15420000},{"m":38,"frota":2500,"rec":5312500,"lucro":1927500,"sal_liq":122400,"div_vic":732932,"total_vic":855332,"estab":true,"caixa":17347500},{"m":39,"frota":2500,"rec":5312500,"lucro":1927500,"sal_liq":122400,"div_vic":732932,"total_vic":855332,"estab":true,"caixa":19275000},{"m":40,"frota":2500,"rec":5312500,"lucro":1927500,"sal_liq":122400,"div_vic":732932,"total_vic":855332,"estab":true,"caixa":21202500},{"m":41,"frota":2500,"rec":5312500,"lucro":1927500,"sal_liq":122400,"div_vic":732932,"total_vic":855332,"estab":true,"caixa":23130000},{"m":42,"frota":2500,"rec":5312500,"lucro":1927500,"sal_liq":122400,"div_vic":732932,"total_vic":855332,"estab":true,"caixa":25057500},{"m":43,"frota":2500,"rec":5312500,"lucro":1927500,"sal_liq":122400,"div_vic":732932,"total_vic":855332,"estab":true,"caixa":26985000},{"m":44,"frota":2500,"rec":5312500,"lucro":1927500,"sal_liq":122400,"div_vic":732932,"total_vic":855332,"estab":true,"caixa":28912500},{"m":45,"frota":2500,"rec":5312500,"lucro":1927500,"sal_liq":122400,"div_vic":732932,"total_vic":855332,"estab":true,"caixa":30840000},{"m":46,"frota":2500,"rec":5312500,"lucro":1927500,"sal_liq":122400,"div_vic":732932,"total_vic":855332,"estab":true,"caixa":32767500},{"m":47,"frota":2500,"rec":5312500,"lucro":1927500,"sal_liq":122400,"div_vic":732932,"total_vic":855332,"estab":true,"caixa":34695000},{"m":48,"frota":2500,"rec":5312500,"lucro":1927500,"sal_liq":122400,"div_vic":732932,"total_vic":855332,"estab":true,"caixa":36622500},{"m":49,"frota":2500,"rec":5312500,"lucro":1927500,"sal_liq":122400,"div_vic":732932,"total_vic":855332,"estab":true,"caixa":38550000},{"m":50,"frota":2500,"rec":5312500,"lucro":1927500,"sal_liq":122400,"div_vic":732932,"total_vic":855332,"estab":true,"caixa":40477500},{"m":51,"frota":2500,"rec":5312500,"lucro":1927500,"sal_liq":122400,"div_vic":732932,"total_vic":855332,"estab":true,"caixa":42405000},{"m":52,"frota":2500,"rec":5312500,"lucro":1927500,"sal_liq":122400,"div_vic":732932,"total_vic":855332,"estab":true,"caixa":44332500},{"m":53,"frota":2500,"rec":5312500,"lucro":1927500,"sal_liq":122400,"div_vic":732932,"total_vic":855332,"estab":true,"caixa":46260000},{"m":54,"frota":2500,"rec":5312500,"lucro":1927500,"sal_liq":122400,"div_vic":732932,"total_vic":855332,"estab":true,"caixa":48187500},{"m":55,"frota":2500,"rec":5312500,"lucro":1927500,"sal_liq":122400,"div_vic":732932,"total_vic":855332,"estab":true,"caixa":50115000},{"m":56,"frota":2500,"rec":5312500,"lucro":1927500,"sal_liq":122400,"div_vic":732932,"total_vic":855332,"estab":true,"caixa":52042500},{"m":57,"frota":2500,"rec":5312500,"lucro":1927500,"sal_liq":122400,"div_vic":732932,"total_vic":855332,"estab":true,"caixa":53970000},{"m":58,"frota":2500,"rec":5312500,"lucro":1927500,"sal_liq":122400,"div_vic":732932,"total_vic":855332,"estab":true,"caixa":55897500},{"m":59,"frota":2500,"rec":5312500,"lucro":1927500,"sal_liq":122400,"div_vic":732932,"total_vic":855332,"estab":true,"caixa":57825000},{"m":60,"frota":2500,"rec":5312500,"lucro":1927500,"sal_liq":122400,"div_vic":732932,"total_vic":855332,"estab":true,"caixa":59752500}];
+
+function showPanel(id){
+  document.querySelectorAll('.panel').forEach(function(p){p.classList.remove('act')});
+  document.querySelectorAll('.tab').forEach(function(t){t.classList.remove('act')});
+  document.getElementById('p-'+id).classList.add('act');
+  event.target.classList.add('act');
+  setTimeout(initCharts,50);
+}
+
+function fmt(n){
+  if(n>=1e6)return'MXN '+(n/1e6).toFixed(1)+'M';
+  if(n>=1e3)return'MXN '+(n/1e3).toFixed(0)+'k';
+  return'MXN '+Math.round(n);
+}
+function fmtU(n){return'USD '+(n/18).toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g,',');}
+
+function drawChart(id,series,opts){
+  var cv=document.getElementById(id);
+  if(!cv)return;
+  var dpr=window.devicePixelRatio||1;
+  var W=cv.parentElement.clientWidth-32;
+  var H=parseInt(getComputedStyle(cv).height)||200;
+  cv.width=W*dpr;cv.height=H*dpr;
+  cv.style.width=W+'px';cv.style.height=H+'px';
+  var ctx=cv.getContext('2d');ctx.scale(dpr,dpr);
+  var pad={t:10,r:10,b:28,l:60};
+  var cW=W-pad.l-pad.r,cH=H-pad.t-pad.b;
+
+  var allV=series.flatMap(function(s){return s.data.filter(function(v){return v!=null&&v>-Infinity;});});
+  var minV=Math.min.apply(null,allV.concat([0]));
+  var maxV=Math.max.apply(null,allV);
+  maxV+=maxV*0.08;
+  if(maxV===minV)maxV=minV+1;
+
+  var xOf=function(i){return pad.l+(i/(D.length-1))*cW;};
+  var yOf=function(v){return pad.t+cH-((v-minV)/(maxV-minV))*cH;};
+
+  // Phase bands
+  [[0,18,'rgba(232,184,75,.04)'],[18,28,'rgba(74,143,212,.04)'],[28,59,'rgba(76,175,106,.05)']].forEach(function(ph){
+    ctx.fillStyle=ph[2];
+    ctx.fillRect(xOf(ph[0]),pad.t,xOf(Math.min(ph[1],D.length-1))-xOf(ph[0]),cH);
+  });
+
+  // Stabilization line at M29
+  var stab=28;
+  ctx.strokeStyle='rgba(76,175,106,.4)';ctx.setLineDash([4,3]);ctx.lineWidth=1.5;
+  ctx.beginPath();ctx.moveTo(xOf(stab),pad.t);ctx.lineTo(xOf(stab),pad.t+cH);ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.fillStyle='rgba(76,175,106,.8)';ctx.font='bold 9px sans-serif';ctx.textAlign='center';
+  ctx.fillText('M29',xOf(stab),pad.t+9);
+
+  // Grid
+  ctx.textAlign='right';ctx.font='10px sans-serif';
+  for(var i=0;i<=5;i++){
+    var v=minV+(maxV-minV)*(i/5),y=yOf(v);
+    ctx.fillStyle='rgba(150,140,130,.6)';
+    var lbl=v>=1e6?(v/1e6).toFixed(1)+'M':v>=1e3?(v/1e3).toFixed(0)+'k':Math.round(v).toString();
+    ctx.fillText(lbl,pad.l-4,y+3);
+    ctx.strokeStyle='rgba(255,255,255,.04)';ctx.lineWidth=1;
+    ctx.beginPath();ctx.moveTo(pad.l,y);ctx.lineTo(pad.l+cW,y);ctx.stroke();
+  }
+
+  // X labels
+  ctx.textAlign='center';ctx.fillStyle='rgba(150,140,130,.6)';
+  [1,6,12,18,24,29,36,42,48,54,60].forEach(function(m){
+    if(m<=D.length){
+      var x=xOf(m-1);
+      ctx.fillStyle=m===29?'rgba(76,175,106,.8)':'rgba(150,140,130,.6)';
+      ctx.fillText('M'+m,x,pad.t+cH+18);
+    }
+  });
+
+  // Fills
+  series.slice().reverse().forEach(function(s){
+    if(!s.fill)return;
+    ctx.beginPath();
+    D.forEach(function(d,i){var v=s.data[i]||0;if(i===0)ctx.moveTo(xOf(i),yOf(v));else ctx.lineTo(xOf(i),yOf(v));});
+    ctx.lineTo(xOf(D.length-1),yOf(0));ctx.lineTo(xOf(0),yOf(0));
+    ctx.closePath();ctx.fillStyle=s.fill;ctx.fill();
+  });
+
+  // Lines
+  series.forEach(function(s){
+    ctx.beginPath();
+    D.forEach(function(d,i){var v=s.data[i]||0;if(i===0)ctx.moveTo(xOf(i),yOf(v));else ctx.lineTo(xOf(i),yOf(v));});
+    ctx.strokeStyle=s.color;ctx.lineWidth=s.w||2;ctx.setLineDash(s.dash||[]);ctx.stroke();ctx.setLineDash([]);
+  });
+
+  // Tooltip
+  cv.onmousemove=function(e){
+    var rect=cv.getBoundingClientRect();
+    var mx=e.clientX-rect.left;
+    var idx=Math.max(0,Math.min(D.length-1,Math.round((mx-pad.l)/cW*(D.length-1))));
+    var d=D[idx];
+    var tip=document.getElementById('tip');
+    tip.style.display='block';
+    tip.style.left=(e.clientX+14)+'px';
+    tip.style.top=Math.min(e.clientY-10,window.innerHeight-160)+'px';
+    if(opts&&opts.tip)tip.innerHTML=opts.tip(d,idx);
+  };
+  cv.onmouseleave=function(){document.getElementById('tip').style.display='none';};
+}
+
+function initCharts(){
+  // Frota
+  if(document.getElementById('cFrota')){
+    drawChart('cFrota',[
+      {data:D.map(function(d){return d.frota;}),color:'#E8B84B',w:2.5,fill:'rgba(232,184,75,.12)'},
+    ],{tip:function(d){return'<b>Mês '+d.m+'</b><br>🏍 Frota: <b>'+d.frota.toLocaleString()+' motos</b><br>Receita: '+fmt(d.rec)+'/mês'+(d.estab?'<br><span style="color:var(--green)">✓ Estabilizado — dividendos ON</span>':'');}});
+  }
+
+  // Acumulado
+  if(document.getElementById('cAcum')){
+    var capAcum=0,recAcum=0,lucAcum=0;
+    var capArr=[],recArr=[],lucArr=[];
+    var extAcum=0;
+    D.forEach(function(d){
+      recAcum+=d.rec; lucAcum+=d.lucro;
+      recArr.push(recAcum); lucArr.push(lucAcum);
+    });
+    // Capital externo estimado
+    var extArr=[];var ea=0;
+    [3594000,1818400,1692500,1463100,1192400,1140200,4099700,4000000,3000000,2616500].forEach(function(v,i){ea+=v;extArr.push(ea);});
+    while(extArr.length<D.length)extArr.push(ea);
+    drawChart('cAcum',[
+      {data:extArr,color:'#E24B4A',w:2,fill:'rgba(226,75,74,.08)'},
+      {data:recArr,color:'#4caf6a',w:2,fill:'rgba(76,175,106,.08)'},
+      {data:lucArr,color:'#4A8FD4',w:2,fill:'rgba(74,143,212,.08)'},
+    ],{tip:function(d,i){return'<b>Mês '+d.m+'</b><br>📈 Receita acum: '+fmt(recArr[i])+'<br>💰 Lucro acum: '+fmt(lucArr[i]);}});
+  }
+
+  // Receita
+  if(document.getElementById('cRec')){
+    drawChart('cRec',[
+      {data:D.map(function(d){return d.rec;}),color:'#4A8FD4',w:2,fill:'rgba(74,143,212,.12)'},
+      {data:D.map(function(d){return Math.max(0,d.rec-d.lucro);}),color:'#E24B4A',w:1.5,fill:'rgba(226,75,74,.08)'},
+      {data:D.map(function(d){return Math.max(0,d.lucro);}),color:'#4caf6a',w:2,fill:'rgba(76,175,106,.12)'},
+    ],{tip:function(d){return'<b>Mês '+d.m+'</b> · '+d.frota.toLocaleString()+' motos<br>Receita: '+fmt(d.rec)+'<br>Lucro líq: '+fmt(d.lucro)+'<br>Margem: '+(d.rec>0?(d.lucro/d.rec*100).toFixed(1):'–')+'%';}});
+  }
+
+  // Margem
+  if(document.getElementById('cMargem')){
+    drawChart('cMargem',[
+      {data:D.map(function(d){return d.rec>0?Math.round(d.lucro/d.rec*100):0;}),color:'#E8B84B',w:2,fill:'rgba(232,184,75,.1)'},
+    ],{tip:function(d){return'<b>Mês '+d.m+'</b><br>Margem: '+(d.rec>0?(d.lucro/d.rec*100).toFixed(1):'–')+'%';}});
+  }
+
+  // Víctor total
+  if(document.getElementById('cVictor')){
+    drawChart('cVictor',[
+      {data:D.map(function(d){return d.sal_liq;}),color:'#4A8FD4',w:0,fill:'rgba(74,143,212,.2)'},
+      {data:D.map(function(d){return d.div_vic;}),color:'#4caf6a',w:0,fill:'rgba(76,175,106,.25)'},
+      {data:D.map(function(d){return d.total_vic;}),color:'#E8B84B',w:2.5},
+    ],{tip:function(d){return'<b>Mês '+d.m+'</b> · '+d.frota.toLocaleString()+' motos<br>Salário líq: '+fmt(d.sal_liq)+'<br>Dividendo líq: '+fmt(d.div_vic)+'<br><strong>Total: '+fmt(d.total_vic)+'</strong> ('+fmtU(d.total_vic)+')';}});
+  }
+
+  // Víctor acumulado
+  if(document.getElementById('cVicAcum')){
+    var salA=0,divA=0,salArr=[],divArr=[];
+    D.forEach(function(d){salA+=d.sal_liq;divA+=d.div_vic;salArr.push(salA);divArr.push(divA);});
+    drawChart('cVicAcum',[
+      {data:salArr,color:'#4A8FD4',w:2,fill:'rgba(74,143,212,.15)'},
+      {data:divArr,color:'#4caf6a',w:2,fill:'rgba(76,175,106,.15)'},
+    ],{tip:function(d,i){return'<b>Mês '+d.m+'</b><br>Salário acum: '+fmt(salArr[i])+'<br>Dividendo acum: '+fmt(divArr[i])+'<br>Total acum: '+fmt(salArr[i]+divArr[i]);}});
+  }
+}
+
+function setLang(l){}  // compatibilidade com investor
+
+initCharts();
+window.addEventListener('resize',function(){clearTimeout(window._rt);window._rt=setTimeout(initCharts,120);});
+</script>
+</body>
+</html>
